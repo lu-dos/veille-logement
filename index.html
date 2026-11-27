@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="3a0edc56d9d14508"><meta charset="utf-8">
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="e6e74238f245e708"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coloc hunter — 14 retenus, 34 hésitations</title>
+<title>Coloc hunter — 10 retenus, 21 hésitations</title>
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#252a34;--txt:#e8eaef;--mut:#9aa3b2;--ok:#3ecf8e;--bad:#ff6b6b;--acc:#ffd166}
   *{box-sizing:border-box}
@@ -95,6 +95,17 @@
   h3 a:hover{text-decoration:underline}
   .meta{color:var(--mut);font-size:13px}
   .meta b{color:var(--txt)}
+  /* DPE / GES : la lettre de l'annonce, sur la couleur officielle de la classe */
+  .energy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .en{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#8b94a3}
+  .en-letter{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;font-size:11.5px;font-weight:800;line-height:1;border:1px solid rgba(255,255,255,.18)}
+  .dpe-A{background:#2f9e44;color:#fff}
+  .dpe-B{background:#51cf66;color:#06210c}
+  .dpe-C{background:#c0eb75;color:#1c2a05}
+  .dpe-D{background:#ffe066;color:#2b2400}
+  .dpe-E{background:#ffb347;color:#2b1800}
+  .dpe-F{background:#ff922b;color:#2b1200}
+  .dpe-G{background:#e03131;color:#fff}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip{font-size:12px;padding:4px 9px;border-radius:999px;background:#11141a;border:1px solid var(--line);color:var(--mut)}
   .chip b{color:var(--txt);font-weight:600}
@@ -123,7 +134,7 @@
 </style></head>
 <body><div class="wrap">
 <h1>Coloc hunter</h1>
-<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max) · maj 27/11/2026 16:57:05 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
+<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max) · maj 01/12/2026 11:59:53 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
 
 <div class="livebar">
   <button id="live-refresh">Vérifier les nouvelles annonces</button>
@@ -215,7 +226,7 @@
     <label>Zone
       <select id="f-zone">
         <option value="">toutes</option>
-        <option value="Paris 15e et proche">Paris 15e et proche</option><option value="RER B sud (meilleur compromis)">RER B sud (meilleur compromis)</option><option value="Sud parisien / proche 15e">Sud parisien / proche 15e</option><option value="Vallee de la Bievre / proche Orsay">Vallee de la Bievre / proche Orsay</option>
+        <option value="Paris 15e et proche">Paris 15e et proche</option><option value="RER B sud (meilleur compromis)">RER B sud (meilleur compromis)</option><option value="Vallee de la Bievre / proche Orsay">Vallee de la Bievre / proche Orsay</option><option value="Sud parisien / proche 15e">Sud parisien / proche 15e</option>
       </select>
     </label>
     <label class="chk"><input type="checkbox" id="f-new"> parues depuis 24 h</label>
@@ -236,7 +247,7 @@
 </div>
 
 <section class="sec">
-    <h2>Toutes les annonces <span class="count">48</span></h2>
+    <h2>Toutes les annonces <span class="count">31</span></h2>
     <p class="sub">Retenues et hésitations mélangées, de la plus récente à la plus ancienne. Liseré et pastille verts = retenue, ambre = hésitation ; liseré bleu = trouvée par ton téléphone. Les annonces du téléphone entrent dans cette même liste dès que tu appuies sur « Vérifier les nouvelles annonces ».</p>
     
   <article class="card match" data-id="bc-era-2-61709122" data-pub="1793864761720" data-score="81"
@@ -256,8 +267,9 @@
             <b>1 170 €</b>/mois · 50.99 m² · 22.9 €/m² ·
             3 pièces · 2 ch. · Viroflay (78220)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F (385 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe F (85 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-F">F</span></span></div>
           <div class="when">
-            publiée il y a 22 j
+            publiée il y a 26 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/viroflay/appartement/3pieces/era-2-61709122" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -296,6 +308,7 @@
             <b>1 100 €</b>/mois · 56 m² · 19.6 €/m² ·
             3 pièces · 2 ch. · Antony (92160)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe B"><span class="en-lbl">GES</span><span class="en-letter dpe-B">B</span></span></div>
           <div class="when">
             publiée 16/10/2026
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3289478009" target="_blank" rel="noopener">Leboncoin</a>
@@ -307,126 +320,6 @@
         <span class="chip ok"><b>Orsay</b> 40 min</span>
         <span class="chip neutral"><b>Étréchy (voiture)</b> 37 min</span>
         <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card match" data-id="3318051853" data-pub="1795688415000" data-score="79"
-    data-price="1150" data-rooms="3" data-beds="2"
-    data-surface="56" data-p="38" data-o="36"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement 3 pièces 56 m² antony 92160 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3318051853" data-url="https://www.leboncoin.fr/ad/locations/3318051853"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/9</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/59/a2/9e/59a29e04e5148bdc8fdf42c6de94de9803456bf2.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a6/14/a2/a614a229408e6b382f8d581549466da818a20080.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a9/cd/f2/a9cdf2f8012268cdd8261f730c6686db21c482ef.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/79/88/cd/7988cd1ee6723e99e6579845be00d1a0f9162f9b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/91/11/06/911106db75d75f65e40bd10bc9dbc69717de72ad.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/38/f3/d7/38f3d7b5284cd51ffc18a0be3b151b0a7fb30644.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/29/ed/3f/29ed3ff3909c04a9a8f3b36628b00d4d2cacd393.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/f7/21/be/f721be9c9a92a46b0a9e37f88f96d619b833bfd1.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a8/4f/b8/a84fb80318b519492b145937c56d8efdcdcc9342.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">79<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.leboncoin.fr/ad/locations/3318051853" target="_blank" rel="noopener">Appartement 3 pièces 56 m²</a></h3>
-          <div class="meta">
-            <b>1 150 €</b>/mois · 56 m² · 20.5 €/m² ·
-            3 pièces · 2 ch. · Antony (92160)
-          </div>
-          <div class="when">
-            publiée il y a 1 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3318051853" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 38 min</span>
-        <span class="chip ok"><b>Orsay</b> 36 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 38 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card match" data-id="bc-hektor-18_harmony-3741" data-pub="1795688415000" data-score="79"
-    data-price="1150" data-rooms="3" data-beds="2"
-    data-surface="56" data-p="38" data-o="36"
-    data-zone="RER B sud (meilleur compromis)" data-src="bienici leboncoin" data-q="appartement 3 pièces 56 m² antony 92160 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-hektor-18_harmony-3741" data-url="https://www.bienici.com/annonce/location/antony/appartement/3pieces/hektor-18_harmony-3741"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/9</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/59/a2/9e/59a29e04e5148bdc8fdf42c6de94de9803456bf2.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a6/14/a2/a614a229408e6b382f8d581549466da818a20080.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a9/cd/f2/a9cdf2f8012268cdd8261f730c6686db21c482ef.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/79/88/cd/7988cd1ee6723e99e6579845be00d1a0f9162f9b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/91/11/06/911106db75d75f65e40bd10bc9dbc69717de72ad.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/38/f3/d7/38f3d7b5284cd51ffc18a0be3b151b0a7fb30644.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/29/ed/3f/29ed3ff3909c04a9a8f3b36628b00d4d2cacd393.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/f7/21/be/f721be9c9a92a46b0a9e37f88f96d619b833bfd1.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a8/4f/b8/a84fb80318b519492b145937c56d8efdcdcc9342.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">79<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.leboncoin.fr/ad/locations/3318051853" target="_blank" rel="noopener">Appartement 3 pièces 56 m²</a></h3>
-          <div class="meta">
-            <b>1 150 €</b>/mois · 56 m² · 20.5 €/m² ·
-            3 pièces · 2 ch. · Antony (92160)
-          </div>
-          <div class="when">
-            publiée il y a 1 j
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/antony/appartement/3pieces/hektor-18_harmony-3741" target="_blank" rel="noopener">Bien’ici</a> <span class="also">+</span> <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3318051853" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 38 min</span>
-        <span class="chip ok"><b>Orsay</b> 36 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 38 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card match" data-id="bc-netty-company36905zuv-appt-14920" data-pub="1792236740150" data-score="77"
-    data-price="1195" data-rooms="3" data-beds="2"
-    data-surface="55.45" data-p="34" data-o="44"
-    data-zone="Sud parisien / proche 15e" data-src="bienici" data-q="appartement à louer châtillon châtillon 92320 sud parisien / proche 15e">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-netty-company36905zuv-appt-14920" data-url="https://www.bienici.com/annonce/location/chatillon/appartement/3pieces/netty-company36905zuv-appt-14920"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/11</span><div class="track"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067769_LA14920_11_original.jpg?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067768_LA14920_10_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067763_LA14920_3_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067765_LA14920_5_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067767_LA14920_8_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067762_LA14920_1_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067762_LA14920_2_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067766_LA14920_7_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067765_LA14920_6_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067770_LA14920_12_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company36905zuv-appt-14920_img.netty.immo_productw_company36905zuv_2_LA14920_1792067770_LA14920_13_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">77<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.bienici.com/annonce/location/chatillon/appartement/3pieces/netty-company36905zuv-appt-14920" target="_blank" rel="noopener">Appartement à louer Châtillon</a></h3>
-          <div class="meta">
-            <b>1 195 €</b>/mois · 55.45 m² · 21.6 €/m² ·
-            3 pièces · 2 ch. · Châtillon (92320)
-          </div>
-          <div class="when">
-            publiée 17/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/chatillon/appartement/3pieces/netty-company36905zuv-appt-14920" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 34 min</span>
-        <span class="chip ok"><b>Orsay</b> 44 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 45 min</span>
-        <span class="chip neutral"><b>zone</b> Sud parisien / proche 15e</span>
       </div>
       
       
@@ -456,8 +349,9 @@
             <b>1 048 €</b>/mois · 58 m² · 18.1 €/m² ·
             3 pièces · 2 ch. · Massy (91300)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 23 h
+            publiée il y a 5 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3318306900" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -496,8 +390,9 @@
             <b>1 123 €</b>/mois · 66 m² · 17.0 €/m² ·
             3 pièces · 2 ch. · Fresnes (94260)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe E"><span class="en-lbl">DPE</span><span class="en-letter dpe-E">E</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe D"><span class="en-lbl">GES</span><span class="en-letter dpe-D">D</span></span></div>
           <div class="when">
-            publiée il y a 17 j
+            publiée il y a 21 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3306296843" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -536,8 +431,9 @@
             <b>1 187 €</b>/mois · 72.35 m² · 16.4 €/m² ·
             3 pièces · 2 ch. · Fresnes (94260)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (161 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe D (38 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-D">D</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 15 h
+            publiée il y a 4 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/fresnes/appartement/3pieces/century-21-202_2414_10194" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -559,73 +455,34 @@
     </div>
   </article>
 
-  <article class="card match" data-id="3303595365" data-pub="1793982058000" data-score="68"
-    data-price="1085" data-rooms="3" data-beds="2"
-    data-surface="56" data-p="41" data-o="59"
-    data-zone="Sud parisien / proche 15e" data-src="leboncoin" data-q="appartement 3 pièces 56 m² bagneux 92220 sud parisien / proche 15e">
+  <article class="card match" data-id="3320895036" data-pub="1796052723000" data-score="63"
+    data-price="1140" data-rooms="3" data-beds="2"
+    data-surface="59" data-p="50" data-o="24"
+    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement f3 palaiseau 91120 rer b sud (meilleur compromis)">
     <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3303595365" data-url="https://www.leboncoin.fr/ad/locations/3303595365"><button class="nav prev" aria-label="photo precedente">‹</button>
+    <div class="gallery" data-gal data-id="3320895036" data-url="https://www.leboncoin.fr/ad/locations/3320895036"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/4</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/00/a5/1a/00a51a9a0dbf16e92c1329b1212e3902ddc06188.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d1/2c/b7/d12cb7790308d2a66bc3c1544aa6469e50a2e2da.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/ec/a8/1d/eca81d4580082852a99cd9ac6f90772fa0eb024b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/89/0d/f4/890df4a4a2d17ce2d0aa6ffde3f160e0e23aed4b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/10</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/0b/b5/2d/0bb52d6c0c6cc1812568a153fbdf5da1d6900b75.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/fd/72/76/fd7276f92834d2535ff7c3284f0362db046e4063.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/24/48/e9/2448e9892236d9c582a0fdcb0b94ef61cc7a4eb3.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/b2/ec/4b/b2ec4b23a00873ac76806b045af28b7150dddc5d.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/3d/b1/b0/3db1b09b5151aee0aa34cebbd6558b2d9ebcb9b7.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a2/76/af/a276afb377beac2d5316c329e7298708e86f2fde.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/b3/4a/c2/b34ac2b318d0ec6e263ab5b906fb387cffae2018.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/25/8b/f1/258bf1f4fd54b6ddc4aba398a9ecc9a16b4de1ce.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/5e/ac/a9/5eaca91ca23f6b42318126506c534221af59fa2f.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/ce/0d/ab/ce0dab05efe71c386d674cb4cb7460b17c83e753.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
-        <div class="score">68<small>/100</small></div>
+        <div class="score">63<small>/100</small></div>
         <div class="head">
-          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.leboncoin.fr/ad/locations/3303595365" target="_blank" rel="noopener">Appartement 3 pièces 56 m²</a></h3>
+          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.leboncoin.fr/ad/locations/3320895036" target="_blank" rel="noopener">Appartement F3</a></h3>
           <div class="meta">
-            <b>1 085 €</b>/mois · 56 m² · 19.4 €/m² ·
-            3 pièces · 2 ch. · Bagneux (92220)
+            <b>1 140 €</b>/mois · 59 m² · 19.3 €/m² ·
+            3 pièces · 2 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 21 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3303595365" target="_blank" rel="noopener">Leboncoin</a>
+            <span class="new">nouveau</span> publiée il y a 19 h
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3320895036" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
       </header>
       <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 41 min</span>
-        <span class="chip ok"><b>Orsay</b> 59 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 46 min</span>
-        <span class="chip neutral"><b>zone</b> Sud parisien / proche 15e</span>
-      </div>
-      
-      
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card match" data-id="3317032465" data-pub="1795533650000" data-score="62"
-    data-price="1162" data-rooms="3" data-beds="2"
-    data-surface="59" data-p="48" data-o="34"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement 3 pièces 59 m² massy 91300 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3317032465" data-url="https://www.leboncoin.fr/ad/locations/3317032465"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/5</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/c6/2b/42/c62b42bcfceab329438894843cc0dbed907856df.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d7/91/ba/d791babd993d0b5091ff26f2b6de34641bb79a13.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/bf/72/d2/bf72d2bfe8b7df264e063a9e3ea13e769fe40a22.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/39/d0/ec/39d0ecffa5759ff3eea34bcfabf37e29fddcd807.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/74/2c/8c/742c8c358b5111f3bebcfbd435c6351d9a4440e1.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">62<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.leboncoin.fr/ad/locations/3317032465" target="_blank" rel="noopener">Appartement 3 pièces 59 m²</a></h3>
-          <div class="meta">
-            <b>1 162 €</b>/mois · 59 m² · 19.7 €/m² ·
-            3 pièces · 2 ch. · Massy (91300)
-          </div>
-          <div class="when">
-            publiée il y a 3 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3317032465" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 48 min</span>
-        <span class="chip ok"><b>Orsay</b> 34 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 35 min</span>
+        <span class="chip ok"><b>Pasteur</b> 50 min</span>
+        <span class="chip ok"><b>Orsay</b> 24 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 38 min</span>
         <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
       </div>
       
@@ -656,8 +513,9 @@
             <b>1 187 €</b>/mois · 53 m² · 22.4 €/m² ·
             3 pièces · 2 ch. · Massy (91300)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 7 j
+            publiée il y a 11 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3313566363" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -696,6 +554,7 @@
             <b>1 100 €</b>/mois · 64 m² · 17.2 €/m² ·
             3 pièces · 2 ch. · Chilly-Mazarin (91380)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe E"><span class="en-lbl">DPE</span><span class="en-letter dpe-E">E</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe E"><span class="en-lbl">GES</span><span class="en-letter dpe-E">E</span></span></div>
           <div class="when">
             publiée 19/10/2026
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3291144789" target="_blank" rel="noopener">Leboncoin</a>
@@ -736,8 +595,9 @@
             <b>1 200 €</b>/mois · 63.49 m² · 18.9 €/m² ·
             3 pièces · 2 ch. · Antony (92160)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F (331 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe F (73 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-F">F</span></span></div>
           <div class="when">
-            publiée il y a 2 j
+            publiée il y a 5 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/antony/appartement/3pieces/century-21-202_119_8639" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -776,6 +636,7 @@
             <b>1 200 €</b>/mois · 63.5 m² · 18.9 €/m² ·
             3 pièces · 2 ch. · Wissous (91320)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe A"><span class="en-lbl">GES</span><span class="en-letter dpe-A">A</span></span></div>
           <div class="when">
             publiée 22/10/2026
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3293078178" target="_blank" rel="noopener">Leboncoin</a>
@@ -816,6 +677,7 @@
             <b>895 €</b>/mois · 38 m² · 23.6 €/m² ·
             3 pièces · 2 ch. · Antony (92160)
           </div>
+          
           <div class="when">
             date inconnue
             <a class="srcbadge s-pap" href="https://www.pap.fr/annonces/appartement-antony-92160-r431001874" target="_blank" rel="noopener">PAP</a>
@@ -830,46 +692,6 @@
       </div>
       
       <ul class="flags"><li>38 m² : sous les 45 m² visés</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="3314913293" data-pub="1795328242000" data-score="80"
-    data-price="1060" data-rooms="3" data-beds="2"
-    data-surface="44" data-p="37" data-o="54"
-    data-zone="Paris 15e et proche" data-src="leboncoin" data-q="chaville 44m2 centre face marché chaville 92370 paris 15e et proche">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3314913293" data-url="https://www.leboncoin.fr/ad/locations/3314913293"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/10</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/9d/5a/12/9d5a12f6a3a6c02e59d2d2898caeb56f8fb3dd90.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a5/30/f1/a530f12becb44014b7758cefa2b1dfbd02207cd8.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/bd/fb/f0/bdfbf0c236120b17e556af6679855df760873ac1.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/75/ee/22/75ee228f75975489c07792883c641646b913ef3a.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/ee/5c/2a/ee5c2a7b30ad7ff2c80a88d8257d2bc7dd27540f.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/98/a3/a9/98a3a990af05d62708f6d560358e78801e130bc1.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/00/4a/c8/004ac8793c44c399193a20df10c3dea3e30d348f.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/e4/dd/98/e4dd985f3435deffe280f70ad20098cfcee5a23f.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/bb/a8/73/bba873e8607518055ebc09c15219043eb9c3c909.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/84/60/93/84609319a70c0cb2bbc39c2509d51ff8b2e413ab.jpg?rule=ad-large" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">80<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3314913293" target="_blank" rel="noopener">Chaville 44m2 centre face marché</a></h3>
-          <div class="meta">
-            <b>1 060 €</b>/mois · 44 m² · 24.1 €/m² ·
-            3 pièces · 2 ch. · Chaville (92370)
-          </div>
-          <div class="when">
-            publiée il y a 5 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3314913293" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 37 min</span>
-        <span class="chip ok"><b>Orsay</b> 54 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 45 min</span>
-        <span class="chip neutral"><b>zone</b> Paris 15e et proche</span>
-      </div>
-      
-      <ul class="flags"><li>44 m² : sous les 45 m² visés</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -896,8 +718,9 @@
             <b>1 250 €</b>/mois · 55.14 m² · 22.7 €/m² ·
             3 pièces · 2 ch. · Clamart (92140)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F (419 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe F (92 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-F">F</span></span></div>
           <div class="when">
-            publiée il y a 10 j
+            publiée il y a 14 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/clamart/appartement/3pieces/immo-facile-61754861" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -910,46 +733,6 @@
       </div>
       
       <ul class="flags"><li>1250 € : 50 € au-dessus du plafond</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-hektor-alvimmo_91-91" data-pub="1792585129896" data-score="75"
-    data-price="1108" data-rooms="4" data-beds="3"
-    data-surface="73.6" data-p="52" data-o="30"
-    data-zone="RER B sud (meilleur compromis)" data-src="bienici" data-q="appartement 4 pièces + cave + 2 parkings extérieurs. palaiseau 91120 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-hektor-alvimmo_91-91" data-url="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/hektor-alvimmo_91-91"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_aaeb2262327f21a056776480460fd586.jpg?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_eaa0cb8c2a5a8d46c4048e6924532163.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_3d57df90d28c949cc481fd2ef6bfe0eb.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_5ee21c918df825d4d7057d1a02df0674.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_03b7919aed35696eb59351e674fe7489.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_c5555174a4a191f28b6cdcd1c4668c80.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_cfce9ee74ef1e886335a0532693564c0.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-alvimmo_91-91_alvimmo.staticlbi.com_original_images_biens_1_aeb3135b436aa55373822c010763dd54_photo_077161ef4ba1a3f2f5f3fa6e95221454.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">75<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/hektor-alvimmo_91-91" target="_blank" rel="noopener">Appartement 4 Pièces + Cave + 2 parkings extérieurs.</a></h3>
-          <div class="meta">
-            <b>1 108 €</b>/mois · 73.6 m² · 15.1 €/m² ·
-            4 pièces · 3 ch. · Palaiseau (91120)
-          </div>
-          <div class="when">
-            publiée 21/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/hektor-alvimmo_91-91" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 52 min</span>
-        <span class="chip ok"><b>Orsay</b> 30 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      <ul class="flags"><li>Pasteur 52 min (limite 50)</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -976,8 +759,9 @@
             <b>1 047 €</b>/mois · 61 m² · 17.2 €/m² ·
             3 pièces · ? ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe E"><span class="en-lbl">DPE</span><span class="en-letter dpe-E">E</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe E"><span class="en-lbl">GES</span><span class="en-letter dpe-E">E</span></span></div>
           <div class="when">
-            publiée il y a 9 j
+            publiée il y a 13 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3275036549" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -1016,8 +800,9 @@
             <b>1 050 €</b>/mois · 63 m² · 16.7 €/m² ·
             3 pièces · 2 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 8 h
+            publiée il y a 4 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3318562146" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -1030,46 +815,6 @@
       </div>
       
       <ul class="flags"><li>Pasteur 52 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="3316769950" data-pub="1795508318000" data-score="73"
-    data-price="1065" data-rooms="3" data-beds="2"
-    data-surface="63" data-p="69" data-o="46"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="leboncoin" data-q="appartement 3 piéces à louer chilly-mazarin 91380 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3316769950" data-url="https://www.leboncoin.fr/ad/locations/3316769950"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/7</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/ee/dd/e0/eedde016fca3e1e1b4cbad3131ef64a23622a124.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/16/3a/91/163a91bb88d41352c13b40d1a9ea72d68a9b9a03.jpg?rule=ad-large" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a6/6b/4f/a66b4ffe843864e5fee9fe5c97406becf586e531.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/7a/bd/fc/7abdfc81944f6774342588885976e067443c95bb.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/ab/0d/8c/ab0d8cb14a1ec87c3b89f9489bb4802ae54c45bd.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/01/b5/ff/01b5ff513510dc6df9705b6686166571158ed328.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/1a/2b/da/1a2bda1c6ad30b5234a3924abe86ea9250d973d7.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">73<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3316769950" target="_blank" rel="noopener">Appartement 3 piéces à louer</a></h3>
-          <div class="meta">
-            <b>1 065 €</b>/mois · 63 m² · 16.9 €/m² ·
-            3 pièces · 2 ch. · Chilly-Mazarin (91380)
-          </div>
-          <div class="when">
-            publiée il y a 3 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3316769950" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 69 min</span>
-        <span class="chip ok"><b>Orsay</b> 46 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>Pasteur 69 min (limite 50)</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1094,8 +839,9 @@
             <b>958 €</b>/mois · 65.81 m² · 14.6 €/m² ·
             3 pièces · ? ch. · Longjumeau (91160)
           </div>
+          
           <div class="when">
-            repérée il y a 3 j
+            repérée il y a 7 j
             <a class="srcbadge s-citya" href="https://www.citya.com/annonces/location/appartement/longjumeau-91160/GES30860050-597" target="_blank" rel="noopener">Citya</a>
           </div>
         </div>
@@ -1108,46 +854,6 @@
       </div>
       
       <ul class="flags"><li>nombre de chambres non précisé dans l'annonce</li><li>Pasteur 66 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="3306343484" data-pub="1794321041000" data-score="70"
-    data-price="1050" data-rooms="3" data-beds="2"
-    data-surface="47" data-p="52" data-o="39"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="leboncoin" data-q="appartement 3 pièces 47 m² longjumeau 91160 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3306343484" data-url="https://www.leboncoin.fr/ad/locations/3306343484"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/10</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/e3/5d/0d/e35d0d0b5bef4a9bda7a7f357e56ac06e0bc4388.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/05/35/44/053544d302fc4a067e24a4a30e5e3a88dee55ffa.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/f2/54/33/f25433463415f1a16c73aa8710e12e0510ec4f06.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d5/32/c3/d532c3a95eee11eeebf259bf57c3b94a5ce6b4dd.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/5f/4a/2d/5f4a2d7839189649d4728c0cf98a5d1b9be281b6.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a2/8e/69/a28e6999836917f1c64ae0d2e584244aa0420897.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/21/d7/f9/21d7f90a80369961e3b3683e85e5b62521544157.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/54/2a/92/542a92e0ceabd5018b9b39a15b2db1e40c75492e.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/6d/80/69/6d8069598bb0c3381cc84516b9a8fc525f8e5ee8.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d0/23/e6/d023e6cc3bf60d25ff860a55901bfb083aa04e92.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">70<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3306343484" target="_blank" rel="noopener">Appartement 3 pièces 47 m²</a></h3>
-          <div class="meta">
-            <b>1 050 €</b>/mois · 47 m² · 22.3 €/m² ·
-            3 pièces · 2 ch. · Longjumeau (91160)
-          </div>
-          <div class="when">
-            publiée il y a 17 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3306343484" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 52 min</span>
-        <span class="chip ok"><b>Orsay</b> 39 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 30 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>Pasteur 52 min (limite 50)</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1174,8 +880,9 @@
             <b>1 265 €</b>/mois · 68.12 m² · 18.6 €/m² ·
             3 pièces · 2 ch. · Antony (92160)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (240 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (24 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 3 j
+            publiée il y a 6 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/antony/appartement/3pieces/century-21-202_2414_10199" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1214,8 +921,9 @@
             <b>1 300 €</b>/mois · 91.24 m² · 14.2 €/m² ·
             4 pièces · 2 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe E (248 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-E">E</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe E (54 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-E">E</span></span></div>
           <div class="when">
-            publiée il y a 28 j
+            publiée 30/10/2026
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/laforet-immo-facile-52901993" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1244,7 +952,7 @@
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="bc-ag313862-560558654" data-url="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/ag313862-560558654"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/9</span><div class="track"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_1.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_2.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_3.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_4.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_5.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_6.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_7.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_8.jpg_INSOON_EB_5512801818_20261117230229?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_9.jpg_INSOON_EB_5512801818_20261116230243?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/10</span><div class="track"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_1.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_2.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_3.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_4.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_5.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_6.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_7.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_8.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_9.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag313862-560558654_photos.ubiflow.net_313862_560558654_photos_10.jpg_INSOON_EB_5512801818_20261127230318?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">58<small>/100</small></div>
@@ -1254,8 +962,9 @@
             <b>1 283 €</b>/mois · 80 m² · 16.0 €/m² ·
             4 pièces · 3 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C (85 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (16 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 11 j
+            publiée il y a 15 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/ag313862-560558654" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1294,8 +1003,9 @@
             <b>1 300 €</b>/mois · 70.59 m² · 18.4 €/m² ·
             4 pièces · 2 ch. · Massy (91300)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F (401 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe F (88 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-F">F</span></span></div>
           <div class="when">
-            publiée il y a 28 j
+            publiée 31/10/2026
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/century-21-202_119_9109" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1334,8 +1044,9 @@
             <b>1 230 €</b>/mois · 89 m² · 13.8 €/m² ·
             4 pièces · 3 ch. · Massy (91300)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (198 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (15 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 28 j
+            publiée 30/10/2026
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/laforet-immo-facile-52975460" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1348,86 +1059,6 @@
       </div>
       
       <ul class="flags"><li>1230 € : 30 € au-dessus du plafond</li><li>Pasteur 56 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-immo-facile-60786871" data-pub="1792497765887" data-score="58"
-    data-price="1300" data-rooms="4" data-beds="3"
-    data-surface="77.17" data-p="51" data-o="32"
-    data-zone="RER B sud (meilleur compromis)" data-src="bienici" data-q="palaiseau centre ville -  f4 de 77m² - balcon et parking palaiseau 91120 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-immo-facile-60786871" data-url="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/immo-facile-60786871"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/11</span><div class="track"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871a.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871b.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871c.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871d.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871e.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871f.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871g.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871h.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871i.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871j.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/immo-facile-60786871_media.immo-facile.com_office5_agencemariem_22052026_catalog_images_pr_p_6_0_7_8_6_8_7_1_60786871k.jpg_DATEMAJ_20_10_2026-11_45_57?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">58<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/immo-facile-60786871" target="_blank" rel="noopener">PALAISEAU CENTRE VILLE -  F4 DE 77M² - BALCON ET PARKING</a></h3>
-          <div class="meta">
-            <b>1 300 €</b>/mois · 77.17 m² · 16.8 €/m² ·
-            4 pièces · 3 ch. · Palaiseau (91120)
-          </div>
-          <div class="when">
-            publiée 20/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/immo-facile-60786871" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 51 min</span>
-        <span class="chip ok"><b>Orsay</b> 32 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 36 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      <ul class="flags"><li>1300 € : 100 € au-dessus du plafond</li><li>Pasteur 51 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-hektor-CFBIMMO2022-767" data-pub="1791987781863" data-score="58"
-    data-price="1290" data-rooms="3" data-beds="2"
-    data-surface="57.7" data-p="46" data-o="28"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="saclay - hec saclay 91400 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-hektor-CFBIMMO2022-767" data-url="https://www.bienici.com/annonce/location/saclay/appartement/3pieces/hektor-CFBIMMO2022-767"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_eda77420cc6b8dcf9d03b772beedd673.jpg?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_4c2473175b2211ea05940e481bae2c74.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_baaa8d3f52a9c0a93809c102be6dc976.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_019d805e90507e538a58ee006e2ef14b.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_172c486418dc7dbefeda86dbaec87ae4.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_ecbe037316292c125f01ad34f4d1f6bc.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_13bd5ac8aa2a8729e0e5b808cf76d3e3.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/hektor-CFBIMMO2022-767_cfb-immobilier.staticlbi.com_original_images_biens_1_06fb3cba82080bf8f3721739019d6792_photo_389b5875e21b4506ee5bc7543a0a86d0.png?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">58<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/saclay/appartement/3pieces/hektor-CFBIMMO2022-767" target="_blank" rel="noopener">SACLAY - HEC</a></h3>
-          <div class="meta">
-            <b>1 290 €</b>/mois · 57.7 m² · 22.4 €/m² ·
-            3 pièces · 2 ch. · Saclay (91400)
-          </div>
-          <div class="when">
-            publiée 14/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/saclay/appartement/3pieces/hektor-CFBIMMO2022-767" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 46 min</span>
-        <span class="chip ok"><b>Orsay</b> 28 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 36 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>1290 € : 90 € au-dessus du plafond</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1454,8 +1085,9 @@
             <b>999 €</b>/mois · 58 m² · 17.2 €/m² ·
             3 pièces · ? ch. · Wissous (91320)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe D"><span class="en-lbl">GES</span><span class="en-letter dpe-D">D</span></span></div>
           <div class="when">
-            publiée il y a 1 j
+            publiée il y a 5 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3318025357" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -1494,8 +1126,9 @@
             <b>1 202 €</b>/mois · 63 m² · 19.1 €/m² ·
             3 pièces · 2 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C (113 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (21 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 3 h
+            publiée il y a 4 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/ag313862-563161517" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1534,6 +1167,7 @@
             <b>1 290 €</b>/mois · 65 m² · 19.8 €/m² ·
             4 pièces · 2 ch. · Massy (91300)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (197 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (16 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
             publiée 26/10/2026
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/guy-hoquet-immo-facile-7810396" target="_blank" rel="noopener">Bien’ici</a>
@@ -1548,166 +1182,6 @@
       </div>
       
       <ul class="flags"><li>1290 € : 90 € au-dessus du plafond</li><li>Pasteur 57 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="3288591871" data-pub="1792030727000" data-score="56"
-    data-price="1200" data-rooms="4" data-beds="3"
-    data-surface="68" data-p="58" data-o="23"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement 4 pièces 68 m² orsay 91400 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3288591871" data-url="https://www.leboncoin.fr/ad/locations/3288591871"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/6</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/2f/7a/12/2f7a122bda24d784b73278368f5c491c1a8f4644.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a9/83/51/a98351a43c8afa3fe15358d43bc2b29025bb970f.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/2b/49/76/2b497661dfe26c00945c873c72d87f94d6f01664.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/24/38/e5/2438e597368a0b77b15f2cc3c02940bd4d46b49b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/cd/bd/7c/cdbd7c1a7c3b3fec402b59cf53d561ca476198f9.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/70/34/d1/7034d12ce14b26d2e0a751504e2c5c9ea20fa8c2.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">56<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3288591871" target="_blank" rel="noopener">Appartement 4 pièces 68 m²</a></h3>
-          <div class="meta">
-            <b>1 200 €</b>/mois · 68 m² · 17.6 €/m² ·
-            4 pièces · 3 ch. · Orsay (91400)
-          </div>
-          <div class="when">
-            publiée 15/10/2026
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3288591871" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 58 min</span>
-        <span class="chip ok"><b>Orsay</b> 23 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 32 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      <ul class="flags"><li>Pasteur 58 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-ladresse-1-adresse-14647316" data-pub="1792046018472" data-score="56"
-    data-price="1200" data-rooms="4" data-beds="3"
-    data-surface="67.5" data-p="58" data-o="15"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="appartement orsay 4 pièces 67.50 m² orsay 91400 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-ladresse-1-adresse-14647316" data-url="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/ladresse-1-adresse-14647316"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/6</span><div class="track"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_p_1_4_6_4_7_3_1_6_14647316a.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_web_1_4_6_4_7_3_1_6_14647316b.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_web_1_4_6_4_7_3_1_6_14647316c.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_web_1_4_6_4_7_3_1_6_14647316d.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_web_1_4_6_4_7_3_1_6_14647316e.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ladresse-1-adresse-14647316_media.immo-facile.com_office7_ladresseAc3-lamassia_catalog_images_pr_web_1_4_6_4_7_3_1_6_14647316f.jpg_DATEMAJ_13_10_2026-11_05_17?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">56<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/ladresse-1-adresse-14647316" target="_blank" rel="noopener">Appartement ORSAY 4 pièces 67.50 m²</a></h3>
-          <div class="meta">
-            <b>1 200 €</b>/mois · 67.5 m² · 17.8 €/m² ·
-            4 pièces · 3 ch. · Orsay (91400)
-          </div>
-          <div class="when">
-            publiée 15/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/ladresse-1-adresse-14647316" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 58 min</span>
-        <span class="chip ok"><b>Orsay</b> 15 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 30 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>1290 € : 90 € au-dessus du plafond</li><li>Pasteur 58 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-century-21-202_25_81905" data-pub="1792023258788" data-score="56"
-    data-price="1225" data-rooms="4" data-beds="2"
-    data-surface="66.63" data-p="54" data-o="21"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="appartement 4 pièces orsay orsay 91400 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-century-21-202_25_81905" data-url="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/century-21-202_25_81905"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/7</span><div class="track"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_DD21635E-AE2D-46D0-A6F8-37E87CFFA1C4.jpg?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_AB74EE2E-2C86-4D93-BD2B-FA7C45ABBC2C.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_6E30F547-81FE-47F3-AA3B-5875E8C331D6.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_B1C12F48-738E-4B75-811B-F394908FC666.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_229C4B96-433A-4DEA-807D-13AB593E1A25.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_1BB8611E-66D5-4EEC-BE75-0DC56EBF1B2C.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/century-21-202_25_81905_images.century21.fr_202_25_c21_202_25_81905_1_55A08228-F110-4F22-9891-8ADEC10204D8.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">56<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/century-21-202_25_81905" target="_blank" rel="noopener">appartement 4 pièces Orsay</a></h3>
-          <div class="meta">
-            <b>1 225 €</b>/mois · 66.63 m² · 18.4 €/m² ·
-            4 pièces · 2 ch. · Orsay (91400)
-          </div>
-          <div class="when">
-            publiée 15/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/orsay/appartement/4pieces/century-21-202_25_81905" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 54 min</span>
-        <span class="chip ok"><b>Orsay</b> 21 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 31 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>1280 € : 80 € au-dessus du plafond</li><li>Pasteur 54 min (limite 50)</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-guy-hoquet-immo-facile-7804064" data-pub="1792425364705" data-score="55"
-    data-price="1250" data-rooms="4" data-beds="2"
-    data-surface="74.03" data-p="69" data-o="48"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="superbe t4 meuble a chilly mazarin chilly-mazarin 91380 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-guy-hoquet-immo-facile-7804064" data-url="https://www.bienici.com/annonce/location/chilly-mazarin/appartement/4pieces/guy-hoquet-immo-facile-7804064"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/10</span><div class="track"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064a.jpg_DATEMAJ_19_10_2026-16_33_37?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064b.jpg_DATEMAJ_19_10_2026-16_33_37?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064c.jpg_DATEMAJ_19_10_2026-16_33_37?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064d.jpg_DATEMAJ_19_10_2026-16_33_37?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064e.jpg_DATEMAJ_19_10_2026-16_33_37?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064f.jpg_DATEMAJ_19_10_2026-16_33_38?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064g.jpg_DATEMAJ_19_10_2026-16_33_38?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064h.jpg_DATEMAJ_19_10_2026-16_33_38?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064i.jpg_DATEMAJ_19_10_2026-16_33_38?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/guy-hoquet-immo-facile-7804064_media.immo-facile.com_office11_GUYHOQUET_MASSY_catalog_images_pr_web_7_8_0_4_0_6_4_7804064j.jpg_DATEMAJ_19_10_2026-16_33_38?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">55<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/chilly-mazarin/appartement/4pieces/guy-hoquet-immo-facile-7804064" target="_blank" rel="noopener">SUPERBE T4 MEUBLE A CHILLY MAZARIN</a></h3>
-          <div class="meta">
-            <b>1 250 €</b>/mois · 74.03 m² · 16.9 €/m² ·
-            4 pièces · 2 ch. · Chilly-Mazarin (91380)
-          </div>
-          <div class="when">
-            publiée 19/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/chilly-mazarin/appartement/4pieces/guy-hoquet-immo-facile-7804064" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 69 min</span>
-        <span class="chip ok"><b>Orsay</b> 48 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 35 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>1250 € : 50 € au-dessus du plafond</li><li>Pasteur 69 min (limite 50)</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1734,8 +1208,9 @@
             <b>1 200 €</b>/mois · 56.7 m² · 21.2 €/m² ·
             3 pièces · 2 ch. · Palaiseau (91120)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (207 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe D (45 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-D">D</span></span></div>
           <div class="when">
-            publiée il y a 15 j
+            publiée il y a 19 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/era-2-61065903" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1748,46 +1223,6 @@
       </div>
       
       <ul class="flags"><li>Pasteur 53 min (limite 50)</li><li>note 52/100 sous le seuil 55</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-laforet-immo-facile-52942677" data-pub="1793722077336" data-score="52"
-    data-price="1213" data-rooms="3" data-beds="2"
-    data-surface="58.98" data-p="58" data-o="14"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="appartement orsay 3 pièce(s) 58.98 m² orsay 91400 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-laforet-immo-facile-52942677" data-url="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/laforet-immo-facile-52942677"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/12</span><div class="track"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677a.jpg_DATEMAJ_23_09_2026-12_15_03?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677b.jpg_DATEMAJ_23_09_2026-12_15_03?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677c.jpg_DATEMAJ_23_09_2026-12_15_04?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677d.jpg_DATEMAJ_23_09_2026-12_15_04?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677e.jpg_DATEMAJ_23_09_2026-12_15_05?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677f.jpg_DATEMAJ_23_09_2026-12_15_05?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677g.jpg_DATEMAJ_23_09_2026-12_15_06?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677h.jpg_DATEMAJ_23_09_2026-12_15_06?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677i.jpg_DATEMAJ_23_09_2026-12_15_07?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677j.jpg_DATEMAJ_23_09_2026-12_15_07?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677k.jpg_DATEMAJ_23_09_2026-12_15_08?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52942677_media.immo-facile.com_office9_laforet_orsay_catalog_images_pr_p_5_2_9_4_2_6_7_7_52942677l.jpg_DATEMAJ_23_09_2026-12_15_08?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">52<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/laforet-immo-facile-52942677" target="_blank" rel="noopener">Appartement Orsay 3 pièce(s) 58.98 m²</a></h3>
-          <div class="meta">
-            <b>1 213 €</b>/mois · 58.98 m² · 20.6 €/m² ·
-            3 pièces · 2 ch. · Orsay (91400)
-          </div>
-          <div class="when">
-            publiée il y a 24 j
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/laforet-immo-facile-52942677" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> 58 min</span>
-        <span class="chip ok"><b>Orsay</b> 14 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 30 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>1213 € : 13 € au-dessus du plafond</li><li>Pasteur 58 min (limite 50)</li><li>note 52/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1814,8 +1249,9 @@
             <b>1 258 €</b>/mois · 62.5 m² · 20.1 €/m² ·
             3 pièces · 2 ch. · Longjumeau (91160)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C (95 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (18 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 22 j
+            publiée il y a 26 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/longjumeau/appartement/3pieces/ifsp6a-5479356" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -1828,6 +1264,47 @@
       </div>
       
       <ul class="flags"><li>1258 € : 58 € au-dessus du plafond</li><li>Pasteur 69 min (limite 50)</li><li>note 50/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="pap-466301429" data-pub="0" data-score="50"
+    data-price="1290" data-rooms="3" data-beds="2"
+    data-surface="62" data-p="49" data-o="52"
+    data-zone="Vallee de la Bievre / proche Orsay" data-src="pap" data-q="location meublée : f3 de 62 m² – grand balcon, parking &amp; dpe b – fresnes fresnes 94260 vallee de la bievre / proche orsay">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="pap-466301429" data-url="https://www.pap.fr/annonces/appartement-fresnes-94260-r466301429"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/05/91/05915611515d5007a23689ee8b3dab01/0-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/df/c9/dfc94d08fa89400d28e396ab73e5b424/d-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/83/d6/83d6f02f61153de9207bfad31d0e7a5b/8-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/e8/eb/e8eb2eb68973dba041a3b24beab0d2ef/e-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/bd/86/bd862982508ab545d34cfa9cbacf4bf8/b-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/26/d6/26d63229d8ddf14dad5d2a12a5f5ef1c/2-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/54/14/541406c6aed27aab88219f63daf06d8e/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/4a/6f/4a6fd3981e99c95445a9cb73764fd6c8/4-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">50<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.pap.fr/annonces/appartement-fresnes-94260-r466301429" target="_blank" rel="noopener">Location meublée : F3 de 62 m² – Grand balcon, parking &amp; DPE B – Fresnes</a></h3>
+          <div class="meta">
+            <b>1 290 €</b>/mois · 62 m² · 20.8 €/m² ·
+            3 pièces · 2 ch. · Fresnes (94260)
+          </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe B"><span class="en-lbl">DPE</span><span class="en-letter dpe-B">B</span></span></div>
+          <div class="when">
+            date inconnue
+            <a class="srcbadge s-pap" href="https://www.pap.fr/annonces/appartement-fresnes-94260-r466301429" target="_blank" rel="noopener">PAP</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip ok"><b>Pasteur</b> 49 min</span>
+        <span class="chip ok"><b>Orsay</b> 52 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 36 min</span>
+        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
+      </div>
+      
+      <ul class="flags"><li>1290 € : 90 € au-dessus du plafond</li><li>note 50/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1854,8 +1331,9 @@
             <b>1 200 €</b>/mois · 53 m² · 22.6 €/m² ·
             3 pièces · ? ch. · Clamart (92140)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe F"><span class="en-lbl">DPE</span><span class="en-letter dpe-F">F</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe F"><span class="en-lbl">GES</span><span class="en-letter dpe-F">F</span></span></div>
           <div class="when">
-            publiée il y a 20 j
+            publiée il y a 24 j
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3268237195" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -1868,126 +1346,6 @@
       </div>
       
       <ul class="flags"><li>nombre de chambres non précisé dans l'annonce</li><li>note 46/100 sous le seuil 55</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-mgc-ancien-SNI_0642_333487" data-pub="1795700630874" data-score="45"
-    data-price="1195" data-rooms="3" data-beds=""
-    data-surface="64" data-p="" data-o="19"
-    data-zone="Vallee de la Bievre / proche Orsay" data-src="bienici" data-q="appartement t3 orsay 91400 vallee de la bievre / proche orsay">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-mgc-ancien-SNI_0642_333487" data-url="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/mgc-ancien-SNI_0642_333487"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/7</span><div class="track"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-5-fd-37-e-47-bef-98008-c-1258-dc-4004-f-6-a-07-png?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-e-61051-c-7-f-8-d-7-bdd-8-c-12589-f-200560-bc-9-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-b-515-a-87157521-fb-0-c-1258-d-08003-dc-50-c-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-8823-f-5-f-77-fdaa-127-c-12589-f-200560-adc-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-83057-e-9-bfd-9-f-516-bc-12589-f-200565053-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-fc-0-c-858-dbd-1-a-4-e-47-c-12589-f-200565161-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/mgc-ancien-SNI_0642_333487_photos-a-15823-d-9-a-114-efdfc-12589-f-2005609-df-jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">45<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/mgc-ancien-SNI_0642_333487" target="_blank" rel="noopener">Appartement T3</a></h3>
-          <div class="meta">
-            <b>1 195 €</b>/mois · 64 m² · 18.7 €/m² ·
-            3 pièces · ? ch. · Orsay (91400)
-          </div>
-          <div class="when">
-            publiée il y a 1 j
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/orsay/appartement/3pieces/mgc-ancien-SNI_0642_333487" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> ?</span>
-        <span class="chip ok"><b>Orsay</b> 19 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 33 min</span>
-        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
-      </div>
-      
-      <ul class="flags"><li>nombre de chambres non précisé dans l'annonce</li><li>trajet Pasteur non calculé</li><li>note 45/100 sous le seuil 55</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-ag311656-563132549" data-pub="1795775928342" data-score="44"
-    data-price="1216" data-rooms="3" data-beds="2"
-    data-surface="64" data-p="" data-o="21"
-    data-zone="RER B sud (meilleur compromis)" data-src="bienici" data-q="location f3 meuble avec une place de parking palaiseau 91120 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-ag311656-563132549" data-url="https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/ag311656-563132549"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/12</span><div class="track"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_1.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_2.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_3.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_4.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_5.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_6.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_7.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_8.jpg_INSOON_EB_5512801818_20261127112306?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_9.jpg_INSOON_EB_5512801818_20261127112307?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_10.jpg_INSOON_EB_5512801818_20261127112307?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_11.jpg_INSOON_EB_5512801818_20261127112307?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/ag311656-563132549_photos.ubiflow.net_311656_563132549_photos_12.jpg_INSOON_EB_5512801818_20261127112307?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">44<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/ag311656-563132549" target="_blank" rel="noopener">LOCATION F3 MEUBLE AVEC UNE PLACE DE PARKING</a></h3>
-          <div class="meta">
-            <b>1 216 €</b>/mois · 64 m² · 19.0 €/m² ·
-            3 pièces · 2 ch. · Palaiseau (91120)
-          </div>
-          <div class="when">
-            <span class="new">nouveau</span> publiée il y a 5 h
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/ag311656-563132549" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip bad"><b>Pasteur</b> ?</span>
-        <span class="chip ok"><b>Orsay</b> 21 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 37 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      <ul class="flags"><li>1216 € : 16 € au-dessus du plafond</li><li>trajet Pasteur non calculé</li><li>note 44/100 sous le seuil 55</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="bc-netty-company55012mub-appt-10348" data-pub="1793883618972" data-score="41"
-    data-price="1320" data-rooms="3" data-beds="2"
-    data-surface="50.25" data-p="40" data-o="69"
-    data-zone="Sud parisien / proche 15e" data-src="bienici" data-q="3 pièces entièrement meublé, en excellent état, au sein d'un villejuif 94800 sud parisien / proche 15e">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="bc-netty-company55012mub-appt-10348" data-url="https://www.bienici.com/annonce/location/villejuif/appartement/3pieces/netty-company55012mub-appt-10348"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/12</span><div class="track"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878756_LA10348_6_original.jpg?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878757_LA10348_7_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878760_LA10348_8_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878750_LA10348_3_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878752_LA10348_4_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878754_LA10348_5_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878746_LA10348_1_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878748_LA10348_2_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878762_LA10348_9_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878764_LA10348_10_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878765_LA10348_11_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/netty-company55012mub-appt-10348_img.netty.immo_productcw_company55012mub_4_LA10348_1793878767_LA10348_12_original.jpg?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">41<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/villejuif/appartement/3pieces/netty-company55012mub-appt-10348" target="_blank" rel="noopener">3 pièces entièrement meublé, en excellent état, au sein d'un</a></h3>
-          <div class="meta">
-            <b>1 320 €</b>/mois · 50.25 m² · 26.3 €/m² ·
-            3 pièces · 2 ch. · Villejuif (94800)
-          </div>
-          <div class="when">
-            publiée il y a 22 j
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/villejuif/appartement/3pieces/netty-company55012mub-appt-10348" target="_blank" rel="noopener">Bien’ici</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 40 min</span>
-        <span class="chip ok"><b>Orsay</b> 69 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 43 min</span>
-        <span class="chip neutral"><b>zone</b> Sud parisien / proche 15e</span>
-      </div>
-      
-      <ul class="flags"><li>1320 € : 120 € au-dessus du plafond</li><li>note 41/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -2014,8 +1372,9 @@
             <b>1 100 €</b>/mois · 42 m² · 26.2 €/m² ·
             3 pièces · 2 ch. · Garches (92380)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (238 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe B (7 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-B">B</span></span></div>
           <div class="when">
-            publiée il y a 22 j
+            publiée il y a 26 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/garches/appartement/3pieces/safti-1-1692026" target="_blank" rel="noopener">Bien’ici</a> <span class="also">+</span> <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3302724197" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -2054,8 +1413,9 @@
             <b>1 279 €</b>/mois · 49.79 m² · 25.7 €/m² ·
             3 pièces · 2 ch. · Clamart (92140)
           </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe E (266 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-E">E</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe E (37 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-E">E</span></span></div>
           <div class="when">
-            publiée il y a 7 j
+            publiée il y a 11 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/clamart/appartement/3pieces/ifsp6a-4041241" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -2084,7 +1444,7 @@
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="pap-466002446" data-url="https://www.pap.fr/annonces/appartement-fresnes-94260-r466002446"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/7</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/a9/ab/a9ab97fe45b2961713657e5ae5c7e130/a-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/96/fb/96fb33ed4e88cc586da6b1ba70782f66/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/68/f4/68f4e428fb5d1c6a168f24f5cffb3ebb/6-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/77/8c/778c611e6cdce91b28cad91c552f1143/7-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/cd/70/cd7025f19f7392c67274ce153911af53/c-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/5d/14/5d14e7c4a481fe93447e8998203c4d65/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/43/b5/43b5adfe4ffde288a4255181c13e87ed/4-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/bc/43/bc43d5879847dc726966fb7aa85d6dac/b-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/97/7d/977d044f7a24226739ce09c26c3f3d7a/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/68/f4/68f4e428fb5d1c6a168f24f5cffb3ebb/6-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/0a/65/0a65f2ab61bebdc7571cd19ffaea2cae/0-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/9a/59/9a59bd1859cf57da49401d3df9f54680/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/51/5f/515fa2e7ff6052e617eacae4af07d866/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/5d/14/5d14e7c4a481fe93447e8998203c4d65/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/95/48/95487654388d0330b513b4f776c30aa6/9-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">37<small>/100</small></div>
@@ -2094,6 +1454,7 @@
             <b>944 €</b>/mois · 52 m² · 18.2 €/m² ·
             3 pièces · 2 ch. · Fresnes (94260)
           </div>
+          
           <div class="when">
             date inconnue
             <a class="srcbadge s-pap" href="https://www.pap.fr/annonces/appartement-fresnes-94260-r466002446" target="_blank" rel="noopener">PAP</a>
@@ -2134,8 +1495,9 @@
             <b>1 180 €</b>/mois · 58.58 m² · 20.1 €/m² ·
             3 pièces · 2 ch. · Antony (92160)
           </div>
+          
           <div class="when">
-            repérée il y a 15 j
+            repérée il y a 19 j
             <a class="srcbadge s-citya" href="https://www.citya.com/annonces/location/appartement/antony-92160/GES01070007-584" target="_blank" rel="noopener">Citya</a>
           </div>
         </div>
@@ -2158,12 +1520,12 @@
   </article>
   </section>
 
-<details><summary>354 annonce(s) écartée(s) — dont 30 colocation(s) / prix suspects</summary>
+<details><summary>359 annonce(s) écartée(s) — dont 28 colocation(s) / prix suspects</summary>
 <p class="sub">Colocations et prix sous 12 €/m² : ce ne sont pas des logements entiers, écartés volontairement.</p>
-<ul><li><b>Paris 14e</b> · 1 350 € · Location Appartement - 1 pièces - 30 m² - Paris - (75) — <i>1350 € &gt; 1320 €, 1 pièces &lt; 3, 0 ch. &lt; 2, 30 m² &lt; 35</i></li><li><b>Palaiseau</b> · 1 250 € · PALAISEAU 2 PIÈCES MEUBLÉ AVEC TERRASSE ET JARDIN PRIVATIF — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bourg-la-Reine</b> · 1 105 € · Appartement Bourg La Reine 2 pièce(s) 47.86 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 831 € · VIROLAY: Appartement refait à neuf de 2 pièces en dernier éta — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 24.65 m² &lt; 35</i></li><li><b>Bagneux</b> · 941 € · appartement 2 pièces Bagneux — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Antony</b> · 1 092 € · T2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Issy-les-Moulineaux</b> · 900 € · LOCATION STUDIO ISSY-LES-MOULINEAUX — <i>1 pièces &lt; 3, 28.71 m² &lt; 35</i></li><li><b>Châtillon</b> · 1 129 € · Appartement à louer Châtillon — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Gentilly</b> · 1 179 € · 2 pièces lumineux avec terrasse — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 050 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 9.7 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 050 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 9.6 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 200 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 15 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 250 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 16.17 m² &lt; 35</i></li><li><b>Chilly-Mazarin</b> · 646 € · STUDIO + PARKING EXTERIEUR — <i>1 pièces &lt; 3, 27.4 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 000 € · STUDIO 30 M² – MÉTRO LIGNE 7 AU PIED DE L'IMMEUBLE — <i>1 pièces &lt; 3, 30 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 10.72 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 10.19 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 12.74 m² &lt; 35</i></li><li><b>Chaville</b> · 1 200 € · Appartement Chaville 2 pièce(s) 41 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Issy-les-Moulineaux</b> · 1 350 € · 2 Pièces Terrasse Jardin Parking — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Vanves</b> · 1 290 € · BEAU DEUX PIÈCES DE 45 M² LOUE VIDE AVEC BALCON, CAVE ET PARKING — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Châtillon</b> · 1 250 € · F2 MEUBLE — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 926 € · T1 — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 26 m² &lt; 35</i></li><li><b>Châtillon</b> · 748 € · T2 de 28,44 m² à Châtillon — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 847 € · appartement 1 pièces Issy-les-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 22.92 m² &lt; 35</i></li><li><b>Orsay</b> · 862 € · appartement 2 pièces Orsay — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 208 € · appartement 2 pièces Le Kremlin-Bicêtre — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Palaiseau</b> · 1 380 € · Appartement  3 pièce(s) 65 m² - PALAISEAU — <i>1380 € &gt; 1320 €</i></li><li><b>Paris 14e</b> · 1 145 € · Appartement à louer Paris — <i>1 pièces &lt; 3, 29.48 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 008 € · 2 PIÈCES – EMPLACEMENT IDÉAL – MÉTRO, TRAMWAY ET COMMERCE — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33 m² &lt; 35</i></li><li><b>Viroflay</b> · 725 € · Appartement Viroflay 1 pièce(s) 15 m2 — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 15 m² &lt; 35</i></li><li><b>Sèvres</b> · 1 368 € · Appartement Sevres 3 pièce(s) 64 m2 — <i>1368 € &gt; 1320 €</i></li><li><b>Villejuif</b> · 1 010 € · CHARMANT 2 PIÈCES MEUBLÉ – DERNIER ÉTAGE — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Cachan</b> · 1 098 € · 3 pièces meuble — <i>32.79 m² &lt; 35</i></li><li><b>Palaiseau</b> · 929 € · Appartement 2 pièces / cave / parking extérieur — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Massy</b> · 932 € · Appartement 2 Pièces + parking en sous-sol — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 740 € · Studio / 13m² / Porte de Versailles (Ligne 12) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 13 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 012 € · appartement 1 pièces Issy-les-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27.06 m² &lt; 35</i></li><li><b>Orsay</b> · 670 € · Appartement Orsay 1 pièce(s) 10.87 m² — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 10.87 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 331 € · Studio — <i>1331 € &gt; 1320 €, 1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Bourg-la-Reine</b> · 1 350 € · Appartement 2 pièces Bourg la Reine proche centre-ville — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bourg-la-Reine</b> · 910 € · Appartement à louer Bourg-la-Reine — <i>1 pièces &lt; 3, 25.21 m² &lt; 35</i></li><li><b>Meudon</b> · 840 € · Appartement de 1 pièces — <i>1 pièces &lt; 3, 23.4799995422363 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 020 € · Studio location vide / Les passages / Boulogne Billancourt / — <i>1 pièces &lt; 3, 34.87 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 350 € · 2 Pièces 34m2 meublé entre ALESIA et le Parc MONTSOURIS — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 34 m² &lt; 35</i></li><li><b>Paris 15e</b> · 695 € · Studio / 13m² / Boucicaut (Ligne 8) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 13 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 250 € · T2 / 33m² / Issy (RER C) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33 m² &lt; 35</i></li><li><b>Vanves</b> · 1 350 € · T2 / 40m² / Vanves - Malakoff (Ligne N) — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 155 € · Appartement 2 pièces meublé - Porte de Versailles (75015) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>CHATILLON</b> · 868 € · Location grand studio à Chatillon — <i>1 pièces &lt; 3, 28.35 m² &lt; 35</i></li><li><b>Gif-sur-Yvette</b> · 680 € · Gif sur Yvette (Chevry) Studette  meublée de 18 m² avec jardin de 20 m — <i>1 pièces &lt; 3, 18 m² &lt; 35</i></li><li><b>Palaiseau</b> · 908 € · Appartement 2 Pièces + cave + parking extérieur — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Châtillon</b> · 790 € · CHÂTILLON STUDIO 28.56m² — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Bagneux</b> · 1 245 € · Appartement Bagneux 2 pièce(s) 37 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 15 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 289 € · T2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 337 € · Paris XIIIe - Olympiades - Maryse Bastié — <i>1337 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Vanves</b> · 890 € · VANVES PARC PIC - STUDIO MEUBLE NEUF A LOUER DE 22 M² — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 22.1 m² &lt; 35</i></li><li><b>Longjumeau</b> · 1 080 € · T2 / 52m² / Longjumeau (RER C) — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Vanves</b> · 1 280 € · Appartement Vanves 2 pièce(s) — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 909 € · Appartement à louer 1 pièce 39m² - Viroflay (78) — <i>1 pièces &lt; 3, 0 ch. &lt; 2</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 069 € · Location T2 meublé - Balcon - 36 Avenue de Fontainebleau, 94270, Le Kr — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 950 € · appartement 1 pièces Boulogne-Billancourt — <i>1 pièces &lt; 3, 13.2 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 950 € · appartement 1 pièces Boulogne-Billancourt — <i>1 pièces &lt; 3, 11.2 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14.98 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 11.9 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 11.86 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 949 € · Studio 1 pièce 92100 — <i>1 pièces &lt; 3, 28.29 m² &lt; 35</i></li><li><b>Paris 13e</b> · 950 € · appartement 1 pièces Paris 13e — <i>1 pièces &lt; 3, 9.64 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 990 € · appartement 1 pièces Boulogne-Billancourt — <i>1 pièces &lt; 3, 11.1 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 990 € · appartement 1 pièces Boulogne-Billancourt — <i>1 pièces &lt; 3, 10.7 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 940 € · Appartement 1 pièce 27m2 — <i>1 pièces &lt; 3, 27.52 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 275 € · Beau 2 pièces meublé — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 32.71 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 770 € · Appartement Meublé- RDC -  20,27 m² - T1 - Proche Tram T2 — <i>1 pièces &lt; 3, 20 m² &lt; 35</i></li><li><b>Meudon</b> · 1 260 € · MEUDON Route des gardes-2p-Balcon Parking cave-50m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Vanves</b> · 960 € · Studio / 37m² / Porte de Vanves (Ligne 13) — <i>1 pièces &lt; 3, 0 ch. &lt; 2</i></li><li><b>Meudon</b> · 1 100 € · T2 / 27m² / Meudon Val Fleury (RER C) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 117 € · APPARTEMENT DE 2 PIECES DE 33m² au Kremlin-Bicêtre — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33.26 m² &lt; 35</i></li><li><b>Viroflay</b> · 859 € · Spacieux studio de 37m² — <i>1 pièces &lt; 3</i></li><li><b>Issy-les-Moulineaux</b> · 1 050 € · RUE ERNEST RENAN — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 25.45 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 352 € · Rue Letellier — <i>1352 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 14e</b> · 1 180 € · A louer 2 pièces — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Antony</b> · 1 282 € · Antony — <i>1 ch. &lt; 2</i></li><li><b>Paris 13e</b> · 1 000 € · Appartement 1 pièce(s) 23 m2 — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 22 m² &lt; 35</i></li><li><b>Wissous</b> · 1 350 € · appartement 4 pièces Wissous — <i>1350 € &gt; 1320 €</i></li><li><b>Boulogne-Billancourt</b> · 865 € · PORTE DE ST CLOUD- MARCEL SEMBAT — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 24 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 380 € · 2 pièces MEUBLÉ avec parking — <i>1380 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>Massy</b> · 836 € · Appartement 2 pièces + cave — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Orsay</b> · 774 € · STUDIO CENTRE VILLE ORSAY — <i>1 pièces &lt; 3, 32.26 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 980 € · T2 / 26m² / Marcel Sembat (Ligne 9) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 26 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · Studio / 28m² / Vaugirard (Ligne 12) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 900 € · STUDIO MEUBLÉ 17 m² REFAIT A NEUF- BOULOGNE MARCEL SEMBAT — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 16 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 925 € · STUDIO MEUBLÉ 18 m² REFAIT A NEUF - BOULOGNE MARCEL SEMBAT — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 250 € · GRAND STUDIO MEUBLÉ 29 m² - BOULOGNE MARCEL SEMBAT — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Gif-sur-Yvette</b> · 775 € · appartement 1 pièces Gif-sur-Yvette — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 34.7 m² &lt; 35</i></li><li><b>Massy</b> · 803 € · appartement 1 pièces Massy — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 32.78 m² &lt; 35</i></li><li><b>Montrouge</b> · 1 140 € · appartement 2 pièces Montrouge — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 30.96 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 289 € · T1 — <i>1 pièces &lt; 3</i></li><li><b>Châtillon</b> · 899 € · Châtillon – Studio meublé avec balcon — <i>1 pièces &lt; 3, 27 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 166 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 31 m² &lt; 35</i></li></ul>
+<ul><li><b>Boulogne-Billancourt</b> · 1 014 € · 2 Pièces loué vide Rue Thiers à BOULOGNE — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 30.05 m² &lt; 35</i></li><li><b>Palaiseau</b> · 560 € · Studio MEUBLÉ — <i>1 pièces &lt; 3, 17.13 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 215 € · GRAND STUDIO 34,63 m² – VUE DÉGAGÉE – CAVE — <i>1 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 171 € · SUPERBE 2 PIECES DE 46m² - LOURMEL — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 939 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 049 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 100 € · Appartement 2 pièce(s) 35 m² — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 32 m² &lt; 35</i></li><li><b>Saint-Cloud</b> · 995 € · appartement 2 pièces Saint-Cloud — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27.21 m² &lt; 35</i></li><li><b>Châtillon</b> · 819 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Montrouge</b> · 929 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Antony</b> · 712 € · A LOUER STUDIO MEUBLE ANTONY — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 18.56 m² &lt; 35</i></li><li><b>Antony</b> · 926 € · A louer Antony Type 2 meublé — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 25.74 m² &lt; 35</i></li><li><b>Montrouge</b> · 950 € · Studio meublé lumineux à Montrouge — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27 m² &lt; 35</i></li><li><b>Paris</b> · 850 € · Appartement à louer 1 pièce 15.6m² - Paris 15e Arrondissement (75015) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 15.6 m² &lt; 35</i></li><li><b>Arcueil</b> · 1 250 € · ARCUEIL – BEAU T2 LUMINEUX AVEC BELLE HAUTEUR SOUS PLAFOND (44 m²) — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 1 195 € · Location Appartement 2 pièces — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 200 € · 2 PIECES MEUBLEES — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>Châtillon</b> · 900 € · Châtillon – Studio meublé avec balcon — <i>1 pièces &lt; 3, 27.39 m² &lt; 35</i></li><li><b>Bagneux</b> · 945 € · Studio meublé 25m² - Bagneux — <i>1 pièces &lt; 3, 25 m² &lt; 35</i></li><li><b>Malakoff</b> · 669 € · Studio Malakoff — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Chilly-Mazarin</b> · 700 € · Studio / 20m² / Chilly Mazarin (RER C) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 20 m² &lt; 35</i></li><li><b>Châtillon</b> · 1 250 € · T2 / 44m² / Châtillon-Montrouge (Ligne 13) — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Montrouge</b> · 1 100 € · T1 — <i>1 pièces &lt; 3, 21 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 360 € · PARIS 15 - CAMBRONNE — <i>1360 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 32.74 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 000 € · Studio Refait neuf Boulogne Billancourt 1 pièce(s) 27.77 m2 — <i>1 pièces &lt; 3, 27.77 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 110 € · STUDIO Boulogne — <i>1 pièces &lt; 3, 32.8 m² &lt; 35</i></li><li><b>Châtillon</b> · 860 € · Appartement avec balcon - Chatillon — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28.5 m² &lt; 35</i></li><li><b>Meudon</b> · 1 350 € · Duplex meublé de 25 m² avec terrasse à louer – Rue de Paris, Meudon — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14.5 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 15.08 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 11.63 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 240 € · appartement 1 pièces Paris 14e — <i>1 pièces &lt; 3, 24.69 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 350 € · appartement 2 pièces Paris 14e — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 30.34 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 322 € · Location Appartement 2 pièces — <i>1322 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Massy</b> · 875 € · Location Appartement 1 pièce — <i>1 pièces &lt; 3, 29.6 m² &lt; 35</i></li><li><b>Arcueil</b> · 737 € · appartement 1 pièces Arcueil — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27.2 m² &lt; 35</i></li><li><b>Bagneux</b> · 1 050 € · appartement 2 pièces Bagneux — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bourg-la-Reine</b> · 1 300 € · appartement 2 pièces Bourg-la-Reine — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bagneux</b> · 1 375 € · appartement 2 pièces Bagneux — <i>1375 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Longjumeau</b> · 705 € · Appartement Longjumeau 1 pièce(s) 23.65 m2 — <i>1 pièces &lt; 3, 23.65 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 180 € · Paris 14e   Plaisance   2 pièces meublé sur cour, calme, ave — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 31.88 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 158 € · Appartement 1 pièce(s) 33 m2 — <i>1 pièces &lt; 3, 33 m² &lt; 35</i></li><li><b>Chilly-Mazarin</b> · 850 € · appartement 2 pièces Chilly-Mazarin — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 356 € · appartement 2 pièces Le Kremlin-Bicêtre — <i>1356 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Issy-les-Moulineaux</b> · 880 € · ISSY-LES-MOULINEAUX – RUE BARBÈS – STUDIO DE 23,22 M² — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Villejuif</b> · 1 133 € · Appartement 2 Pièces Villejuif — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 150 € · PARKING AVEC BORNE ELECTRIQUE METRO CONVENTION — <i>11 m² &lt; 35</i></li><li><b>Sèvres</b> · 1 078 € · APPARTEMENT SEVRES Rive Droite - 2 pièce(s) - 36 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 1 027 € · Studio 1 pièce 92100 — <i>1 pièces &lt; 3, 33.4 m² &lt; 35</i></li><li><b>Gentilly</b> · 1 368 € · GRAND 2 PIECES 52m2 Cité Verte - 4ème droite — <i>1368 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Sèvres</b> · 980 € · Agréable Studio de 35 m2  À Louer — <i>1 pièces &lt; 3, 0 ch. &lt; 2</i></li><li><b>Arcueil</b> · 990 € · Appartement — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 32 m² &lt; 35</i></li><li><b>Palaiseau</b> · 1 090 € · PALAISEAU ? APPARTEMENT 2 PIÈCES DE 49,01 M² AVEC VÉRANDA, JARDIN ET G — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 14e</b> · 1 350 € · Location Appartement - 1 pièces - 30 m² - Paris - (75) — <i>1350 € &gt; 1320 €, 1 pièces &lt; 3, 0 ch. &lt; 2, 30 m² &lt; 35</i></li><li><b>Palaiseau</b> · 1 250 € · PALAISEAU 2 PIÈCES MEUBLÉ AVEC TERRASSE ET JARDIN PRIVATIF — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bourg-la-Reine</b> · 1 105 € · Appartement Bourg La Reine 2 pièce(s) 47.86 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 831 € · VIROLAY: Appartement refait à neuf de 2 pièces en dernier éta — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 24.65 m² &lt; 35</i></li><li><b>Antony</b> · 1 092 € · T2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Issy-les-Moulineaux</b> · 900 € · LOCATION STUDIO ISSY-LES-MOULINEAUX — <i>1 pièces &lt; 3, 28.71 m² &lt; 35</i></li><li><b>Châtillon</b> · 1 129 € · Appartement à louer Châtillon — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 050 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 9.7 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 050 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 9.6 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 200 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 15 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 250 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 16.17 m² &lt; 35</i></li><li><b>Chilly-Mazarin</b> · 646 € · STUDIO + PARKING EXTERIEUR — <i>1 pièces &lt; 3, 27.4 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 000 € · STUDIO 30 M² – MÉTRO LIGNE 7 AU PIED DE L'IMMEUBLE — <i>1 pièces &lt; 3, 30 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 10.72 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 10.19 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 12.74 m² &lt; 35</i></li><li><b>Chaville</b> · 1 200 € · Appartement Chaville 2 pièce(s) 41 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Vanves</b> · 1 290 € · BEAU DEUX PIÈCES DE 45 M² LOUE VIDE AVEC BALCON, CAVE ET PARKING — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Châtillon</b> · 1 250 € · F2 MEUBLE — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Châtillon</b> · 748 € · T2 de 28,44 m² à Châtillon — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 847 € · appartement 1 pièces Issy-les-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 22.92 m² &lt; 35</i></li><li><b>Orsay</b> · 862 € · appartement 2 pièces Orsay — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 208 € · appartement 2 pièces Le Kremlin-Bicêtre — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Palaiseau</b> · 1 380 € · Appartement  3 pièce(s) 65 m² - PALAISEAU — <i>1380 € &gt; 1320 €</i></li><li><b>Paris 14e</b> · 1 145 € · Appartement à louer Paris — <i>1 pièces &lt; 3, 29.48 m² &lt; 35</i></li><li><b>Le Kremlin-Bicêtre</b> · 1 008 € · 2 PIÈCES – EMPLACEMENT IDÉAL – MÉTRO, TRAMWAY ET COMMERCE — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33 m² &lt; 35</i></li><li><b>Viroflay</b> · 725 € · Appartement Viroflay 1 pièce(s) 15 m2 — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 15 m² &lt; 35</i></li><li><b>Sèvres</b> · 1 368 € · Appartement Sevres 3 pièce(s) 64 m2 — <i>1368 € &gt; 1320 €</i></li><li><b>Villejuif</b> · 1 010 € · CHARMANT 2 PIÈCES MEUBLÉ – DERNIER ÉTAGE — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Cachan</b> · 1 098 € · 3 pièces meuble — <i>32.79 m² &lt; 35</i></li><li><b>Palaiseau</b> · 929 € · Appartement 2 pièces / cave / parking extérieur — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Massy</b> · 932 € · Appartement 2 Pièces + parking en sous-sol — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 740 € · Studio / 13m² / Porte de Versailles (Ligne 12) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 13 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 012 € · appartement 1 pièces Issy-les-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27.06 m² &lt; 35</i></li><li><b>Orsay</b> · 670 € · Appartement Orsay 1 pièce(s) 10.87 m² — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 10.87 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 331 € · Studio — <i>1331 € &gt; 1320 €, 1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Bourg-la-Reine</b> · 1 350 € · Appartement 2 pièces Bourg la Reine proche centre-ville — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Bourg-la-Reine</b> · 910 € · Appartement à louer Bourg-la-Reine — <i>1 pièces &lt; 3, 25.21 m² &lt; 35</i></li><li><b>Meudon</b> · 840 € · Appartement de 1 pièces — <i>1 pièces &lt; 3, 23.4799995422363 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 350 € · 2 Pièces 34m2 meublé entre ALESIA et le Parc MONTSOURIS — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 34 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 774 € · Appartement Boulogne Billancourt 1 pièce(s) 14.69 m2 — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 14.69 m² &lt; 35</i></li><li><b>Paris 15e</b> · 695 € · Studio / 13m² / Boucicaut (Ligne 8) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 13 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 250 € · T2 / 33m² / Issy (RER C) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33 m² &lt; 35</i></li><li><b>Vanves</b> · 1 350 € · T2 / 40m² / Vanves - Malakoff (Ligne N) — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 1 155 € · Appartement 2 pièces meublé - Porte de Versailles (75015) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>CHATILLON</b> · 868 € · Location grand studio à Chatillon — <i>1 pièces &lt; 3, 28.35 m² &lt; 35</i></li></ul>
 </details>
 </div>
-<script>window.__LIVE__ = {"api":"https://www.bienici.com/realEstateAds.json","pageSize":60,"pages":2,"target":1100,"maxPrice":1200,"priceCeil":1320,"minRooms":3,"minBedrooms":2,"minSurface":35,"minEurPerM2":12,"anchors":{"pasteur":{"ideal":30,"max":50},"orsay":{"ideal":45,"max":75},"car":{"ideal":45,"weight":8}},"zones":["-29251","-33504","-33505","-53801","-53650","-57750","-37041","-48862","-103967","-104479","-37026","-37027","-59321","-29036","-37020","-37025","-105122","-105146","-85527","-9522","-395036","-395443","-28036","-52770","-23773","-29244","-70355","-395488","-103395","-23772","-9520","-9530","-72020","-31340","-31341","-31339","-31338","-72148","-72019","-30294"],"zips":{"75013":[52,39,36,"Paris 15e et proche"],"75014":[52,39,36,"Sud parisien / proche 15e"],"75015":[52,39,36,"Paris 15e et proche"],"78220":[30,51,47,"Paris 15e et proche"],"78350":[52,39,36,"Vallee de la Bievre / proche Orsay"],"91120":[53,30,36,"RER B sud (meilleur compromis)"],"91160":[69,48,30,"Vallee de la Bievre / proche Orsay"],"91190":[52,39,39,"RER B sud (meilleur compromis)"],"91300":[55,34,35,"RER B sud (meilleur compromis)"],"91320":[59,57,36,"Vallee de la Bievre / proche Orsay"],"91370":[52,39,36,"Vallee de la Bievre / proche Orsay"],"91380":[69,48,35,"Vallee de la Bievre / proche Orsay"],"91400":[58,21,32,"Vallee de la Bievre / proche Orsay"],"91430":[52,39,36,"Vallee de la Bievre / proche Orsay"],"91440":[58,39,34,"RER B sud (meilleur compromis)"],"91570":[52,39,36,"Vallee de la Bievre / proche Orsay"],"92100":[52,39,36,"Paris 15e et proche"],"92120":[52,39,36,"Sud parisien / proche 15e"],"92130":[52,39,36,"Sud parisien / proche 15e"],"92140":[36,60,48,"Sud parisien / proche 15e"],"92160":[44,40,37,"RER B sud (meilleur compromis)"],"92170":[52,39,36,"Sud parisien / proche 15e"],"92190":[52,39,36,"Paris 15e et proche"],"92210":[52,39,36,"Paris 15e et proche"],"92220":[41,59,46,"Sud parisien / proche 15e"],"92240":[52,39,36,"Sud parisien / proche 15e"],"92310":[52,39,36,"Paris 15e et proche"],"92320":[34,44,45,"Sud parisien / proche 15e"],"92340":[52,39,36,"RER B sud (meilleur compromis)"],"92370":[37,54,45,"Paris 15e et proche"],"92380":[56,74,51,"Paris 15e et proche"],"92410":[52,39,36,"Paris 15e et proche"],"94110":[52,39,36,"RER B sud (meilleur compromis)"],"94230":[52,39,36,"RER B sud (meilleur compromis)"],"94250":[52,39,36,"RER B sud (meilleur compromis)"],"94260":[42,53,37,"Vallee de la Bievre / proche Orsay"],"94270":[52,39,36,"Sud parisien / proche 15e"],"94800":[40,69,43,"Sud parisien / proche 15e"]}};</script>
+<script>window.__LIVE__ = {"api":"https://www.bienici.com/realEstateAds.json","pageSize":60,"pages":2,"target":1100,"maxPrice":1200,"priceCeil":1320,"minRooms":3,"minBedrooms":2,"minSurface":35,"minEurPerM2":12,"anchors":{"pasteur":{"ideal":30,"max":50},"orsay":{"ideal":45,"max":75},"car":{"ideal":45,"weight":8}},"zones":["-29251","-33504","-33505","-53801","-53650","-57750","-37041","-48862","-103967","-104479","-37026","-37027","-59321","-29036","-37020","-37025","-105122","-105146","-85527","-9522","-395036","-395443","-28036","-52770","-23773","-29244","-70355","-395488","-103395","-23772","-9520","-9530","-72020","-31340","-31341","-31339","-31338","-72148","-72019","-30294"],"zips":{"75013":[50,44,36,"Paris 15e et proche"],"75014":[50,44,36,"Sud parisien / proche 15e"],"75015":[50,44,36,"Paris 15e et proche"],"78220":[30,51,47,"Paris 15e et proche"],"78350":[50,44,36,"Vallee de la Bievre / proche Orsay"],"91120":[53,24,36,"RER B sud (meilleur compromis)"],"91160":[69,51,30,"Vallee de la Bievre / proche Orsay"],"91190":[50,44,39,"RER B sud (meilleur compromis)"],"91300":[56,30,35,"RER B sud (meilleur compromis)"],"91320":[59,57,36,"Vallee de la Bievre / proche Orsay"],"91370":[50,44,36,"Vallee de la Bievre / proche Orsay"],"91380":[50,60,36,"Vallee de la Bievre / proche Orsay"],"91400":[50,44,36,"Vallee de la Bievre / proche Orsay"],"91430":[50,44,36,"Vallee de la Bievre / proche Orsay"],"91440":[50,44,34,"RER B sud (meilleur compromis)"],"91570":[50,44,37,"Vallee de la Bievre / proche Orsay"],"92100":[50,44,36,"Paris 15e et proche"],"92120":[50,44,36,"Sud parisien / proche 15e"],"92130":[50,44,36,"Sud parisien / proche 15e"],"92140":[36,60,48,"Sud parisien / proche 15e"],"92160":[46,40,37,"RER B sud (meilleur compromis)"],"92170":[50,44,36,"Sud parisien / proche 15e"],"92190":[50,44,36,"Paris 15e et proche"],"92210":[50,44,36,"Paris 15e et proche"],"92220":[50,44,36,"Sud parisien / proche 15e"],"92240":[50,44,36,"Sud parisien / proche 15e"],"92310":[50,44,36,"Paris 15e et proche"],"92320":[50,44,36,"Sud parisien / proche 15e"],"92340":[50,44,36,"RER B sud (meilleur compromis)"],"92370":[50,44,36,"Paris 15e et proche"],"92380":[64,74,55,"Paris 15e et proche"],"92410":[50,44,36,"Paris 15e et proche"],"94110":[50,44,36,"RER B sud (meilleur compromis)"],"94230":[50,44,36,"RER B sud (meilleur compromis)"],"94250":[50,44,36,"RER B sud (meilleur compromis)"],"94260":[43,52,37,"Vallee de la Bievre / proche Orsay"],"94270":[50,44,36,"Sud parisien / proche 15e"],"94800":[50,44,36,"Sud parisien / proche 15e"]}};</script>
 <script>function taillesChambres(texte) {
   const t = String(texte || '')
     .normalize('NFD')
@@ -2571,6 +1933,21 @@ function resumeChambres(tailles, nb) {
     return 'il y a ' + Math.round(hh / 24) + ' j';
   }
 
+  // Meme pastille que la carte rendue par le PC : lettre A-G de l'annonce,
+  // valeur chiffree en infobulle. Rien si le site ne publie pas la classe.
+  function energyPill(label, letter, value) {
+    var l = String(letter || '').toUpperCase();
+    if (!/^[A-G]$/.test(l)) return '';
+    var unit = label === 'DPE' ? 'kWh/m²/an' : 'kg CO₂/m²/an';
+    var n = Number(value);
+    var title = (label === 'DPE'
+      ? 'Diagnostic de performance énergétique'
+      : "Indice d'émission de gaz à effet de serre") +
+      ' : classe ' + l + (n > 0 ? ' (' + n + ' ' + unit + ')' : '');
+    return '<span class="en" title="' + h(title) + '"><span class="en-lbl">' + label + '</span>' +
+      '<span class="en-letter dpe-' + l + '">' + l + '</span></span>';
+  }
+
   function liveCard(a) {
     var imgs = a.images && a.images.length ? a.images : (a.image ? [a.image] : []);
     var gal;
@@ -2615,6 +1992,7 @@ function resumeChambres(tailles, nb) {
     var badge = bucket === 'match'
       ? '<span class="bucket b-ret">Retenu</span>'
       : '<span class="bucket b-hes">Hésitation</span>';
+    var energy = energyPill('DPE', a.dpe, a.dpeValue) + energyPill('GES', a.ges, a.gesValue);
 
     return '<article class="card live ' + bucket + '" data-id="' + h(a.id) +
       '" data-pub="' + pubAt + '" data-score="' + (a.score || 0) + '"' +
@@ -2633,6 +2011,7 @@ function resumeChambres(tailles, nb) {
       '<div class="meta"><b>' + euros(a.price) + '</b>/mois · ' + h(a.surface == null ? '?' : a.surface) + ' m² · ' +
       eurM2 + ' €/m² · ' + h(a.rooms == null ? '?' : a.rooms) + ' pièces · ' +
       h(a.bedrooms == null ? '?' : a.bedrooms) + ' ch. · ' + h(a.city) + ' (' + h(a.zip) + ')</div>' +
+      (energy ? '<div class="energy">' + energy + '</div>' : '') +
       '<div class="when"><span class="new">nouvelle</span> publiée ' + age + ' ' +
       '<a class="srcbadge s-bienici" href="' + h(a.url) + '" target="_blank" rel="noopener">Bien’ici</a></div>' +
       '</div></header>' +
@@ -2749,6 +2128,11 @@ function resumeChambres(tailles, nb) {
       rooms: rooms,
       bedrooms: beds,
       surface: surface,
+      // classes reprises telles quelles de l'API Bien'ici
+      dpe: a.energyClassification || null,
+      ges: a.greenhouseGazClassification || null,
+      dpeValue: Number(a.energyValue) || null,
+      gesValue: Number(a.greenhouseGazValue) || null,
       pubAt: a.publicationDate ? new Date(a.publicationDate).getTime() : 0,
       images: photos.slice(0, 10).map(function (p) { return sized(p, 520, 390); }),
       image: photos[0] ? sized(photos[0], 400, 300) : null,
@@ -2814,6 +2198,21 @@ function resumeChambres(tailles, nb) {
       var i;
       for (i = 0; i < liveAds.length; i++) connus[liveAds[i].id] = 1;
       for (i = 0; i < cards.length; i++) connus[cards[i].dataset.id] = 1;
+
+      // Complete les annonces deja affichees avec les classes DPE/GES du jour
+      // (les anciennes entrées du telephone n'en avaient pas).
+      for (i = 0; i < list.length; i++) {
+        var maj = toLiveAd(list[i]);
+        if (!maj || (!maj.dpe && !maj.ges)) continue;
+        for (var n = 0; n < liveAds.length; n++) {
+          if (liveAds[n].id === maj.id) {
+            liveAds[n].dpe = maj.dpe;
+            liveAds[n].ges = maj.ges;
+            liveAds[n].dpeValue = maj.dpeValue;
+            liveAds[n].gesValue = maj.gesValue;
+          }
+        }
+      }
 
       // On ne garde que ce qui est paru depuis la derniere visite sur ce telephone
       // (avec 12 h de marge la premiere fois, 7 jours sans historique). Sinon les
@@ -3096,5 +2495,5 @@ function resumeChambres(tailles, nb) {
 })();
 </script>
 <div style="text-align:center;color:#4d5666;font-size:11px;padding:22px 0 8px">
-       version publiee le 27/11/2026 16:57:14 · adresse fixe, lisible PC eteint
+       version publiee le 01/12/2026 11:59:59 · adresse fixe, lisible PC eteint
      </div></body></html>
