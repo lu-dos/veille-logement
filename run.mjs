@@ -20,7 +20,7 @@ import { notify } from './lib/notify.mjs';
 import { serverBaseInfo, adActions, openUrl } from './lib/lan.mjs';
 import { renderReport } from './lib/report.mjs';
 import { taillesChambres, resumeChambres } from './lib/chambres.mjs';
-import { withEnergy, energyRejects } from './lib/dpe.mjs';
+import { withEnergy } from './lib/dpe.mjs';
 import { buildLive } from './lib/live.mjs';
 import { publish, publishLocal, PAGES_URL } from './publish.mjs';
 
@@ -325,13 +325,17 @@ async function run() {
   const nowIso = new Date().toISOString();
   for (const a of all) if (store[a.id]) store[a.id].lastPresentAt = nowIso;
 
-  const fresh = kept.filter((a) => !store[a.id]?.scored);
-  log(`${fresh.length} nouvelles a evaluer, ${kept.length - fresh.length} deja connues`);
+  // Version du bareme : a incrementer des qu'un critere de notation change.
+  // Sans elle, les annonces deja notees gardent leurs anciens doutes et leur
+  // ancien seau, et le nouveau critere ne s'applique qu'aux nouvelles.
+  const SCORE_VERSION = 2;
+  const fresh = kept.filter((a) => !store[a.id]?.scored || store[a.id].scoreV !== SCORE_VERSION);
+  log(`${fresh.length} a (re)evaluer, ${kept.length - fresh.length} deja a jour`);
 
   const evaluated = await pool(fresh, 4, async (a) => {
     try {
       const r = await scoreAd(a, CFG);
-      return { ...a, ...r, scored: true, seenAt: new Date().toISOString() };
+      return { ...a, ...r, scored: true, scoreV: SCORE_VERSION, seenAt: new Date().toISOString() };
     } catch (e) {
       log(`  ! score ${a.id}: ${e.message}`);
       return null;
@@ -346,14 +350,16 @@ async function run() {
   }
 
   // Une source muette ne doit pas faire disparaitre ses annonces : on garde celles
-  // dont la derniere presence date de moins de 36 h.
-  const keptIds = new Set(kept.map((a) => a.id));
+  // dont la derniere presence date de moins de 36 h. Les annonces vues ce tour-ci
+  // sont exclues : si elles sont absentes de `kept`, c'est qu'un filtre dur les a
+  // ecartees, pas que la source est muette.
+  const presentIds = new Set(all.map((a) => a.id));
   const horizon = Date.now() - 36 * 3600 * 1000;
   const survivors = Object.values(store).filter(
     (a) =>
       a &&
       a.scored &&
-      !keptIds.has(a.id) &&
+      !presentIds.has(a.id) &&
       a.lastPresentAt &&
       new Date(a.lastPresentAt).getTime() > horizon,
   );
@@ -363,19 +369,18 @@ async function run() {
     .filter((a) => a && a.scored)
     .sort((x, y) => y.score - x.score);
 
-  // Une annonce deja notee garde son seau d'un tour a l'autre : sans cette
-  // repasse, un ancien "retenu" dont le DPE s'avere E resterait affiche. Le
-  // critere doit s'appliquer aussi aux annonces connues avant son ajout.
-  const energyOut = [];
+  // Les annonces gardees d'un tour precedent n'ont pas repasse le filtre dur :
+  // on le rejoue (sans reseau) pour qu'un critere durci s'applique aussi a elles.
+  const lateRejected = [];
   const results = [];
   for (const a of resultsAll) {
-    const why = CFG.energy?.min_class ? energyRejects(a, CFG.energy.min_class) : [];
-    if (why.length) energyOut.push({ ...a, rejectedBecause: why });
+    const why = hardFilter(a, CFG);
+    if (why.length) lateRejected.push({ ...a, rejectedBecause: why });
     else results.push(a);
   }
-  if (energyOut.length) {
-    rejected.push(...energyOut);
-    log(`  ${energyOut.length} annonce(s) ecartee(s) pour DPE/GES sous ${CFG.energy.min_class}`);
+  if (lateRejected.length) {
+    rejected.push(...lateRejected);
+    log(`  ${lateRejected.length} annonce(s) ecartee(s) a la relecture`);
   }
 
   const matches = results.filter((a) => a.bucket === 'match');

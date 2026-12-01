@@ -7,7 +7,8 @@
   "requirements": {
     "min_bedrooms": 2,
     "min_rooms": 3,
-    "min_surface_m2": 45
+    "min_surface_m2": 58,
+    "min_bedroom_m2": 12
   },
   "energy": {
     "min_class": "D",
@@ -51,8 +52,10 @@
   },
   "tolerances": {
     "price_over_pct": 10,
-    "surface_min_hard": 35,
-    "_note": "Au-dela du plafond +10% ou sous 35 m2, l'annonce est ecartee pour de bon. Entre les deux, elle part en hesitation."
+    "surface_min_hard": 52,
+    "bedroom_min_hard": 10,
+    "surface_per_bedroom_min": 24,
+    "_note": "Au-dela du plafond +10% ou sous 52 m2, l'annonce est ecartee pour de bon : deux chambres avec lit double et bureau ne tiennent pas en dessous. Une chambre annoncee sous 10 m2 ecarte aussi (lit double + bureau impossibles). Entre 52 et 58 m2, ou avec une chambre de 10-12 m2, elle part en hesitation."
   },
   "scam": {
     "min_eur_per_m2": 12,

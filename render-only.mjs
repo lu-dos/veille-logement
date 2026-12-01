@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { renderReport } from './lib/report.mjs';
 import { buildLive } from './lib/live.mjs';
-import { energyRejects } from './lib/dpe.mjs';
+import { hardFilter } from './lib/score.mjs';
 
 const ROOT = import.meta.dirname;
 const CFG = JSON.parse(await readFile(path.join(ROOT, 'config.json'), 'utf8'));
@@ -13,8 +13,9 @@ let last = {};
 try { last = JSON.parse(await readFile(path.join(ROOT, '.cache', 'last-run.json'), 'utf8')); } catch {}
 
 const all = Object.values(store).filter((a) => a && a.scored);
-// Meme critere que run.mjs : le rendu seul ne doit pas réafficher un E/F/G.
-const affichables = all.filter((a) => !(CFG.energy?.min_class && energyRejects(a, CFG.energy.min_class).length));
+// Meme filtre dur que run.mjs : le rendu seul ne doit pas réafficher une annonce
+// qui ne passe plus (surface, DPE/GES, budget...).
+const affichables = all.filter((a) => hardFilter(a, CFG).length === 0);
 const matches = affichables.filter((a) => a.bucket === 'match').sort((x, y) => y.score - x.score);
 const maybes = affichables.filter((a) => a.bucket === 'maybe').sort((x, y) => y.score - x.score);
 const rejected = last.rejected || [];

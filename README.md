@@ -1,6 +1,6 @@
 # coloc-hunter
 
-Veille automatique des annonces de location **2 chambres / 3+ pièces, ≤ 1200 € tout compris**
+Veille automatique des annonces de location **2 chambres / 3+ pièces, 52 m² min, ≤ 1200 € tout compris**
 dans le corridor utile entre **Pasteur (75015)** et **Orsay (91400)**, avec alerte sur téléphone.
 
 Tourne toutes les **3 minutes sur un VPS** (cron), et sur le PC quand il est allumé
@@ -50,7 +50,7 @@ téléphone.
 4. Extrait les champs structurés de chaque annonce (prix, surface, pièces, chambres, DPE/GES, lat/lon).
    Leboncoin et Bien'ici donnent les coordonnées ; les annonces PAP sont géocodées via la BAN ;
    Citya donne le GPS dans sa fiche.
-5. Filtre dur : budget, pièces, chambres, surface, DPE/GES (E, F ou G écartés).
+5. Filtre dur : budget, pièces, chambres, surface (< 52 m² écarté), DPE/GES (E, F ou G écartés).
 6. **Fusionne les doublons entre sites** (même code postal + même prix + même surface) et
    affiche les deux liens.
 7. Calcule les temps de trajet réels :
@@ -93,14 +93,16 @@ Ce qui envoie une annonce en **hésitation** plutôt qu'en retenu :
 - nombre de chambres **non précisé** dans l'annonce (fréquent) — à vérifier avant d'appeler
 - surface non précisée
 - prix **au-dessus du plafond** mais dans la tolérance (1200 → 1320 max)
-- surface sous les 45 m² visés mais au-dessus du plancher dur (35 m²)
+- surface sous les 58 m² confortables (mais au-dessus du plancher dur de 52 m²)
+- chambre annoncée entre 10 et 12 m², ou logement découpé en chambres trop petites
+  (moins de 24 m² de logement par chambre)
 - prix au m² **juste au-dessus** du plancher anti-arnaque (12-13,5 €/m²)
 - trajet **un peu** au-delà de la limite (Pasteur 50-70 min, Orsay 75-95 min)
 - note sous le seuil mais pas catastrophique
 
 Au-delà de ces bornes, ce n'est plus une hésitation : c'est un non (trajet > limite + 20 min,
-prix > plafond + 10 %, surface < 35 m²). Le rapport affiche le motif exact pour chaque
-hésitation, et la raison d'exclusion pour chaque annonce écartée.
+prix > plafond + 10 %, surface < 52 m², chambre publiée < 10 m²). Le rapport affiche le motif
+exact pour chaque hésitation, et la raison d'exclusion pour chaque annonce écartée.
 
 ## Filtrer, trier, écarter
 
@@ -127,7 +129,7 @@ sur « tous » ne contraint rien :
 | Recherche | texte libre, accents ignorés, plusieurs mots possibles : ville, titre, code postal, zone |
 | Loyer max | 900 → 1 200 €, cache tout ce qui dépasse |
 | Pièces min / Chambres min | 2, 3, 4 pièces / 1, 2, 3 chambres |
-| Surface min | 35, 45, 50, 60 m² |
+| Surface min | 52, 58, 65, 70 m² |
 | Pasteur max / Orsay max | temps de trajet porte-à-porte plafonné |
 | Site | Leboncoin, PAP, Bien'ici, Citya |
 | Zone | une des zones de `config.json` présente dans la liste |
@@ -167,6 +169,13 @@ explicitement — `13 m² (1 sur 3)` — au lieu de laisser croire que les trois
 Le calcul se fait à l'affichage (`lib/chambres.mjs`), donc il vaut aussi pour les annonces
 déjà en mémoire et pour les annonces que le téléphone trouve lui-même dans Bien'ici, PC
 éteint. Les alertes ntfy reprennent la même ligne quand l'information existe.
+
+**Critère.** Un lit double (140 × 190) plus un bureau gaming demandent de la place : une
+chambre publiée sous **10 m²** fait écarter l'annonce, entre **10 et 12 m²** elle part en
+hésitation. Le logement entier doit faire **52 m² minimum** — en dessous, deux vraies
+chambres ne tiennent pas — et **58 m²** pour être confortable. Sans taille de chambre
+publiée (le cas le plus fréquent), le seul signal est le ratio : moins de **24 m² de
+logement par chambre** signale des pièces probablement petites.
 
 ## DPE et GES
 
@@ -374,7 +383,9 @@ Unregister-ScheduledTask -TaskName coloc-hunter-keepalive # couper l'acces telep
 |---|---|
 | `budget.max_total_eur` | plafond loyer **total** pour 2 (1200) |
 | `budget.target_total_eur` | cible confort (1100) |
-| `requirements.min_rooms` / `min_bedrooms` / `min_surface_m2` | critères durs |
+| `requirements.min_rooms` / `min_bedrooms` | critères durs : 3 pièces, 2 chambres |
+| `requirements.min_surface_m2` | surface confortable visée (58) : en dessous, hésitation |
+| `requirements.min_bedroom_m2` | chambre confortable (12 m²) : en dessous, hésitation |
 | `energy.min_class` | DPE **et** GES minimum (D). E, F ou G = écartée ; classe absente = acceptée |
 | `anchors.pasteur` / `anchors.orsay` | points d'arrivée + `max_min` toléré |
 | `car_anchor` | Étréchy, bonus/malus voiture (`weight`) |
@@ -383,7 +394,9 @@ Unregister-ScheduledTask -TaskName coloc-hunter-keepalive # couper l'acces telep
 | `scoring.notify_maybe` | notifier aussi les hésitations (`true`) |
 | `scoring.max_maybe_alerts_per_run` | plafond de push hésitation par run (3) |
 | `tolerances.price_over_pct` | dépassement de budget encore acceptable (10 %) |
-| `tolerances.surface_min_hard` | surface en dessous de laquelle on écarte (35 m²) |
+| `tolerances.surface_min_hard` | surface en dessous de laquelle on écarte pour de bon (52 m²) |
+| `tolerances.bedroom_min_hard` | chambre publiée en dessous de laquelle on écarte (10 m²) |
+| `tolerances.surface_per_bedroom_min` | m² de logement par chambre sous lesquels on doute (24) |
 | `tolerances.transit_over_min` | minutes de trajet au-delà desquelles on écarte (20) |
 | `zones[].locations` | villes surveillées, format Leboncoin `Ville_CP` (10 max par zone) |
 
