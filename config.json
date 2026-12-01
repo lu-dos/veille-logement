@@ -9,6 +9,10 @@
     "min_rooms": 3,
     "min_surface_m2": 45
   },
+  "energy": {
+    "min_class": "D",
+    "_note": "DPE et GES : une classe E, F ou G ecarte l'annonce (les deux doivent etre au moins D). Une classe non publiee par le site ne disqualifie pas, sinon la majorite du marche disparaitrait."
+  },
   "anchors": {
     "pasteur": {
       "label": "40 rue du Docteur Roux, 75015 Paris",
@@ -35,9 +39,8 @@
   },
   "notify": {
     "provider": "ntfy",
-    "topic": "",
-    "priority": 4,
-    "_note": "Le topic reel arrive par la variable d'environnement NTFY_TOPIC (secret GitHub)."
+    "topic": "coloc-ztld6xi6oj",
+    "priority": 4
   },
   "scoring": {
     "notify_threshold": 55,

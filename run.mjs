@@ -20,7 +20,7 @@ import { notify } from './lib/notify.mjs';
 import { serverBaseInfo, adActions, openUrl } from './lib/lan.mjs';
 import { renderReport } from './lib/report.mjs';
 import { taillesChambres, resumeChambres } from './lib/chambres.mjs';
-import { withEnergy } from './lib/dpe.mjs';
+import { withEnergy, energyRejects } from './lib/dpe.mjs';
 import { buildLive } from './lib/live.mjs';
 import { publish, publishLocal, PAGES_URL } from './publish.mjs';
 
@@ -359,9 +359,24 @@ async function run() {
   );
   if (survivors.length) log(`  ${survivors.length} annonce(s) gardee(s) d'un tour precedent (source muette)`);
 
-  const results = [...kept.map((a) => store[a.id]), ...survivors]
+  const resultsAll = [...kept.map((a) => store[a.id]), ...survivors]
     .filter((a) => a && a.scored)
     .sort((x, y) => y.score - x.score);
+
+  // Une annonce deja notee garde son seau d'un tour a l'autre : sans cette
+  // repasse, un ancien "retenu" dont le DPE s'avere E resterait affiche. Le
+  // critere doit s'appliquer aussi aux annonces connues avant son ajout.
+  const energyOut = [];
+  const results = [];
+  for (const a of resultsAll) {
+    const why = CFG.energy?.min_class ? energyRejects(a, CFG.energy.min_class) : [];
+    if (why.length) energyOut.push({ ...a, rejectedBecause: why });
+    else results.push(a);
+  }
+  if (energyOut.length) {
+    rejected.push(...energyOut);
+    log(`  ${energyOut.length} annonce(s) ecartee(s) pour DPE/GES sous ${CFG.energy.min_class}`);
+  }
 
   const matches = results.filter((a) => a.bucket === 'match');
   const maybes = results.filter((a) => a.bucket === 'maybe');
