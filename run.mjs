@@ -20,6 +20,7 @@ import { notify } from './lib/notify.mjs';
 import { serverBaseInfo, adActions, openUrl } from './lib/lan.mjs';
 import { renderReport } from './lib/report.mjs';
 import { taillesChambres, resumeChambres } from './lib/chambres.mjs';
+import { withEnergy } from './lib/dpe.mjs';
 import { buildLive } from './lib/live.mjs';
 import { publish, publishLocal, PAGES_URL } from './publish.mjs';
 
@@ -85,6 +86,7 @@ function buildMessage(a, prefix) {
     ...(resumeChambres(taillesChambres(a.description || a.body), a.bedrooms)
       ? [`chambres : ${resumeChambres(taillesChambres(a.description || a.body), a.bedrooms)}`]
       : []),
+    ...(a.dpe || a.ges ? [`DPE ${a.dpe || '?'} / GES ${a.ges || '?'}`] : []),
     fmtTravel(a.travel),
     `zone: ${a.zone}`,
     `site: ${sites.join(' + ')}`,
@@ -147,8 +149,9 @@ async function run() {
     } catch {}
     await new Promise((r) => setTimeout(r, 3000));
     if (!(await cdpAlive())) {
-      console.error('Brave CDP injoignable sur 9222 - lance: brave-cli open about:blank');
-      process.exit(2);
+      // Exception plutot que process.exit : le finally de main() doit liberer
+      // run.lock, sinon les tours suivants sautent pendant 15 minutes.
+      throw new Error('Brave CDP injoignable sur 9222 - lance: brave-cli open about:blank');
     }
   }
 
@@ -225,7 +228,12 @@ async function run() {
   }
 
   const byId = new Map();
-  for (const a of ads) if (a?.id) byId.set(a.id, { ...(byId.get(a.id) || {}), ...a });
+  for (const raw of ads) {
+    if (!raw?.id) continue;
+    // classes DPE/GES : donnees structurees du site, sinon texte de l'annonce
+    const a = withEnergy(raw);
+    byId.set(a.id, { ...(byId.get(a.id) || {}), ...a });
+  }
   const collected = [...byId.values()];
 
   // PAP ne fournit pas de coordonnees. L'API d'adresses de l'Etat tombe souvent
@@ -368,6 +376,7 @@ async function run() {
           a.id, a.price, a.surface, a.bucket, a.score, a.source,
           a.primarySource || '', a.otherSource || '', a.subject,
           (a.images || []).length, a.image || '', a.publishedAt,
+          a.dpe || '', a.ges || '', a.dpeValue || '', a.gesValue || '',
         ]),
       ) + '|' + rejected.length,
     )
