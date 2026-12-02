@@ -1,10 +1,94 @@
 {
-  "ranAt": "2026-12-02T08:45:10.758Z",
-  "total": 363,
-  "kept": 19,
-  "matches": 4,
-  "maybes": 23,
+  "ranAt": "2026-12-02T09:36:10.764Z",
+  "total": 365,
+  "kept": 24,
+  "matches": 5,
+  "maybes": 19,
   "rejected": [
+    {
+      "id": "bc-gedeon-34301886",
+      "subject": "appartement 2 pièces Bagneux",
+      "url": "https://www.bienici.com/annonce/location/bagneux/appartement/2pieces/gedeon-34301886",
+      "price": 1205,
+      "city": "Bagneux",
+      "zip": "92220",
+      "zone": "Sud parisien / proche 15e",
+      "rooms": 2,
+      "bedrooms": 1,
+      "surface": 47,
+      "dpe": "E",
+      "ges": "E",
+      "dpeValue": 287,
+      "gesValue": 60,
+      "publishedAt": "2026-12-02T08:38:39.168Z",
+      "image": "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd67c7f955?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd67c7f955",
+      "nbImages": 13,
+      "images": [
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd67c7f955?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd687ba388?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd6815ed2f?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd6827f996?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd68573ac9?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd6806b632?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd68677f4f?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd689104fa?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd68a35af3?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd68ba8330?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd68e3d45a?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/gedeon-34301886_media.studio-net.fr_biens_34301886_6b0fd69007296?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.79316926046432,
+      "lon": 2.3198148301774353,
+      "kind": "logement-entier",
+      "description": "Appartement 2 pièces avec terrasse, face au RER Bagneux À louer, bel appartement 2 pièces de 46,50 m², situé au 1er étage d’un immeuble avec ascenseur, juste en face du RER Bagneux et à proximité des commerces. Très lumineux et en très bon état, il comprend une cuisine entièrement aménagée et équipée, ouverte sur le séjour, ainsi qu’une agréable terrasse d’environ 15 m², une chambre, une salle d'eau et un WC indépendant. Placards. Libre immédiatement. Chauffage et eau chaude inclus dans les charges. Garantie Visale acceptée",
+      "agency": "agence",
+      "charges": 220,
+      "source": "bienici",
+      "rejectedBecause": [
+        "2 pièces < 3",
+        "1 ch. < 2",
+        "DPE E : sous le minimum D",
+        "GES E : sous le minimum D"
+      ]
+    },
+    {
+      "id": "bc-ag752485-564312329",
+      "subject": "Studio / 14m² / Félix Faure (Ligne 8)",
+      "url": "https://www.bienici.com/annonce/location/paris-15e/appartement/1piece/ag752485-564312329",
+      "price": 639,
+      "city": "Paris 15e",
+      "zip": "75015",
+      "zone": "Paris 15e et proche",
+      "rooms": 1,
+      "bedrooms": 0,
+      "surface": 14,
+      "dpe": "D",
+      "ges": "D",
+      "publishedAt": "2026-12-02T08:21:22.051Z",
+      "image": "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_1.jpg_INSOON_EB_5512801818_20261202081316?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_1.jpg_INSOON_EB_5512801818_20261202081316",
+      "nbImages": 5,
+      "images": [
+        "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_1.jpg_INSOON_EB_5512801818_20261202081316?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_2.jpg_INSOON_EB_5512801818_20261202081316?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_3.jpg_INSOON_EB_5512801818_20261202081316?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_4.jpg_INSOON_EB_5512801818_20261202081316?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag752485-564312329_photos.ubiflow.net_752485_564312329_photos_5.jpg_INSOON_EB_5512801818_20261202081316?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.84319772771421,
+      "lon": 2.293028310512666,
+      "kind": "logement-entier",
+      "description": "À louer, agréable studio meublé de 13,68 m², situé au 5ᵉ étage d'un immeuble ancien sécurisé par digicode. En bon état général, fonctionnel et entièrement aménagé, ce logement offre un espace de vie optimisé, idéal pour une personne seule, un étudiant ou un jeune actif recherchant un appartement pratique et prêt à vivre. UN STUDIO MEUBLÉ ET FONCTIONNEL Le logement se compose d'une pièce principale aménagée avec un canapé convertible permettant de profiter d'un espace salon en journée et d'un coin nuit confortable le soir. La pièce dispose également d'un bureau avec chaise, d'une table basse et d'un miroir, offrant un aménagement pratique pour le quotidien. La kitchenette est aménagée et équipée et comprend notamment : Plaques de cuisson électriques Réfrigérateur Hotte aspirante Machine à laver Évier Placards de rangement Ustensiles de cuisine L'appartement bénéficie de fenêtres en double vitrage et d'un chauffage collectif. Situé au 5ᵉ étage d'un immeuble ancien sans ascenseur, il dispose d'un accès sécurisé par digicode. CARACTÉRISTIQUES PRINCIPALES Studio meublé Surface : 13,68 m² Bon état général 5ᵉ étage sans ascenseur Immeuble ancien Pièce principale aménagée Canapé-lit Bureau et chaise Table basse Miroir Kitchenette aménagée et équipée Réfrigérateur Plaques électriques Hotte aspirante Machine à laver Placards et ustensiles de cuisine Double vitrage Chauffage collectif Immeuble sécurisé par digicode Un studio meublé et bien équipé, offrant un agencement fonctionnel et les équipements essentiels au quotidien. Idéal pour une personne seule ou un étudiant recherchant un logement compact, pratique et prêt à vivre. Contactez-nous dès maintenant pour obtenir davantage d'informations ou organiser une visite.",
+      "agency": "agence",
+      "charges": 65,
+      "source": "bienici",
+      "rejectedBecause": [
+        "1 pièces < 3",
+        "0 ch. < 2",
+        "14 m² < 35"
+      ]
+    },
     {
       "id": "bc-century-21-202_2281_30978",
       "subject": "appartement 1 pièces Bagneux",
@@ -42,7 +126,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "23.93 m² < 52"
+        "23.93 m² < 35"
       ]
     },
     {
@@ -79,8 +163,7 @@
       "charges": 50,
       "source": "bienici",
       "rejectedBecause": [
-        "1 ch. < 2",
-        "41.37 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -121,7 +204,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.13 m² < 52"
+        "28.13 m² < 35"
       ]
     },
     {
@@ -206,7 +289,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "45.67 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -294,7 +376,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "27 m² < 52",
+        "27 m² < 35",
         "GES E : sous le minimum D"
       ]
     },
@@ -333,7 +415,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29 m² < 52",
+        "29 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -374,7 +456,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.57 m² < 52",
+        "28.57 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -418,7 +500,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "31 m² < 52"
+        "31 m² < 35"
       ]
     },
     {
@@ -462,8 +544,7 @@
       "otherUrl": "https://www.citya.com/annonces/location/appartement/villejuif-94800/GES00131009-737",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "44.95 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -498,7 +579,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "23 m² < 52"
+        "23 m² < 35"
       ]
     },
     {
@@ -542,7 +623,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "27 m² < 52",
+        "27 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -580,7 +661,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "24 m² < 52"
+        "24 m² < 35"
       ]
     },
     {
@@ -619,7 +700,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "20 m² < 52",
+        "20 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -661,7 +742,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "23.31 m² < 52"
+        "23.31 m² < 35"
       ]
     },
     {
@@ -699,7 +780,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "23.95 m² < 52",
+        "23.95 m² < 35",
         "DPE F : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -742,7 +823,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "16.69 m² < 52",
+        "16.69 m² < 35",
         "chambre 9 m² < 10"
       ]
     },
@@ -779,7 +860,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "36 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -823,7 +903,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "50.85 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -872,7 +951,7 @@
         "1325 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "30 m² < 52"
+        "30 m² < 35"
       ]
     },
     {
@@ -911,7 +990,6 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "36 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -992,7 +1070,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17.45 m² < 52",
+        "17.45 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -1038,7 +1116,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17 m² < 52"
+        "17 m² < 35"
       ]
     },
     {
@@ -1078,7 +1156,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "14 m² < 52"
+        "14 m² < 35"
       ]
     },
     {
@@ -1124,7 +1202,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "23 m² < 52"
+        "23 m² < 35"
       ]
     },
     {
@@ -1164,7 +1242,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "19 m² < 52",
+        "19 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -1206,7 +1284,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "30.05 m² < 52"
+        "30.05 m² < 35"
       ]
     },
     {
@@ -1244,7 +1322,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17.13 m² < 52",
+        "17.13 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -1284,8 +1362,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "1 ch. < 2",
-        "35 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -1332,7 +1409,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -1376,7 +1453,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -1419,7 +1496,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "27.21 m² < 52",
+        "27.21 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -1464,7 +1541,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -1504,7 +1581,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "18.56 m² < 52"
+        "18.56 m² < 35"
       ]
     },
     {
@@ -1544,7 +1621,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "25.74 m² < 52"
+        "25.74 m² < 35"
       ]
     },
     {
@@ -1590,7 +1667,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "15.6 m² < 52",
+        "15.6 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -1638,7 +1715,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "44 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -1684,7 +1760,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "27 m² < 52"
+        "27 m² < 35"
       ]
     },
     {
@@ -1722,7 +1798,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "31 m² < 52"
+        "31 m² < 35"
       ]
     },
     {
@@ -1763,7 +1839,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.39 m² < 52"
+        "27.39 m² < 35"
       ]
     },
     {
@@ -1801,7 +1877,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "25 m² < 52"
+        "25 m² < 35"
       ]
     },
     {
@@ -1840,7 +1916,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "28 m² < 52"
+        "28 m² < 35"
       ]
     },
     {
@@ -1875,7 +1951,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "20 m² < 52",
+        "20 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -1916,8 +1992,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "44 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -1955,7 +2030,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "21 m² < 52",
+        "21 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -2000,7 +2075,7 @@
         "1360 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "32.74 m² < 52",
+        "32.74 m² < 35",
         "DPE F : sous le minimum D"
       ]
     },
@@ -2040,7 +2115,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.77 m² < 52"
+        "27.77 m² < 35"
       ]
     },
     {
@@ -2077,7 +2152,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "32.8 m² < 52",
+        "32.8 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -2118,7 +2193,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "28.5 m² < 52",
+        "28.5 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -2166,7 +2241,7 @@
         "1350 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "23 m² < 52"
+        "23 m² < 35"
       ]
     },
     {
@@ -2209,7 +2284,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "14 m² < 52"
+        "14 m² < 35"
       ]
     },
     {
@@ -2254,7 +2329,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "14.5 m² < 52"
+        "14.5 m² < 35"
       ]
     },
     {
@@ -2299,7 +2374,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "15.08 m² < 52",
+        "15.08 m² < 35",
         "chambre 8 m² < 10",
         "DPE E : sous le minimum D"
       ]
@@ -2342,7 +2417,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.63 m² < 52"
+        "11.63 m² < 35"
       ]
     },
     {
@@ -2380,7 +2455,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "24.69 m² < 52"
+        "24.69 m² < 35"
       ]
     },
     {
@@ -2424,7 +2499,7 @@
         "1350 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "30.34 m² < 52"
+        "30.34 m² < 35"
       ]
     },
     {
@@ -2463,8 +2538,7 @@
       "rejectedBecause": [
         "1322 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -2502,7 +2576,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29.6 m² < 52"
+        "29.6 m² < 35"
       ]
     },
     {
@@ -2543,7 +2617,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "27.2 m² < 52"
+        "27.2 m² < 35"
       ]
     },
     {
@@ -2588,8 +2662,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "37.98 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -2631,7 +2704,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "44.19 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -2677,8 +2749,7 @@
       "rejectedBecause": [
         "1375 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "44.66 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -2717,7 +2788,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "23.65 m² < 52"
+        "23.65 m² < 35"
       ]
     },
     {
@@ -2756,7 +2827,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "33 m² < 52"
+        "33 m² < 35"
       ]
     },
     {
@@ -2795,7 +2866,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "31.88 m² < 52",
+        "31.88 m² < 35",
         "DPE F : sous le minimum D",
         "GES G : sous le minimum D"
       ]
@@ -2841,8 +2912,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "40.69 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -2928,7 +2998,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "23 m² < 52",
+        "23 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -2967,8 +3037,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "42 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -3003,7 +3072,7 @@
       "otherSource": null,
       "otherUrl": null,
       "rejectedBecause": [
-        "11 m² < 52"
+        "11 m² < 35"
       ]
     },
     {
@@ -3043,8 +3112,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "36 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -3083,7 +3151,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "33.4 m² < 52"
+        "33.4 m² < 35"
       ]
     },
     {
@@ -3127,7 +3195,6 @@
         "1368 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "48.93 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -3174,8 +3241,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "0 ch. < 2",
-        "35 m² < 52"
+        "0 ch. < 2"
       ]
     },
     {
@@ -3216,7 +3282,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "32 m² < 52",
+        "32 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -3260,7 +3326,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "49.01 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -3309,7 +3374,7 @@
         "1350 € > 1320 €",
         "1 pièces < 3",
         "0 ch. < 2",
-        "30 m² < 52"
+        "30 m² < 35"
       ]
     },
     {
@@ -3393,8 +3458,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47.86 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -3435,7 +3499,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "24.65 m² < 52",
+        "24.65 m² < 35",
         "chambre 5 m² < 10",
         "DPE E : sous le minimum D"
       ]
@@ -3481,8 +3545,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "46 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -3522,7 +3585,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.71 m² < 52",
+        "28.71 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -3569,8 +3632,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "39.66 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -3611,7 +3673,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "9.7 m² < 52"
+        "9.7 m² < 35"
       ]
     },
     {
@@ -3652,7 +3714,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "9.6 m² < 52"
+        "9.6 m² < 35"
       ]
     },
     {
@@ -3693,7 +3755,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "15 m² < 52"
+        "15 m² < 35"
       ]
     },
     {
@@ -3734,7 +3796,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "16.17 m² < 52",
+        "16.17 m² < 35",
         "chambre 7 m² < 10"
       ]
     },
@@ -3774,7 +3836,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.4 m² < 52"
+        "27.4 m² < 35"
       ]
     },
     {
@@ -3814,7 +3876,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "30 m² < 52"
+        "30 m² < 35"
       ]
     },
     {
@@ -3855,7 +3917,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.72 m² < 52"
+        "10.72 m² < 35"
       ]
     },
     {
@@ -3896,7 +3958,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.19 m² < 52",
+        "10.19 m² < 35",
         "chambre 9 m² < 10"
       ]
     },
@@ -3938,7 +4000,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.74 m² < 52",
+        "12.74 m² < 35",
         "chambre 4 m² < 10"
       ]
     },
@@ -3978,8 +4040,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "42 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4022,8 +4083,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4066,8 +4126,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "49.16 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4106,7 +4165,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "28 m² < 52"
+        "28 m² < 35"
       ]
     },
     {
@@ -4145,7 +4204,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "22.92 m² < 52"
+        "22.92 m² < 35"
       ]
     },
     {
@@ -4179,8 +4238,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "41.4 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4267,8 +4325,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "49.35 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4338,7 +4395,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29.48 m² < 52",
+        "29.48 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -4379,7 +4436,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33 m² < 52"
+        "33 m² < 35"
       ]
     },
     {
@@ -4420,7 +4477,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "15 m² < 52"
+        "15 m² < 35"
       ]
     },
     {
@@ -4499,7 +4556,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "35.81 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -4543,7 +4599,7 @@
       "charges": 10,
       "source": "bienici",
       "rejectedBecause": [
-        "32.79 m² < 52",
+        "32.79 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -4583,8 +4639,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47.87 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4626,8 +4681,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "44.84 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4664,7 +4718,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "13 m² < 52",
+        "13 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -4707,7 +4761,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "27.06 m² < 52"
+        "27.06 m² < 35"
       ]
     },
     {
@@ -4745,7 +4799,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "10.87 m² < 52"
+        "10.87 m² < 35"
       ]
     },
     {
@@ -4792,7 +4846,7 @@
         "1331 € > 1320 €",
         "1 pièces < 3",
         "0 ch. < 2",
-        "28 m² < 52",
+        "28 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -4837,8 +4891,7 @@
       "rejectedBecause": [
         "1350 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "49.32 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -4876,7 +4929,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "25.21 m² < 52",
+        "25.21 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -4916,7 +4969,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "23.4799995422363 m² < 52"
+        "23.4799995422363 m² < 35"
       ]
     },
     {
@@ -4956,7 +5009,7 @@
         "1350 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "34 m² < 52",
+        "34 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -4996,7 +5049,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "14.69 m² < 52",
+        "14.69 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -5038,7 +5091,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "13 m² < 52",
+        "13 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -5080,7 +5133,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33 m² < 52",
+        "33 m² < 35",
         "GES E : sous le minimum D"
       ]
     },
@@ -5112,8 +5165,7 @@
       "rejectedBecause": [
         "1350 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "40 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -5149,14 +5201,14 @@
       "lat": 48.835949203768074,
       "lon": 2.28972699081153,
       "kind": "logement-entier",
-      "description": "Charmant 2 pièces meublé de 31,52 m², en très bon état, situé dans un environnement particulièrement calme. Il se compose d'un séjour lumineux, d'une cuisine entièrement équipée, d'une chambre accueillante et lumineuse, d'une salle d'eau avec WC ainsi que d'un débarras offrant un espace de rangement supplémentaire. Le bien bénéficie d'un emplacement privilégié, à proximité immédiate des commerces, du tramway T3 et des stations de métro Porte de Versailles (ligne 12) et Convention (ligne 12). Un appartement agréable à vivre, idéal pour profiter d'un cadre de vie paisible tout en bénéficiant d'une excellente desserte des transports. Agent commercial immobilier. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr",
+      "description": "Charmant 2 pièces meublé de 31,52 m², en très bon état, situé dans un environnement particulièrement calme. Il se compose d'un séjour lumineux, d'une cuisine entièrement équipée, d'une chambre accueillante et lumineuse, d'une salle d'eau avec WC ainsi que d'un débarras offrant un espace de rangement supplémentaire. Le bien bénéficie d'un emplacement privilégié, à proximité immédiate des commerces, du tramway T3 et des stations de métro Porte de Versailles (ligne 12) et Convention (ligne 12). Un appartement agréable à vivre, idéal pour profiter d'un cadre de vie paisible tout en bénéficiant d'une excellente desserte des transports. Agent commercial immobilier.",
       "agency": "agence",
       "charges": 40,
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "31 m² < 52"
+        "31 m² < 35"
       ]
     },
     {
@@ -5201,7 +5253,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.35 m² < 52"
+        "28.35 m² < 35"
       ]
     },
     {
@@ -5239,7 +5291,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -5280,8 +5332,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "41.11 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -5319,8 +5370,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "37 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -5361,7 +5411,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "28 m² < 52"
+        "28 m² < 35"
       ]
     },
     {
@@ -5404,7 +5454,6 @@
         "1337 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "43.45 m² < 52",
         "DPE F : sous le minimum D"
       ]
     },
@@ -5448,7 +5497,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "22.1 m² < 52"
+        "22.1 m² < 35"
       ]
     },
     {
@@ -5531,7 +5580,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "40 m² < 52",
         "DPE F : sous le minimum D"
       ]
     },
@@ -5577,7 +5625,6 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "39 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -5619,7 +5666,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "35 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -5632,37 +5678,43 @@
       "zip": "92100",
       "zone": "Paris 15e et proche",
       "rooms": 1,
-      "bedrooms": 2,
+      "bedrooms": 3,
       "surface": 13.2,
       "dpe": "D",
       "ges": "D",
-      "dpeValue": 150,
-      "gesValue": 32,
-      "publishedAt": "2026-10-29T15:44:52.458Z",
-      "image": "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-6-jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-6-jpg",
-      "nbImages": 6,
+      "dpeValue": 208,
+      "gesValue": 45,
+      "publishedAt": "2026-11-06T11:42:27.400Z",
+      "image": "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-6-chambre-2-jpg?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-6-chambre-2-jpg",
+      "nbImages": 16,
       "images": [
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-6-jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-19-jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coming-soon-1-png?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-5-jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-7-jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/mgc-ancien-926C3652-8626-19489_sites-default-files-2025-04-coliving-3-chambre-boulogne-926-1365-14-0-jpg?width=520&height=390&fit=cover"
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-6-chambre-2-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coming-soon-2-0-png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-7-chambre-2-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-8-chambre-2-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-9-chambre-2-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-5-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-10-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-11-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-12-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-13-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-14-0-jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/mgc-ancien-926C1382-7017-85708_sites-default-files-2025-05-coliving-4-chambres-boulogne-926-1138-15-0-jpg?width=520&height=390&fit=cover"
       ],
       "lat": 48.831609365481754,
       "lon": 2.230329446281016,
       "kind": "logement-entier",
-      "description": "Situé à quelques minutes du métro Pont de Sèvres (ligne 9), dans un quartier dynamique de Boulogne-Billancourt, découvrez ce superbe Coliving de 71m² comprenant 3 chambres privatives, entièrement rénové et décoré avec soin situé au 1er étage. Votre chambre privative de 13,20m² avec balcon sera un véritable cocon, équipée d’un lit (140x190), d’un bureau et de rangements astucieux. Les espaces partagés avec vos Colivers seront : - Une pièce à vivre lumineuse - Une cuisine ouverte, entièrement équipée - Une salle de bains, une salle d'eau et deux WC - Un coin buanderie avec machine à laver et sèche-linge Afin de vous permettre un emménagement clé en main, votre loyer inclut : - Internet par fibre optique (Wifi) - Électricité, chauffage et eau Un cadre de vie moderne, pratique et convivial vous attend ! Honoraires à la charge du locataire (prix maximum) : 199,72€ TTC, dont 40,00€ pour l'état des lieux",
+      "description": "Une salle de sport et de coworking dans votre résidence ? C'est possible ! Situé à quelques minutes du métro Pont de Sèvres (ligne 9), dans un quartier dynamique de Boulogne-Billancourt, découvrez ce superbe appartement de 86m² comprenant 4 chambres privatives, entièrement rénové et décoré avec soin situé au 7ème étage avec ascenseur. Votre chambre privative de 13,20m² avec balcon sera un véritable cocon, équipée d’un lit (140x190), d’un bureau, de rangements astucieux et d'un balcon. Les espaces partagés avec vos colocataires seront : - Une pièce à vivre lumineuse - Une cuisine ouverte, entièrement équipée - Deux salles d'eau et deux WCs dont un séparé Afin de vous permettre un emménagement clé en main, votre loyer inclut : - Internet par fibre optique (Wifi) - Électricité, chauffage et eau Un cadre de vie moderne, pratique et convivial vous attend ! Vous débutez dans la vie active ? Nous acceptons Visale ! Honoraires à la charge du locataire (prix maximum) : 199,72€ TTC, dont 40,00€ pour l'état des lieux",
       "agency": "agence",
-      "charges": 143.66,
+      "charges": 156.31,
       "source": "bienici",
       "primarySource": "bienici",
       "otherSource": null,
       "otherUrl": null,
       "rejectedBecause": [
         "1 pièces < 3",
-        "13.2 m² < 52"
+        "13.2 m² < 35"
       ]
     },
     {
@@ -5710,7 +5762,7 @@
       "otherUrl": null,
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.2 m² < 52"
+        "11.2 m² < 35"
       ]
     },
     {
@@ -5755,7 +5807,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "14.98 m² < 52",
+        "14.98 m² < 35",
         "chambre 8 m² < 10",
         "DPE E : sous le minimum D"
       ]
@@ -5802,7 +5854,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.9 m² < 52",
+        "11.9 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -5848,7 +5900,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.86 m² < 52",
+        "11.86 m² < 35",
         "chambre 6 m² < 10",
         "DPE E : sous le minimum D"
       ]
@@ -5886,7 +5938,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.29 m² < 52"
+        "28.29 m² < 35"
       ]
     },
     {
@@ -5931,7 +5983,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.1 m² < 52"
+        "11.1 m² < 35"
       ]
     },
     {
@@ -5975,7 +6027,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.7 m² < 52"
+        "10.7 m² < 35"
       ]
     },
     {
@@ -6012,7 +6064,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.52 m² < 52",
+        "27.52 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -6049,8 +6101,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "37.86 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -6090,7 +6141,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "32.71 m² < 52"
+        "32.71 m² < 35"
       ]
     },
     {
@@ -6133,7 +6184,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "20 m² < 52",
+        "20 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -6171,8 +6222,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "50.09 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -6209,8 +6259,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "0 ch. < 2",
-        "37 m² < 52"
+        "0 ch. < 2"
       ]
     },
     {
@@ -6247,7 +6296,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "27 m² < 52"
+        "27 m² < 35"
       ]
     },
     {
@@ -6286,7 +6335,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33.26 m² < 52",
+        "33.26 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -6324,8 +6373,7 @@
       "charges": 45,
       "source": "bienici",
       "rejectedBecause": [
-        "1 pièces < 3",
-        "37 m² < 52"
+        "1 pièces < 3"
       ]
     },
     {
@@ -6367,7 +6415,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "25.45 m² < 52"
+        "25.45 m² < 35"
       ]
     },
     {
@@ -6410,8 +6458,7 @@
       "rejectedBecause": [
         "1352 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "46.01 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -6495,7 +6542,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "22 m² < 52",
+        "22 m² < 35",
         "DPE F : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -6582,7 +6629,7 @@
         "1380 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "31 m² < 52",
+        "31 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -6622,8 +6669,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "51.49 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -6654,7 +6700,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "26 m² < 52"
+        "26 m² < 35"
       ]
     },
     {
@@ -6695,7 +6741,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "28 m² < 52"
+        "28 m² < 35"
       ]
     },
     {
@@ -6739,13 +6785,13 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "16 m² < 52"
+        "16 m² < 35"
       ]
     },
     {
-      "id": "bc-ag755374-559173557",
+      "id": "bc-ag755374-559174283",
       "subject": "STUDIO MEUBLÉ 18 m² REFAIT A NEUF - BOULOGNE MARCEL SEMBAT",
-      "url": "https://www.bienici.com/annonce/location/boulogne-billancourt/appartement/1piece/ag755374-559173557",
+      "url": "https://www.bienici.com/annonce/location/boulogne-billancourt/appartement/1piece/ag755374-559174283",
       "price": 925,
       "city": "Boulogne-Billancourt",
       "zip": "92100",
@@ -6781,13 +6827,10 @@
       "agency": "agence",
       "charges": 70,
       "source": "bienici",
-      "primarySource": "bienici",
-      "otherSource": null,
-      "otherUrl": null,
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -6832,7 +6875,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "28 m² < 52"
+        "28 m² < 35"
       ]
     },
     {
@@ -6876,7 +6919,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -6917,7 +6960,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "34.7 m² < 52",
+        "34.7 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -6957,7 +7000,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "32.78 m² < 52"
+        "32.78 m² < 35"
       ]
     },
     {
@@ -7003,7 +7046,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "30.96 m² < 52",
+        "30.96 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -7042,7 +7085,6 @@
       "charges": 148,
       "source": "bienici",
       "rejectedBecause": [
-        "49.79 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -7081,8 +7123,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "39.39 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -7123,8 +7164,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -7164,7 +7204,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "25 m² < 52"
+        "25 m² < 35"
       ]
     },
     {
@@ -7209,7 +7249,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "35.03 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -7253,7 +7292,6 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "36.58 m² < 52",
         "GES E : sous le minimum D"
       ]
     },
@@ -7295,7 +7333,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "22.02 m² < 52"
+        "22.02 m² < 35"
       ]
     },
     {
@@ -7374,7 +7412,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17 m² < 52",
+        "17 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -7412,7 +7450,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "19 m² < 52",
+        "19 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -7504,7 +7542,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "40.57 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -7548,8 +7585,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "42.12 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -7584,7 +7620,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "25 m² < 52"
+        "25 m² < 35"
       ]
     },
     {
@@ -7619,7 +7655,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "30 m² < 52"
+        "30 m² < 35"
       ]
     },
     {
@@ -7664,7 +7700,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.78 m² < 52",
+        "10.78 m² < 35",
         "chambre 8 m² < 10"
       ]
     },
@@ -7709,7 +7745,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10 m² < 52"
+        "10 m² < 35"
       ]
     },
     {
@@ -7752,7 +7788,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.88 m² < 52",
+        "10.88 m² < 35",
         "chambre 8 m² < 10"
       ]
     },
@@ -7795,7 +7831,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "9.95 m² < 52",
+        "9.95 m² < 35",
         "chambre 5 m² < 10"
       ]
     },
@@ -7841,7 +7877,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "14.64 m² < 52",
+        "14.64 m² < 35",
         "chambre 4 m² < 10"
       ]
     },
@@ -7887,7 +7923,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "13.76 m² < 52"
+        "13.76 m² < 35"
       ]
     },
     {
@@ -7932,7 +7968,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "13.63 m² < 52"
+        "13.63 m² < 35"
       ]
     },
     {
@@ -7974,7 +8010,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "13.02 m² < 52"
+        "13.02 m² < 35"
       ]
     },
     {
@@ -8014,7 +8050,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.96 m² < 52",
+        "11.96 m² < 35",
         "chambre 6 m² < 10"
       ]
     },
@@ -8058,7 +8094,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.55 m² < 52",
+        "11.55 m² < 35",
         "chambre 5 m² < 10"
       ]
     },
@@ -8102,7 +8138,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.05 m² < 52",
+        "11.05 m² < 35",
         "chambre 5 m² < 10"
       ]
     },
@@ -8148,8 +8184,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "48.08 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8191,7 +8226,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "13.3 m² < 52"
+        "13.3 m² < 35"
       ]
     },
     {
@@ -8228,8 +8263,7 @@
       "charges": 70,
       "source": "bienici",
       "rejectedBecause": [
-        "1 pièces < 3",
-        "35.57 m² < 52"
+        "1 pièces < 3"
       ]
     },
     {
@@ -8269,7 +8303,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "32.85 m² < 52"
+        "32.85 m² < 35"
       ]
     },
     {
@@ -8311,8 +8345,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8352,7 +8385,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "35 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -8391,7 +8423,6 @@
       "charges": null,
       "source": "bienici",
       "rejectedBecause": [
-        "44.37 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -8434,50 +8465,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "41.79 m² < 52"
-      ]
-    },
-    {
-      "id": "bc-gedeon-34231625",
-      "subject": "Location 3 pièces Jouy en Josas",
-      "url": "https://www.bienici.com/annonce/location/jouy-en-josas/appartement/3pieces/gedeon-34231625",
-      "price": 1256,
-      "city": "Jouy-en-Josas",
-      "zip": "78350",
-      "zone": "Vallee de la Bievre / proche Orsay",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 51,
-      "dpe": "D",
-      "ges": "A",
-      "dpeValue": 185,
-      "gesValue": 5,
-      "publishedAt": "2026-11-18T15:31:58.480Z",
-      "image": "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc20674f5b?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc20674f5b",
-      "nbImages": 10,
-      "images": [
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc20674f5b?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc20d490ff?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc2150170d?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc21f9a402?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc22d72df6?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc234a3a2f?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc23c2261d?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc245a96d0?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc24d52734?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/gedeon-34231625_media.studio-net.fr_biens_34231625_6afdc254bcc9f?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.775265052614834,
-      "lon": 2.1660914406066714,
-      "kind": "logement-entier",
-      "description": "Jouy-en-Josas Quartier les Metz Au calme, dans une petite copropriété de 6 lots, beau 3 pièces en duplex de 51m² environ (57m² au sol) exposé plein Sud. Entrée, cuisine semie-équipée (plaque vitrocéramique, hotte, four), séjour+entrée de 21m² sur balcon de 5m² avec vue sur jardin sans vis à vis, chambre avec salle de bains attenante, WC séparée. Mezzanine de 19m² au sol environ 12m² loi carrez. Place de parking privative extérieure, local vélo. Chauffage électrique et eau individuels. La provision pour charge de 96€ comprend l'entretien des espaces verts et la taxe sur les ordures ménagères. Proche de la forêt, petits commerces de proximité et transports (bus et gare de Jouy en Josas). Loyer charges comprises : 1256€ Honoraires d'agence 663€ dont 153€ EDL - Dépôt de garantie : 1160€ Disponible le 11 Décembre 2026",
-      "agency": "agence",
-      "charges": 96,
-      "source": "bienici",
-      "rejectedBecause": [
-        "51 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8522,7 +8510,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "19 m² < 52"
+        "19 m² < 35"
       ]
     },
     {
@@ -8566,7 +8554,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "13 m² < 52"
+        "13 m² < 35"
       ]
     },
     {
@@ -8611,8 +8599,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "37 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8651,7 +8638,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "17.21 m² < 52",
+        "17.21 m² < 35",
         "DPE F : sous le minimum D"
       ]
     },
@@ -8691,8 +8678,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47.02 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8738,8 +8724,7 @@
       "rejectedBecause": [
         "1374 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45.03 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -8819,50 +8804,9 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33 m² < 52",
+        "33 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
-      ]
-    },
-    {
-      "id": "bc-era-2-61745963",
-      "subject": "Appartement  Centre Ville Palaiseau 3 pièces 48,28 m2",
-      "url": "https://www.bienici.com/annonce/location/palaiseau/appartement/3pieces/era-2-61745963",
-      "price": 1315,
-      "city": "Palaiseau",
-      "zip": "91120",
-      "zone": "RER B sud (meilleur compromis)",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 48.28,
-      "dpe": "C",
-      "ges": "B",
-      "dpeValue": 177,
-      "gesValue": 6,
-      "publishedAt": "2026-11-17T15:56:31.046Z",
-      "image": "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963a.jpg_DATEMAJ_16_11_2026-17_40_36?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963a.jpg_DATEMAJ_16_11_2026-17_40_36",
-      "nbImages": 9,
-      "images": [
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963a.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963b.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963c.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963d.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963e.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963f.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963g.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963h.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/era-2-61745963_media.immo-facile.com_office2_erapalaiseau_catalog_images_pr_p_6_1_7_4_5_9_6_3_61745963i.jpg_DATEMAJ_16_11_2026-17_40_36?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.70918504495574,
-      "lon": 2.2402569424092618,
-      "kind": "logement-entier",
-      "description": "A LOUER - APPARTEMENT 3 PIÈCES - MEUBLÉ - PALAISEAU CENTRE Situé à deux pas des commerces de proximité et des écoles, à 5 minutes à pied de la gare RER PALAISEAU-VILLEBON, votre agence immobilière ERA vous propose à la location un très bel appartement meublé de 3 pièces comprenant : une entrée, un salon/séjour, une cuisine aménagée et équipée, deux chambres, un balcon et une salle d'eau avec WC. Une place de stationnement et une cave complète ce BIEN. Disponible IMMÉDIATEMENT ! Loyer : 1 315,00€ (charges comprises : eau froide et entretien des parties communes) Dépôt de garantie : 2 400,00€ Honoraires d'agence : 633,44€ Vous recherchez un appartement meublé, spacieux et agréable à vivre ? N'attendez plus pour nous contacter ! Notre agence ERA IMMOBILIER se tient à votre disposition pour tout renseignement complémentaire et pour organiser une visite.",
-      "agency": "agence",
-      "charges": 115,
-      "source": "bienici",
-      "rejectedBecause": [
-        "48.28 m² < 52"
       ]
     },
     {
@@ -8905,7 +8849,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "34.2 m² < 52"
+        "34.2 m² < 35"
       ]
     },
     {
@@ -8944,7 +8888,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "36.19 m² < 52",
         "DPE F : sous le minimum D"
       ]
     },
@@ -8988,8 +8931,53 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
+        "1 ch. < 2"
+      ]
+    },
+    {
+      "id": "bc-century-21-202_727_14988",
+      "subject": "appartement 2 pièces Ville-d'Avray",
+      "url": "https://www.bienici.com/annonce/location/ville-d-avray/appartement/2pieces/century-21-202_727_14988",
+      "price": 954,
+      "city": "Ville-d'Avray",
+      "zip": "92410",
+      "zone": "Paris 15e et proche",
+      "rooms": 2,
+      "bedrooms": 1,
+      "surface": 42,
+      "dpe": "E",
+      "ges": "E",
+      "dpeValue": 310,
+      "gesValue": 67,
+      "publishedAt": "2026-11-17T01:16:48.756Z",
+      "image": "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_0ED7A3D7-8A40-4AA7-B40D-59A601FCFE60.jpg?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_0ED7A3D7-8A40-4AA7-B40D-59A601FCFE60.jpg",
+      "nbImages": 11,
+      "images": [
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_0ED7A3D7-8A40-4AA7-B40D-59A601FCFE60.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_7393E86F-D94D-404D-BD14-A5E42D6BB2B2.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_8CC74AB0-625D-43E2-AD03-5D68C17FA571.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_A7CD7355-46D3-469C-AE98-F674A3D78312.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_50C5B830-2C8F-43E5-8139-F0E665B78907.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_27039707-0303-4C03-BBFE-BF39679D70A7.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_CA4A0808-A7CE-49CE-AE2A-FEFF7305E687.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_30F01A88-09EC-4B98-9FD0-50B7A9382709.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_0CFACE8A-7FD4-4CD8-B9E8-FC4DFF721257.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_92386724-2D5C-40DA-AC09-8166D96B92C6.jpg?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/century-21-202_727_14988_images.century21.fr_202_727_c21_202_727_14988_1_0555D165-2D5E-47B4-B40B-978001EAE6CB.jpg?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.82383343399397,
+      "lon": 2.1982533932719233,
+      "kind": "logement-entier",
+      "description": "Dans quartier résidentiel et recherché agréable 2 pièces de 42 m2 dans immeuble pierre de taille, nombreux rangements. Parking. Proche transports. RARE",
+      "agency": "agence",
+      "charges": 140,
+      "source": "bienici",
+      "rejectedBecause": [
+        "2 pièces < 3",
         "1 ch. < 2",
-        "40 m² < 52"
+        "DPE E : sous le minimum D",
+        "GES E : sous le minimum D"
       ]
     },
     {
@@ -9029,7 +9017,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "30 m² < 52",
+        "30 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -9076,7 +9064,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "21.1 m² < 52"
+        "21.1 m² < 35"
       ]
     },
     {
@@ -9114,7 +9102,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "13 m² < 52",
+        "13 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -9154,7 +9142,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17.61 m² < 52"
+        "17.61 m² < 35"
       ]
     },
     {
@@ -9196,8 +9184,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45.43 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -9242,7 +9229,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "12.33 m² < 52"
+        "12.33 m² < 35"
       ]
     },
     {
@@ -9287,7 +9274,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "15.14 m² < 52",
+        "15.14 m² < 35",
         "chambre 4 m² < 10"
       ]
     },
@@ -9331,7 +9318,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.88 m² < 52",
+        "12.88 m² < 35",
         "chambre 8 m² < 10"
       ]
     },
@@ -9411,7 +9398,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29.47 m² < 52"
+        "29.47 m² < 35"
       ]
     },
     {
@@ -9453,8 +9440,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "46.01 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -9494,7 +9480,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "40.68 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -9536,7 +9521,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "26.67 m² < 52"
+        "26.67 m² < 35"
       ]
     },
     {
@@ -9579,7 +9564,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "46.88 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -9622,7 +9606,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "25 m² < 52"
+        "25 m² < 35"
       ]
     },
     {
@@ -9662,8 +9646,7 @@
       "charges": null,
       "source": "bienici",
       "rejectedBecause": [
-        "1 pièces < 3",
-        "35 m² < 52"
+        "1 pièces < 3"
       ]
     },
     {
@@ -9703,7 +9686,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29 m² < 52"
+        "29 m² < 35"
       ]
     },
     {
@@ -9743,7 +9726,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "28 m² < 52",
+        "28 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -9791,7 +9774,7 @@
         "1330 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "31 m² < 52"
+        "31 m² < 35"
       ]
     },
     {
@@ -9834,7 +9817,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33.69 m² < 52",
+        "33.69 m² < 35",
         "DPE F : sous le minimum D"
       ]
     },
@@ -9874,8 +9857,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "36.38 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -9911,7 +9893,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52",
+        "18 m² < 35",
         "DPE E : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -9949,7 +9931,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "20 m² < 52"
+        "20 m² < 35"
       ]
     },
     {
@@ -9993,7 +9975,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "29.82 m² < 52"
+        "29.82 m² < 35"
       ]
     },
     {
@@ -10035,7 +10017,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "31 m² < 52"
+        "31 m² < 35"
       ]
     },
     {
@@ -10073,8 +10055,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "39.8 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -10118,7 +10099,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52",
+        "18 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -10197,7 +10178,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "31.76 m² < 52"
+        "31.76 m² < 35"
       ]
     },
     {
@@ -10284,8 +10265,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45.57 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -10325,7 +10305,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.59 m² < 52",
+        "12.59 m² < 35",
         "chambre 9 m² < 10"
       ]
     },
@@ -10365,7 +10345,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.58 m² < 52",
+        "10.58 m² < 35",
         "chambre 8 m² < 10"
       ]
     },
@@ -10405,7 +10385,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "10.55 m² < 52",
+        "10.55 m² < 35",
         "chambre 5 m² < 10"
       ]
     },
@@ -10452,7 +10432,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "34 m² < 52",
+        "34 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -10498,7 +10478,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33 m² < 52",
+        "33 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -10582,8 +10562,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "41 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -10626,8 +10605,7 @@
       "rejectedBecause": [
         "1323 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "49.12 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -10673,7 +10651,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -10712,7 +10690,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "33 m² < 52"
+        "33 m² < 35"
       ]
     },
     {
@@ -10755,7 +10733,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "26 m² < 52"
+        "26 m² < 35"
       ]
     },
     {
@@ -10795,7 +10773,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "28.75 m² < 52"
+        "28.75 m² < 35"
       ]
     },
     {
@@ -10831,7 +10809,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.97 m² < 52",
+        "12.97 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -10871,7 +10849,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "20.38 m² < 52"
+        "20.38 m² < 35"
       ]
     },
     {
@@ -10946,8 +10924,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "48.78 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -10988,8 +10965,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "45.8 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11028,7 +11004,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "15.46 m² < 52"
+        "15.46 m² < 35"
       ]
     },
     {
@@ -11072,7 +11048,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "18 m² < 52"
+        "18 m² < 35"
       ]
     },
     {
@@ -11117,7 +11093,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 ch. < 2",
-        "14 m² < 52",
+        "14 m² < 35",
         "GES E : sous le minimum D"
       ]
     },
@@ -11163,7 +11139,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.53 m² < 52"
+        "12.53 m² < 35"
       ]
     },
     {
@@ -11208,7 +11184,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "11.3 m² < 52",
+        "11.3 m² < 35",
         "chambre 4 m² < 10"
       ]
     },
@@ -11255,8 +11231,7 @@
       "rejectedBecause": [
         "1369 € > 1320 €",
         "2 pièces < 3",
-        "1 ch. < 2",
-        "49.12 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11294,7 +11269,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "34 m² < 52",
+        "34 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -11375,7 +11350,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "17 m² < 52",
+        "17 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -11417,7 +11392,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "17.21 m² < 52",
+        "17.21 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -11463,8 +11438,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "38.54 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11502,7 +11476,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "23 m² < 52",
+        "23 m² < 35",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -11546,7 +11520,6 @@
       "source": "bienici",
       "rejectedBecause": [
         "1322 € > 1320 €",
-        "49 m² < 52",
         "DPE F : sous le minimum D",
         "GES G : sous le minimum D"
       ]
@@ -11586,49 +11559,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "39.71 m² < 52"
-      ]
-    },
-    {
-      "id": "bc-safti-1-1692026",
-      "subject": "3 pièces en excellent état à proximité de la Ligne L",
-      "url": "https://www.bienici.com/annonce/location/garches/appartement/3pieces/safti-1-1692026",
-      "price": 1100,
-      "city": "Garches",
-      "zip": "92380",
-      "zone": "Paris 15e et proche",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 42,
-      "dpe": "D",
-      "ges": "B",
-      "dpeValue": 238,
-      "gesValue": 7,
-      "publishedAt": "2026-11-05T12:58:46.434Z",
-      "image": "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_0ed62e23f0f7ab86dc1b00bd6302e3c71e20d0ad_rg-2.jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_0ed62e23f0f7ab86dc1b00bd6302e3c71e20d0ad_rg-2.jpg",
-      "nbImages": 9,
-      "images": [
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_0ed62e23f0f7ab86dc1b00bd6302e3c71e20d0ad_rg-2.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_2a83bda47073f465af4255edb1ac26c26335e4c7_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_523dbf723e0541bbc7dd89382d0e5ad29ec87963_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_5291d3d5034c802e36a80b5dff2e5705c8f23c9f_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_ace69af76d30d339f8258ef788c2208f1c58c1da_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_a69ce7366f3785d7b72a8d5d5ef1ff2542994cb3_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_56d3b3263ebb9a1be0d427f3be1fb66cfdd2bc81_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_09c66b1a68a28c9fc24af4d8d9eb92015764bd0a_rg.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/safti-1-1692026_cdn.safti.fr_bien-photo_61_92_1692026_d8fa2c1a6aa6c226d9bf74741974cea47b6b8520_rg.jpg?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.84919416241079,
-      "lon": 2.2003943126716092,
-      "kind": "logement-entier",
-      "description": "GARCHES - La Porte Jaune - LIMITE SAINT CLOUD A 10mn en BUS ou moins de 20mn à pied de la GARE DE SAINT CLOUD pour récupérer la LIGNE L pour la DEFENSE ou St Lazare, venez découvrir ce 3 PIECES, LUMINEUX et en EXCELLENT ETAT, situé au 2ème étage d'une petite copropriété bien entretenue. L'appartement se compose d'une ENTREE avec dégagement desservant une CUISINE, un SALON et une SALLE à MANGER, une CHAMBRE et une SALLE d'EAU avec TOILETTES. En fonction des besoins, vous pouvez aussi y aménager une chambre et un BUREAU ou une chambre pour enfant. Le bien est dans un ETAT IMPECCABLE. Le BUS est au PIED de L'IMMEUBLE et tous les COMMERCES à PROXIMITE Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr Loyer mensuel charges comprises : 1 100 € Provision mensuelle pour charges locatives avec régularisation annuelle : 50 € Dépôt de garantie : 1 050 € Honoraires d'agence 1 016,4 €, dont 508,2 € à la charge du locataire Contactez votre conseiller SAFTI : Pascale DE SOUSA, Tél. : 0627555501 , E-mail : pascale.desousa@safti.fr - EI - Agent commercial immatriculé au RSAC de Nanterre sous le numéro 833720394",
-      "agency": "particulier",
-      "charges": 50,
-      "source": "bienici",
-      "rejectedBecause": [
-        "42 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11672,7 +11603,6 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "42 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -11710,7 +11640,6 @@
       "charges": 70,
       "source": "bienici",
       "rejectedBecause": [
-        "50.99 m² < 52",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -11750,8 +11679,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "42.48 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11790,8 +11718,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "48.39 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11830,7 +11757,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "20.93 m² < 52"
+        "20.93 m² < 35"
       ]
     },
     {
@@ -11871,8 +11798,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "43.72 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -11953,7 +11879,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "9.8 m² < 52"
+        "9.8 m² < 35"
       ]
     },
     {
@@ -12087,7 +12013,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "11 m² < 52"
+        "11 m² < 35"
       ]
     },
     {
@@ -12126,7 +12052,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "37 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -12166,7 +12091,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "48.87 m² < 52",
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
       ]
@@ -12257,7 +12181,7 @@
         "1350 € > 1320 €",
         "2 pièces < 3",
         "1 ch. < 2",
-        "34 m² < 52"
+        "34 m² < 35"
       ]
     },
     {
@@ -12302,8 +12226,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "36.5 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -12342,7 +12265,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "35 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -12384,7 +12306,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "17.02 m² < 52"
+        "17.02 m² < 35"
       ]
     },
     {
@@ -12424,7 +12346,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "30.09 m² < 52",
+        "30.09 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -12514,7 +12436,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "22 m² < 52"
+        "22 m² < 35"
       ]
     },
     {
@@ -12558,7 +12480,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "33 m² < 52"
+        "33 m² < 35"
       ]
     },
     {
@@ -12594,7 +12516,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "25.2 m² < 52"
+        "25.2 m² < 35"
       ]
     },
     {
@@ -12637,8 +12559,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "43 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -12682,7 +12603,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "33 m² < 52"
+        "33 m² < 35"
       ]
     },
     {
@@ -12721,7 +12642,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.38 m² < 52"
+        "27.38 m² < 35"
       ]
     },
     {
@@ -12766,8 +12687,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "42.82 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -12808,7 +12728,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "27 m² < 52",
+        "27 m² < 35",
         "DPE E : sous le minimum D"
       ]
     },
@@ -12846,7 +12766,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "25 m² < 52",
+        "25 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -12885,7 +12805,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "27 m² < 52",
+        "27 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -12927,8 +12847,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "40.39 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -13046,7 +12965,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "15 m² < 52"
+        "15 m² < 35"
       ]
     },
     {
@@ -13084,8 +13003,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "0 ch. < 2",
-        "39.84 m² < 52"
+        "0 ch. < 2"
       ]
     },
     {
@@ -13116,7 +13034,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "26 m² < 52"
+        "26 m² < 35"
       ]
     },
     {
@@ -13162,7 +13080,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "1 ch. < 2",
-        "30 m² < 52",
+        "30 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -13209,7 +13127,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "12.38 m² < 52",
+        "12.38 m² < 35",
         "chambre 6 m² < 10"
       ]
     },
@@ -13248,7 +13166,6 @@
       "source": "bienici",
       "rejectedBecause": [
         "1350 € > 1320 €",
-        "41.36 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -13286,7 +13203,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "27.28 m² < 52",
+        "27.28 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -13326,7 +13243,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "19 m² < 52"
+        "19 m² < 35"
       ]
     },
     {
@@ -13365,7 +13282,7 @@
       "source": "bienici",
       "rejectedBecause": [
         "1 pièces < 3",
-        "29 m² < 52"
+        "29 m² < 35"
       ]
     },
     {
@@ -13402,7 +13319,7 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "0 ch. < 2",
-        "12 m² < 52",
+        "12 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
       ]
@@ -13446,87 +13363,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "27 m² < 52"
-      ]
-    },
-    {
-      "id": "pap-431001874",
-      "url": "https://www.pap.fr/annonces/appartement-antony-92160-r431001874",
-      "price": 895,
-      "zip": "92160",
-      "city": "Antony",
-      "rooms": 3,
-      "beds": "2",
-      "surf": "38",
-      "images": [
-        "https://cdn.pap.fr/photos/pap/ab/24/ab24a2a288b383ddeccc4ae1e5494b3f/a-p2.webp",
-        "https://cdn.pap.fr/photos/pap/29/4e/294e54ea036d0bb08c08606100f583e8/2-p2.webp",
-        "https://cdn.pap.fr/photos/pap/4c/42/4c42ffb398bdc8cb3270aa64e3afc7b8/4-p2.webp",
-        "https://cdn.pap.fr/photos/pap/ad/05/ad05809f4001a12097bd67947fcf6303/a-p2.webp",
-        "https://cdn.pap.fr/photos/pap/c0/f7/c0f7d1f2f1fcbd4f6df6fceaae010115/c-p2.webp",
-        "https://cdn.pap.fr/photos/pap/ed/f4/edf4fcce81d9f48bb6b7763b307dc15b/e-p2.webp",
-        "https://cdn.pap.fr/photos/pap/b9/c4/b9c4b0f523a701e4a3786f7013759b74/b-p2.webp",
-        "https://cdn.pap.fr/photos/pap/4d/5d/4d5dbb428f9462067baa21403104f304/4-p2.webp"
-      ],
-      "text": "895 € Antony (92160) 3 pièces 2 chambres 38 m² Dans une jolie petite maison refaite à neuf en 2021 (isolation, double vitrage, équipements), un appartement meublé à la location. D'une superficie de 38 m² loi Carrez et (45 m² au sol), cet...",
-      "subject": "Dans une jolie petite maison refaite à neuf en 2021 (isolation, double",
-      "surface": 38,
-      "bedrooms": 2,
-      "lat": 48.735924,
-      "lon": 2.30634,
-      "realEstateType": "appartement",
-      "owner": "particulier",
-      "publishedAt": null,
-      "body": "895 € Antony (92160) 3 pièces 2 chambres 38 m² Dans une jolie petite maison refaite à neuf en 2021 (isolation, double vitrage, équipements), un appartement meublé à la location. D'une superficie de 38 m² loi Carrez et (45 m² au sol), cet...",
-      "image": "https://cdn.pap.fr/photos/pap/ab/24/ab24a2a288b383ddeccc4ae1e5494b3f/a-p2.webp",
-      "imageLarge": "https://cdn.pap.fr/photos/pap/ab/24/ab24a2a288b383ddeccc4ae1e5494b3f/a-p2.webp",
-      "nbImages": 8,
-      "kind": "appartement",
-      "totalRent": 895,
-      "source": "pap",
-      "zone": "RER B sud (meilleur compromis)",
-      "rejectedBecause": [
-        "38 m² < 52"
-      ]
-    },
-    {
-      "id": "pap-442700448",
-      "url": "https://www.pap.fr/annonces/appartement-chaville-92370-r442700448",
-      "price": 695,
-      "zip": "92370",
-      "city": "Chaville",
-      "rooms": 3,
-      "beds": "1",
-      "surf": "50",
-      "images": [
-        "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
-        "https://cdn.pap.fr/photos/pap/4b/17/4b17aaa597f8e64db52b38d54d3d230f/4-p2.webp",
-        "https://cdn.pap.fr/photos/pap/bc/7a/bc7a588c2840cc010342b4dc059378f2/b-p2.webp",
-        "https://cdn.pap.fr/photos/pap/a4/98/a4984c5e10875ed3ea11c4edaa519ed7/a-p2.webp",
-        "https://cdn.pap.fr/photos/pap/c5/1c/c51cea0439fbd4bf027edff31ea83892/c-p2.webp",
-        "https://cdn.pap.fr/photos/pap/be/c6/bec6144404368a0a9061af0d61540f77/b-p2.webp",
-        "https://cdn.pap.fr/photos/pap/89/9c/899c79efe5794c7d4ce1a271dce2f39d/8-p2.webp"
-      ],
-      "text": "695 € Chaville (92370) 3 pièces 1 chambre 50 m² Chambre disponible immédiatement dans une colocation cosy et calme de seulement 2 personnes. Appartement T3 de 50 m², récemment rénové avec prestations de qualité, situé au 2ème étage avec ascenseur...",
-      "subject": "Chambre disponible immédiatement dans une colocation cosy et calme de",
-      "surface": 50,
-      "bedrooms": 1,
-      "lat": 48.80479,
-      "lon": 2.181078,
-      "realEstateType": "appartement",
-      "owner": "particulier",
-      "publishedAt": null,
-      "body": "695 € Chaville (92370) 3 pièces 1 chambre 50 m² Chambre disponible immédiatement dans une colocation cosy et calme de seulement 2 personnes. Appartement T3 de 50 m², récemment rénové avec prestations de qualité, situé au 2ème étage avec ascenseur...",
-      "image": "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
-      "imageLarge": "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
-      "nbImages": 7,
-      "kind": "appartement",
-      "totalRent": 695,
-      "source": "pap",
-      "zone": "Paris 15e et proche",
-      "rejectedBecause": [
-        "1 ch. < 2",
-        "50 m² < 52"
+        "27 m² < 35"
       ]
     },
     {
@@ -13558,7 +13395,7 @@
       "firstSeenAt": "2026-12-01T15:24:14.591Z",
       "rejectedBecause": [
         "1 pièces < 3",
-        "24.1 m² < 52"
+        "24.1 m² < 35"
       ]
     },
     {
@@ -13595,8 +13432,7 @@
       "firstSeenAt": "2026-11-25T15:18:14.077Z",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "43.72 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -13662,8 +13498,7 @@
       "firstSeenAt": "2026-11-24T16:12:24.679Z",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "40.17 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -13897,8 +13732,7 @@
       "firstSeenAt": "2026-11-12T11:24:13.034Z",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "46.43 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -13935,7 +13769,7 @@
       "firstSeenAt": "2026-11-12T11:24:13.034Z",
       "rejectedBecause": [
         "1 pièces < 3",
-        "32.72 m² < 52"
+        "32.72 m² < 35"
       ]
     },
     {
@@ -14031,7 +13865,7 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2",
-        "33.64 m² < 52"
+        "33.64 m² < 35"
       ]
     },
     {
@@ -14068,44 +13902,7 @@
       "firstSeenAt": "2026-11-12T11:24:13.034Z",
       "rejectedBecause": [
         "2 pièces < 3",
-        "1 ch. < 2",
-        "47.48 m² < 52"
-      ]
-    },
-    {
-      "id": "citya-GES02580109-584",
-      "url": "https://www.citya.com/annonces/location/appartement/antony-92160/GES02580109-584",
-      "subject": "Appartement à louer 3 pièces 51.39m² - Antony (92)",
-      "price": 1280,
-      "surface": 51.39,
-      "rooms": 3,
-      "bedrooms": 2,
-      "city": "Antony",
-      "zip": "92160",
-      "lat": 48.751254,
-      "lon": 2.286826,
-      "realEstateType": "appartement",
-      "owner": "agence",
-      "publishedAt": null,
-      "body": "À LOUER : Appartement T3 situé à Antony, dans le département des Hauts-de-Seine (92160). Ce bien immobilier offre une surface habitable de 51m² Situé rue Albert Camus. L'appartement se compose de trois pièces, dont deux chambres spacieuses, parfaites pour accueillir vos nuits paisibles. Le salon, d'une superficie de 14,85 m², est un espace convivial où vous pourrez vous détendre ou recevoir vos amis. La cuisine, séparée et aménagée, vous permettra de préparer vos repas dans un cadre fonctionnel et agréable. Pour votre confort, le chauffage est individuel, avec un système électrique par radiateurs, garantissant une chaleur douce et homogène durant les mois les plus froids. L'appartement dispose également d'une salle d'eau moderne, comprenant une douche, pour un maximum de praticité au quotidien. Un balcon vient compléter ce bien, offrant un espace extérieur où vous pourrez profiter de l'air frais et de la vue. De plus, une cave est incluse, vous permettant de bénéficier d'un espace de rangement supplémentaire pour vos affaires. Situé dans une résidence calme, cet appartement est idéal pour ceux qui recherchent un cadre de vie paisible tout en étant à proximité des commodités. N'attendez plus pour visiter ce bien qui pourrait devenir votre futur chez-vous. Le bien est soumis au statut de la copropriété. Loyer de 1 280,00 euros par mois charges comprises dont 100,00 euros par mois de provision pour charges (soumis à la régularisation annuelle). Soit avec Assurance Habitation et ",
-      "image": "https://www.citya.com/media/images/agences/biens/407/location/filigrane-7--11950358398607959731.webp",
-      "imageLarge": "https://www.citya.com/media/images/agences/biens/407/location/filigrane-7--11950358398607959731.webp",
-      "images": [
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-7--11950358398607959731.webp",
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-CUISINE_4-13861474882237962649.webp",
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-IMG_0145-8205176176201736959.webp",
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-IMG_5264-1348303164662442921.webp",
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-grok_1788873023731-11959399636515843470.webp",
-        "https://www.citya.com/media/images/agences/biens/407/location/filigrane-3--4370301022828246566.webp"
-      ],
-      "nbImages": 6,
-      "kind": "appartement",
-      "totalRent": 1280,
-      "source": "citya",
-      "zone": "RER B sud (meilleur compromis)",
-      "firstSeenAt": "2026-11-12T11:24:13.034Z",
-      "rejectedBecause": [
-        "51.39 m² < 52"
+        "1 ch. < 2"
       ]
     },
     {
@@ -14139,7 +13936,7 @@
       "firstSeenAt": "2026-11-24T17:18:14.991Z",
       "rejectedBecause": [
         "1 pièces < 3",
-        "22.26 m² < 52"
+        "22.26 m² < 35"
       ]
     },
     {
@@ -14325,7 +14122,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/86/8a/1d/868a1d746a117ed5af0d3d03d110692202ed31e9.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/fb/e0/60/fbe060242c9beac84a8a4c2a8f7c82e991df78de.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-01T15:08:05.949Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "E",
       "ges": "D",
       "scoreV": 4,
@@ -14388,7 +14185,7 @@
       "seenAt": "2026-12-01T15:05:31.103Z",
       "notified": false,
       "asked": true,
-      "lastPresentAt": "2026-12-01T15:05:31.087Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "F",
       "ges": "C",
       "scoreV": 4,
@@ -14450,7 +14247,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/c2/68/f1/c268f15a3dc6de638ca5680bf11fc5ddd1ce6a56.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/79/81/1e/79811e668b2c250b2ccc018fdccf7d934a62182d.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-01T15:05:31.087Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "E",
       "ges": "E",
       "scoreV": 4,
@@ -14515,7 +14312,7 @@
       "seenAt": "2026-12-01T15:05:31.175Z",
       "notified": false,
       "asked": true,
-      "lastPresentAt": "2026-12-01T16:12:10.952Z",
+      "lastPresentAt": "2026-12-01T15:08:05.949Z",
       "dpe": "E",
       "ges": "E",
       "dpeValue": 248,
@@ -14580,80 +14377,13 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/43/e6/de/43e6dea337f602781a1c452372f51e21e4b55218.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/79/06/45/790645d564d514c9b41c17205c8a768a62f44dcd.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-01T15:08:05.949Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "E",
       "ges": "E",
       "scoreV": 4,
       "rejectedBecause": [
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
-      ]
-    },
-    {
-      "id": "pap-438200830",
-      "url": "https://www.pap.fr/annonces/appartement-vanves-92170-r438200830",
-      "price": 1140,
-      "zip": "92170",
-      "city": "Vanves",
-      "rooms": 3,
-      "beds": "2",
-      "surf": "39",
-      "images": [
-        "https://cdn.pap.fr/photos/pap/2c/b6/2cb6bfff87c860ced2b70005742a23fa/2-p2.webp",
-        "https://cdn.pap.fr/photos/pap/9b/09/9b09344c9e086a53bac2797e85b8ef39/9-p2.webp",
-        "https://cdn.pap.fr/photos/pap/37/fc/37fc8160e98cc3ae474ea61077cd4cc5/3-p2.webp",
-        "https://cdn.pap.fr/photos/pap/e1/42/e142e20b0b6d2ee8333d56dac6f183d1/e-p2.webp",
-        "https://cdn.pap.fr/photos/pap/7a/b4/7ab483da5738ee59d12b7c4b9bbf4f3a/7-p2.webp",
-        "https://cdn.pap.fr/photos/pap/8c/bd/8cbdc7661eccc75cb9d8aa1a780be827/8-p2.webp",
-        "https://cdn.pap.fr/photos/pap/3b/5f/3b5f642913ae49913a28e1831537de1c/3-p2.webp",
-        "https://cdn.pap.fr/photos/pap/30/0c/300c6ed257471e5e2b91e5faa16dd292/3-p2.webp"
-      ],
-      "text": "1.140 € Vanves (92170) 3 pièces 2 chambres 39 m² 3 pièces 39 m2 **sans perte de place avec beaucoup de charme** en plein centre situé au 1er étage, 24 rue de la République, 92170 Vanves au 1er étage. **En bon état et lumineux**, l'appartement...",
-      "subject": "3 pièces 39 m2 **sans perte de place avec beaucoup de charme** en plein",
-      "surface": 39,
-      "bedrooms": 2,
-      "lat": 48.824311216040286,
-      "lon": 2.2894489635163304,
-      "realEstateType": "appartement",
-      "owner": "particulier",
-      "publishedAt": null,
-      "body": "1.140 € Vanves (92170) 3 pièces 2 chambres 39 m² 3 pièces 39 m2 **sans perte de place avec beaucoup de charme** en plein centre situé au 1er étage, 24 rue de la République, 92170 Vanves au 1er étage. **En bon état et lumineux**, l'appartement...",
-      "image": "https://cdn.pap.fr/photos/pap/2c/b6/2cb6bfff87c860ced2b70005742a23fa/2-p2.webp",
-      "imageLarge": "https://cdn.pap.fr/photos/pap/2c/b6/2cb6bfff87c860ced2b70005742a23fa/2-p2.webp",
-      "nbImages": 8,
-      "kind": "appartement",
-      "totalRent": 1140,
-      "source": "pap",
-      "zone": "Sud parisien / proche 15e",
-      "score": 46,
-      "verdict": "moyen",
-      "bucket": "maybe",
-      "flags": [
-        "39 m² pour 2 chambres : chambres probablement petites",
-        "note 46/100 sous le seuil 55"
-      ],
-      "travel": {
-        "pasteur": 23,
-        "pasteurModes": [
-          "BUS"
-        ],
-        "orsay": 71,
-        "orsayModes": [
-          "SUBWAY",
-          "TRAM",
-          "BUS"
-        ],
-        "carEtrechy": 48,
-        "carKm": 45.7
-      },
-      "scored": true,
-      "scoreV": 4,
-      "seenAt": "2026-12-01T15:05:31.174Z",
-      "notified": false,
-      "asked": true,
-      "lastPresentAt": "2026-12-01T20:48:10.256Z",
-      "rejectedBecause": [
-        "39 m² < 52"
       ]
     },
     {
@@ -14714,7 +14444,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/ec/db/51/ecdb51c8ccd6ffaae197a0a932074c99cc2c78b3.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/c2/07/6d/c2076d9ee428e9d1e59ddff357b88b4d2666295d.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-01T15:08:05.949Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "F",
       "ges": "F",
       "scoreV": 4,
@@ -14781,7 +14511,6 @@
       "gesValue": 16,
       "scoreV": 4,
       "rejectedBecause": [
-        "51 m² < 52",
         "DPE F : sous le minimum D"
       ]
     },
@@ -14839,12 +14568,11 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/94/98/3f/94983f924e377b2452bc6a021f0eae7ff79ca256.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/07/d7/d8/07d7d8f0c578982eff48fcbc3931621cbe66c0ae.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-01T15:08:05.949Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "E",
       "ges": "B",
       "scoreV": 4,
       "rejectedBecause": [
-        "47 m² < 52",
         "DPE E : sous le minimum D"
       ]
     },
@@ -14898,12 +14626,11 @@
       "seenAt": "2026-12-01T15:05:31.102Z",
       "notified": false,
       "asked": false,
-      "lastPresentAt": "2026-12-01T15:05:31.087Z",
+      "lastPresentAt": "2026-12-02T09:02:46.549Z",
       "dpe": "E",
       "ges": "C",
       "scoreV": 4,
       "rejectedBecause": [
-        "47 m² < 52",
         "DPE E : sous le minimum D"
       ]
     }
