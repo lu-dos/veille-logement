@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="8a0fb32b08584342"><meta charset="utf-8">
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="7e8c0ff9a501228b"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coloc hunter — 5 retenus, 18 hésitations</title>
 <style>
@@ -115,13 +115,35 @@
   .chbed b{color:var(--acc);font-weight:600}
   .flags{margin:12px 0 0;padding:10px 12px 10px 28px;background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.22);border-radius:10px;font-size:13px;color:#e6d5a8}
   .flags li{margin:2px 0}
-  .actions{display:flex;gap:8px;margin-top:13px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
   .act{font:inherit;font-size:12.5px;padding:6px 13px;border-radius:999px;background:#11141a;border:1px solid var(--line);color:var(--mut);cursor:pointer}
   .act:hover{border-color:#39424f;color:var(--txt)}
   .act.on{background:#1e2b24;border-color:rgba(62,207,142,.5);color:#9ff0c8}
   .applied-btn.on{background:#241f45;border-color:#7c5cff;color:#cfc2ff}
   .skip-btn.on{background:#2a1c1c;border-color:rgba(255,107,107,.45);color:#ffb3b3}
   .like-btn.on{background:#2a1620;border-color:rgba(255,92,138,.55);color:#ff9dbb}
+  /* suivi de candidature : n'apparait qu'apres "J'ai postule" */
+  .suivi{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .suivi-head{display:flex;align-items:baseline;gap:7px;font-size:12.5px}
+  .suivi-txt{color:#ffc266;font-weight:600}
+  .suivi-sub{color:var(--mut);font-size:11.5px}
+  .suivi-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .suivi-sel{font:inherit;font-size:12px;background:#11141a;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:5px 9px;max-width:200px}
+  .suivi-form{display:inline-flex;gap:6px;align-items:center}
+  .suivi-date{font:inherit;font-size:12px;background:#0f1115;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px 7px;color-scheme:dark;max-width:175px}
+  .act.mini{padding:4px 10px;font-size:11.5px}
+  .visit-tag{display:inline-block;border:1px solid rgba(255,159,67,.5);background:rgba(255,159,67,.16);color:#ffbe8c;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+  .visit-tag[data-k="done"]{border-color:rgba(62,207,142,.4);background:rgba(62,207,142,.13);color:#8ff0c2}
+  .visit-tag[data-k="ok"]{border-color:rgba(62,207,142,.5);background:rgba(62,207,142,.18);color:#9ff0c8}
+  .visit-tag[data-k="no"]{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.13);color:#ffb3b3}
+  /* bandeau des visites a venir, en haut de la liste */
+  .visits{display:flex;flex-direction:column;gap:6px;margin:16px 0 0}
+  .visit-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.38);border-radius:12px;padding:9px 12px;color:var(--txt);cursor:pointer}
+  .visit-item:active{background:rgba(255,159,67,.18)}
+  .visit-item .vi-when{color:#ffbe8c;font-weight:700;font-size:12px;white-space:nowrap}
+  .visit-item .vi-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--mut)}
+  .visit-item .vi-price{font-size:12px;font-weight:600;white-space:nowrap}
+  .card.flash{outline:2px solid rgba(255,159,67,.75);outline-offset:2px}
   details{margin-top:34px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
   summary{cursor:pointer}
   li{margin:2px 0}
@@ -130,11 +152,15 @@
     .card{flex-direction:column;gap:12px}
     .gallery{flex:none;width:100%;height:190px}
     .filters{margin-left:0;width:100%}
+    .suivi{justify-content:flex-start}
+    .suivi-row{width:100%}
+    .suivi-sel{flex:1;max-width:none}
+    .suivi-date{flex:1;max-width:none}
   }
 </style></head>
 <body><div class="wrap">
 <h1>Coloc hunter</h1>
-<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 02/12/2026 11:17:52 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
+<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 02/12/2026 12:18:07 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
 
 <div class="livebar">
   <button id="live-refresh">Vérifier les nouvelles annonces</button>
@@ -151,6 +177,8 @@
     <button data-filter="skipped">Sans intérêt</button>
   </div>
 </div>
+
+<div class="visits" id="visits" hidden></div>
 
 <details class="filterpanel" id="filterpanel">
   <summary>Filtres <span class="fstate" id="filter-state">aucun</span></summary>
@@ -380,7 +408,7 @@
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="pap-466002446" data-url="https://www.pap.fr/annonces/appartement-fresnes-94260-r466002446"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/5d/14/5d14e7c4a481fe93447e8998203c4d65/5-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/95/48/95487654388d0330b513b4f776c30aa6/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/42/a9/42a9f87e97731967676dc48b45862401/4-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/71/c0/71c0eb90b7e2aa3523a80d51a3e4cd13/7-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/5b/85/5b85bee7186d01705a544b18e48bcef1/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/da/95/da95ba7a7116de1ee3a5c14ca96a3a21/d-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/bc/43/bc43d5879847dc726966fb7aa85d6dac/b-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/97/7d/977d044f7a24226739ce09c26c3f3d7a/9-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/bc/43/bc43d5879847dc726966fb7aa85d6dac/b-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/97/7d/977d044f7a24226739ce09c26c3f3d7a/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/68/f4/68f4e428fb5d1c6a168f24f5cffb3ebb/6-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/0a/65/0a65f2ab61bebdc7571cd19ffaea2cae/0-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/9a/59/9a59bd1859cf57da49401d3df9f54680/9-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/51/5f/515fa2e7ff6052e617eacae4af07d866/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/5d/14/5d14e7c4a481fe93447e8998203c4d65/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/95/48/95487654388d0330b513b4f776c30aa6/9-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">64<small>/100</small></div>
@@ -501,7 +529,7 @@
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="pap-431001874" data-url="https://www.pap.fr/annonces/appartement-antony-92160-r431001874"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/b9/c4/b9c4b0f523a701e4a3786f7013759b74/b-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/4d/5d/4d5dbb428f9462067baa21403104f304/4-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/73/d6/73d6e97946245eb4b97f49e26f71b41b/7-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/60/f7/60f7d4c536da49f776d5cdcec1bafbc3/6-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/b5/49/b549c2d89cee066bda97fbc2ff95a0df/b-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/f1/10/f1104c8190835506eb991ecd6fb4f280/f-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/ab/24/ab24a2a288b383ddeccc4ae1e5494b3f/a-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/29/4e/294e54ea036d0bb08c08606100f583e8/2-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/ab/24/ab24a2a288b383ddeccc4ae1e5494b3f/a-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/29/4e/294e54ea036d0bb08c08606100f583e8/2-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/4c/42/4c42ffb398bdc8cb3270aa64e3afc7b8/4-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/ad/05/ad05809f4001a12097bd67947fcf6303/a-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/c0/f7/c0f7d1f2f1fcbd4f6df6fceaae010115/c-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/ed/f4/edf4fcce81d9f48bb6b7763b307dc15b/e-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/b9/c4/b9c4b0f523a701e4a3786f7013759b74/b-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/4d/5d/4d5dbb428f9462067baa21403104f304/4-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">61<small>/100</small></div>
@@ -554,7 +582,7 @@
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe A"><span class="en-lbl">GES</span><span class="en-letter dpe-A">A</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 20 h
+            <span class="new">nouveau</span> publiée il y a 21 h
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321463544" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -677,7 +705,7 @@
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C (177 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe D (38 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-D">D</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 1 j
+            publiée il y a 1 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/bures-sur-yvette/appartement/3pieces/hektor-BURES2019-1687" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -718,7 +746,7 @@
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe A"><span class="en-lbl">GES</span><span class="en-letter dpe-A">A</span></span></div>
           <div class="when">
-            <span class="new">nouveau</span> publiée il y a 20 h
+            <span class="new">nouveau</span> publiée il y a 21 h
             <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321464872" target="_blank" rel="noopener">Leboncoin</a>
           </div>
         </div>
@@ -747,7 +775,7 @@
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="pap-466301429" data-url="https://www.pap.fr/annonces/appartement-fresnes-94260-r466301429"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/bd/86/bd862982508ab545d34cfa9cbacf4bf8/b-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/26/d6/26d63229d8ddf14dad5d2a12a5f5ef1c/2-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/54/14/541406c6aed27aab88219f63daf06d8e/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/4a/6f/4a6fd3981e99c95445a9cb73764fd6c8/4-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/05/91/05915611515d5007a23689ee8b3dab01/0-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/df/c9/dfc94d08fa89400d28e396ab73e5b424/d-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/83/d6/83d6f02f61153de9207bfad31d0e7a5b/8-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/e8/eb/e8eb2eb68973dba041a3b24beab0d2ef/e-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/8</span><div class="track"><img src="https://cdn.pap.fr/photos/pap/05/91/05915611515d5007a23689ee8b3dab01/0-p2.webp" alt=""  draggable="false"><img src="https://cdn.pap.fr/photos/pap/df/c9/dfc94d08fa89400d28e396ab73e5b424/d-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/83/d6/83d6f02f61153de9207bfad31d0e7a5b/8-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/e8/eb/e8eb2eb68973dba041a3b24beab0d2ef/e-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/bd/86/bd862982508ab545d34cfa9cbacf4bf8/b-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/26/d6/26d63229d8ddf14dad5d2a12a5f5ef1c/2-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/54/14/541406c6aed27aab88219f63daf06d8e/5-p2.webp" alt="" loading="lazy" draggable="false"><img src="https://cdn.pap.fr/photos/pap/4a/6f/4a6fd3981e99c95445a9cb73764fd6c8/4-p2.webp" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">52<small>/100</small></div>
@@ -800,7 +828,7 @@
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C (85 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (16 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée il y a 15 j
+            publiée il y a 16 j
             <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/palaiseau/appartement/4pieces/ag313862-560558654" target="_blank" rel="noopener">Bien’ici</a>
           </div>
         </div>
@@ -813,47 +841,6 @@
       </div>
       
       <ul class="flags"><li>1283 € : 83 € au-dessus du plafond</li><li>Pasteur 53 min (limite 50)</li><li>note 52/100 sous le seuil 55</li></ul>
-      <div class="actions">
-        <button class="act like-btn" data-act="like">♥ J'aime</button>
-        <button class="act seen-btn" data-act="seen">Marquer vu</button>
-        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
-        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card maybe" data-id="3313566363" data-pub="1795189948000" data-score="50"
-    data-price="1187" data-rooms="3" data-beds="2"
-    data-surface="53" data-p="46" data-o="27"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement 3 pièces 53 m² massy 91300 rer b sud (meilleur compromis)">
-    <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3313566363" data-url="https://www.leboncoin.fr/ad/locations/3313566363"><button class="nav prev" aria-label="photo precedente">‹</button>
-         <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/6</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a1/b7/2c/a1b72c693263a6c7183818181dd587fc16222ddb.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/45/4c/4d/454c4d8f410e0ecfea0c714da29bc822ab180463.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a4/f5/fd/a4f5fd45de169d7585293b695b6c78ccadbd5096.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/84/45/6b/84456bafcf64f6961c89c7903ecffb06c8a6a99b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/44/1d/23/441d23bd64c38ca4ac7be4c165dc14b668e289f0.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/e6/d5/cf/e6d5cf2355836283f77ab05170d2c76716059718.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
-    <div class="body">
-      <header>
-        <div class="score">50<small>/100</small></div>
-        <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3313566363" target="_blank" rel="noopener">Appartement 3 pièces 53 m²</a></h3>
-          <div class="meta">
-            <b>1 187 €</b>/mois · 53 m² · 22.4 €/m² ·
-            3 pièces · 2 ch. · Massy (91300)
-          </div>
-          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
-          <div class="when">
-            publiée il y a 12 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3313566363" target="_blank" rel="noopener">Leboncoin</a>
-          </div>
-        </div>
-      </header>
-      <div class="chips">
-        <span class="chip ok"><b>Pasteur</b> 46 min</span>
-        <span class="chip ok"><b>Orsay</b> 27 min</span>
-        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
-        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
-      </div>
-      
-      <ul class="flags"><li>note 50/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -895,6 +882,47 @@
       </div>
       
       <ul class="flags"><li>nombre de chambres non précisé dans l'annonce</li><li>Pasteur 59 min (limite 50)</li><li>note 50/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="3313566363" data-pub="1795189948000" data-score="50"
+    data-price="1187" data-rooms="3" data-beds="2"
+    data-surface="53" data-p="46" data-o="27"
+    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="appartement 3 pièces 53 m² massy 91300 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="3313566363" data-url="https://www.leboncoin.fr/ad/locations/3313566363"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/6</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a1/b7/2c/a1b72c693263a6c7183818181dd587fc16222ddb.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/45/4c/4d/454c4d8f410e0ecfea0c714da29bc822ab180463.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/a4/f5/fd/a4f5fd45de169d7585293b695b6c78ccadbd5096.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/84/45/6b/84456bafcf64f6961c89c7903ecffb06c8a6a99b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/44/1d/23/441d23bd64c38ca4ac7be4c165dc14b668e289f0.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/e6/d5/cf/e6d5cf2355836283f77ab05170d2c76716059718.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">50<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3313566363" target="_blank" rel="noopener">Appartement 3 pièces 53 m²</a></h3>
+          <div class="meta">
+            <b>1 187 €</b>/mois · 53 m² · 22.4 €/m² ·
+            3 pièces · 2 ch. · Massy (91300)
+          </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
+          <div class="when">
+            publiée il y a 12 j
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3313566363" target="_blank" rel="noopener">Leboncoin</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip ok"><b>Pasteur</b> 46 min</span>
+        <span class="chip ok"><b>Orsay</b> 27 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>note 50/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1192,9 +1220,9 @@
   </article>
   </section>
 
-<details><summary>20 annonce(s) écartée(s) — dont 0 colocation(s) / prix suspects, 18 DPE/GES sous D</summary>
+<details><summary>31 annonce(s) écartée(s) — dont 12 colocation(s) / prix suspects, 18 DPE/GES sous D</summary>
 <p class="sub">Colocations et prix sous 12 €/m² : ce ne sont pas des logements entiers, écartés volontairement. DPE ou GES en E, F ou G : écartés aussi (minimum D, les deux classes doivent passer).</p>
-<ul><li><b>Saint-Cloud</b> · 1 190 € · Joli petit T3 meublé et lumineux — <i>1 ch. &lt; 2</i></li><li><b>Chaville</b> · 695 € · Chambre disponible immédiatement dans une colocation cosy et calme de — <i>1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 1 170 € · Appartement Viroflay 3 pièce(s) 51m2 — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 108 € · Appartement 4 Pièces + Cave + 2 parkings extérieurs. — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Fresnes</b> · 1 123 € · Appartement 3 pièces 66 m² — <i>DPE E : sous le minimum D</i></li><li><b>Clamart</b> · 1 250 € · Appartement Clamart 3 pièce(s) 55.14 m2 — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 050 € · F3 apartement a louer — <i>DPE F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 047 € · Apartment — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 300 € · Appartement Palaiseau 4 pièce(s) 95.34 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Massy</b> · 1 300 € · appartement 4 pièces Massy — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Chilly-Mazarin</b> · 1 100 € · F3 2 chambres lumineux — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Antony</b> · 1 200 € · appartement 3 pièces Antony — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Clamart</b> · 1 200 € · Apartment — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Clamart</b> · 1 279 € · Appartement 3 pièces Gare CLAMART — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Clamart</b> · 1 148 € · Appartement à louer de 3 pièces de 51 m² — <i>DPE F : sous le minimum D</i></li><li><b>Clamart</b> · 1 260 € · APPARTEMENT 3P CLAMART  57.90 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Longjumeau</b> · 850 € · Appartement Longjumeau 3 pièce(s) 52.26 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Bièvres</b> · 940 € · Bievres F3 centre ville proche commerces et Ecoles et N118 — <i>DPE E : sous le minimum D</i></li><li><b>Bures-sur-Yvette</b> · 900 € · Appartement 3 pièces 47 m² — <i>DPE E : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 130 € · maison 3 pièces Palaiseau — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li></ul>
+<ul><li><b>Clamart</b> · 1 200 € · Apartment — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Issy-les-Moulineaux</b> · 450 € · Chambre à louer — <i>1 ch. &lt; 2, colocation / chambre au détail</i></li><li><b>Villejuif</b> · 750 € · Appartement 4 pièces 70 m² — <i>colocation / chambre au détail</i></li><li><b>Villejuif</b> · 600 € · Chambre à Villejuif — <i>GES E : sous le minimum D, colocation / chambre au détail</i></li><li><b>Villejuif</b> · 625 € · Chambre à Villejuif — <i>GES E : sous le minimum D, colocation / chambre au détail</i></li><li><b>Bagneux</b> · 714 € · Appartement 4 pièces 11 m² — <i>11 m² &lt; 35, colocation / chambre au détail</i></li><li><b>Villejuif</b> · 795 € · Location villejuif — <i>1 ch. &lt; 2, colocation / chambre au détail</i></li><li><b>Longjumeau</b> · 850 € · Appartement 3 pièces 52 m² — <i>DPE E : sous le minimum D, GES E : sous le minimum D, colocation / chambre au détail</i></li><li><b>Fresnes</b> · 1 123 € · Appartement 3 pièces 66 m² — <i>DPE E : sous le minimum D</i></li><li><b>Bièvres</b> · 940 € · Bievres F3 centre ville proche commerces et Ecoles et N118 — <i>DPE E : sous le minimum D</i></li><li><b>Fresnes</b> · 1 195 € · Appartement 4 pièces 66 m² — <i>colocation / chambre au détail</i></li><li><b>Longjumeau</b> · 870 € · Appartement 3 pièces 54 m² — <i>colocation / chambre au détail</i></li><li><b>Chilly-Mazarin</b> · 540 € · Chambre Meublée Eligible CAF/APL à Chilly Mazarin — <i>11 m² &lt; 35, colocation / chambre au détail</i></li><li><b>Chilly-Mazarin</b> · 550 € · Appartement 5 pièces 84 m² — <i>colocation / chambre au détail</i></li><li><b>Chilly-Mazarin</b> · 550 € · Appartement 5 pièces 83 m² — <i>colocation / chambre au détail</i></li><li><b>Chilly-Mazarin</b> · 1 100 € · F3 2 chambres lumineux — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Chaville</b> · 695 € · Chambre disponible immédiatement dans une colocation cosy et calme de — <i>1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 1 170 € · Appartement Viroflay 3 pièce(s) 51m2 — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 108 € · Appartement 4 Pièces + Cave + 2 parkings extérieurs. — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Clamart</b> · 1 250 € · Appartement Clamart 3 pièce(s) 55.14 m2 — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 050 € · F3 apartement a louer — <i>DPE F : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 047 € · Apartment — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 300 € · Appartement Palaiseau 4 pièce(s) 95.34 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Massy</b> · 1 300 € · appartement 4 pièces Massy — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Antony</b> · 1 200 € · appartement 3 pièces Antony — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Clamart</b> · 1 279 € · Appartement 3 pièces Gare CLAMART — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Clamart</b> · 1 148 € · Appartement à louer de 3 pièces de 51 m² — <i>DPE F : sous le minimum D</i></li><li><b>Clamart</b> · 1 260 € · APPARTEMENT 3P CLAMART  57.90 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Longjumeau</b> · 850 € · Appartement Longjumeau 3 pièce(s) 52.26 m2 — <i>DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Bures-sur-Yvette</b> · 900 € · Appartement 3 pièces 47 m² — <i>DPE E : sous le minimum D</i></li><li><b>Palaiseau</b> · 1 130 € · maison 3 pièces Palaiseau — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li></ul>
 </details>
 </div>
 <script>window.__LIVE__ = {"api":"https://www.bienici.com/realEstateAds.json","pageSize":60,"pages":2,"target":1100,"maxPrice":1200,"priceCeil":1320,"minRooms":3,"minBedrooms":2,"minSurface":35,"minBedroom":12,"minBedroomHard":10,"surfacePerBedroom":24,"minEurPerM2":12,"minEnergy":"D","anchors":{"pasteur":{"ideal":30,"max":50},"orsay":{"ideal":45,"max":75},"car":{"ideal":45,"weight":8}},"zones":["-29251","-33504","-33505","-53801","-53650","-57750","-37041","-48862","-103967","-104479","-37026","-37027","-59321","-29036","-37020","-37025","-105122","-105146","-85527","-9522","-395036","-395443","-28036","-52770","-23773","-29244","-70355","-395488","-103395","-23772","-9520","-9530","-72020","-31340","-31341","-31339","-31338","-72148","-72019","-30294"],"zips":{"75013":[53,40,37,"Paris 15e et proche"],"75014":[53,40,37,"Sud parisien / proche 15e"],"75015":[53,40,37,"Paris 15e et proche"],"78220":[53,40,37,"Paris 15e et proche"],"78350":[53,40,37,"Vallee de la Bievre / proche Orsay"],"91120":[53,31,37,"RER B sud (meilleur compromis)"],"91160":[69,51,30,"Vallee de la Bievre / proche Orsay"],"91190":[53,40,39,"RER B sud (meilleur compromis)"],"91300":[56,30,35,"RER B sud (meilleur compromis)"],"91320":[59,57,36,"Vallee de la Bievre / proche Orsay"],"91370":[53,40,37,"Vallee de la Bievre / proche Orsay"],"91380":[53,40,34,"Vallee de la Bievre / proche Orsay"],"91400":[53,40,37,"Vallee de la Bievre / proche Orsay"],"91430":[53,40,37,"Vallee de la Bievre / proche Orsay"],"91440":[65,37,37,"RER B sud (meilleur compromis)"],"91570":[53,40,37,"Vallee de la Bievre / proche Orsay"],"92100":[53,40,37,"Paris 15e et proche"],"92120":[53,40,37,"Sud parisien / proche 15e"],"92130":[53,40,37,"Sud parisien / proche 15e"],"92140":[53,40,37,"Sud parisien / proche 15e"],"92160":[46,40,37,"RER B sud (meilleur compromis)"],"92170":[23,71,48,"Sud parisien / proche 15e"],"92190":[53,40,37,"Paris 15e et proche"],"92210":[53,40,37,"Paris 15e et proche"],"92220":[53,40,37,"Sud parisien / proche 15e"],"92240":[53,40,37,"Sud parisien / proche 15e"],"92310":[53,40,37,"Paris 15e et proche"],"92320":[53,40,37,"Sud parisien / proche 15e"],"92340":[53,40,37,"RER B sud (meilleur compromis)"],"92370":[53,40,37,"Paris 15e et proche"],"92380":[64,40,55,"Paris 15e et proche"],"92410":[53,40,37,"Paris 15e et proche"],"94110":[53,40,37,"RER B sud (meilleur compromis)"],"94230":[53,40,37,"RER B sud (meilleur compromis)"],"94250":[53,40,37,"RER B sud (meilleur compromis)"],"94260":[41,53,37,"Vallee de la Bievre / proche Orsay"],"94270":[53,40,37,"Sud parisien / proche 15e"],"94800":[53,40,37,"Sud parisien / proche 15e"]}};</script>
@@ -1391,6 +1419,115 @@ function resumeChambres(tailles, nb) {
       kb.textContent = s.skip ? 'Remettre dans la liste' : "Ça m'intéresse pas";
       kb.classList.toggle('on', !!s.skip);
     }
+    paintSuivi(c, s);
+  }
+
+  // ---------------------------------------------------------------------
+  // Suivi de candidature : postule -> visite prevue (date + heure) -> visite
+  // faite -> reponse. Le bloc n'apparait qu'une fois "J'ai postule" clique.
+  // ---------------------------------------------------------------------
+  var SUIVI_HTML = '<div class="suivi" hidden>' +
+    '<div class="suivi-head"><span class="suivi-txt">Postulé</span><span class="suivi-sub"></span></div>' +
+    '<div class="suivi-row">' +
+    '<select class="suivi-sel" aria-label="Avancement de la candidature">' +
+    '<option value="applied">Postulé</option>' +
+    '<option value="visit">Visite prévue</option>' +
+    '<option value="done">Visite faite</option>' +
+    '<option value="ok">Réponse positive</option>' +
+    '<option value="no">Réponse négative</option>' +
+    '</select>' +
+    '<span class="suivi-form" hidden><input type="datetime-local" class="suivi-date">' +
+    '<button type="button" class="act mini suivi-save">OK</button></span>' +
+    '</div></div>';
+
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+
+  function visitShort(ms) {
+    var d = new Date(ms);
+    return two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' ' + two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+
+  function visitLong(ms) {
+    var d = new Date(ms);
+    return 'le ' + two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' à ' + two(d.getHours()) + 'h' + two(d.getMinutes());
+  }
+
+  function dayShort(ms) {
+    var d = new Date(ms);
+    return 'le ' + two(d.getDate()) + '/' + two(d.getMonth() + 1);
+  }
+
+  function dateInput(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + 'T' + two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+
+  function ensureSuivi(c) {
+    var su = c.querySelector('.suivi');
+    if (su) return su;
+    var body = c.querySelector('.body');
+    if (!body) return null;
+    body.insertAdjacentHTML('beforeend', SUIVI_HTML);
+    return c.querySelector('.suivi');
+  }
+
+  function stageOf(s) {
+    if (!s.applied) return '';
+    return s.stage || 'applied';
+  }
+
+  function paintSuivi(c, s) {
+    var su = ensureSuivi(c);
+    if (!su) return;
+    var stage = stageOf(s);
+    su.hidden = !stage;
+    var tag = c.querySelector('.visit-tag');
+    if (!stage) {
+      if (tag) tag.parentNode.removeChild(tag);
+      return;
+    }
+    var sel = su.querySelector('.suivi-sel');
+    if (sel && document.activeElement !== sel) sel.value = stage;
+    var form = su.querySelector('.suivi-form');
+    if (form) form.hidden = stage !== 'visit';
+    var inp = su.querySelector('.suivi-date');
+    if (inp && document.activeElement !== inp) inp.value = s.visitAt ? dateInput(s.visitAt) : '';
+
+    var txt = su.querySelector('.suivi-txt');
+    var sub = su.querySelector('.suivi-sub');
+    if (txt) {
+      txt.textContent =
+        stage === 'visit' ? 'Visite prévue'
+        : stage === 'done' ? 'Visite faite'
+        : stage === 'ok' ? 'Réponse positive'
+        : stage === 'no' ? 'Réponse négative'
+        : 'Postulé';
+    }
+    if (sub) {
+      sub.textContent =
+        stage === 'applied' ? (typeof s.applied === 'number' ? dayShort(s.applied) : '')
+        : stage === 'visit' ? (s.visitAt ? visitLong(s.visitAt) : 'choisis la date et l’heure')
+        : stage === 'done' ? (s.visitAt ? visitLong(s.visitAt) : '')
+        : '';
+    }
+    if (stage === 'applied') {
+      if (tag) tag.parentNode.removeChild(tag);
+      return;
+    }
+    if (!tag) {
+      var when = c.querySelector('.when');
+      if (!when) return;
+      tag = document.createElement('span');
+      tag.className = 'visit-tag';
+      when.insertBefore(tag, when.firstChild);
+    }
+    tag.dataset.k = stage;
+    tag.textContent =
+      stage === 'visit' ? 'Visite ' + (s.visitAt ? visitShort(s.visitAt) : 'à fixer')
+      : stage === 'done' ? 'Visite faite'
+      : stage === 'ok' ? 'Réponse +'
+      : stage === 'no' ? 'Réponse −'
+      : 'Postulé';
   }
 
   function counters() {
@@ -1469,8 +1606,34 @@ function resumeChambres(tailles, nb) {
       c.dataset.wired = '1';
       var id = c.dataset.id;
       c.addEventListener('click', function (e) {
+        var btnSave = e.target.closest('.suivi-save');
+        if (btnSave) {
+          e.stopPropagation();
+          var s = get(id);
+          var inp = c.querySelector('.suivi-date');
+          if (inp && inp.value) {
+            var t = new Date(inp.value).getTime();
+            if (t) {
+              s.visitAt = t;
+              s.stage = 'visit';
+              s.suiviAt = Date.now();
+            }
+          }
+          save(); paint(c); counters(); applyFilter();
+          return;
+        }
         var link = e.target.closest('a[href]');
         if (link) markSeen(id);
+      });
+      c.addEventListener('change', function (e) {
+        var sel = e.target.closest('.suivi-sel');
+        if (!sel) return;
+        e.stopPropagation();
+        var s = get(id);
+        s.stage = sel.value;
+        s.suiviAt = Date.now();
+        if (sel.value === 'applied') s.visitAt = 0;
+        save(); paint(c); counters(); applyFilter();
       });
       var sb = c.querySelector('.seen-btn');
       var ab = c.querySelector('.applied-btn');
@@ -1492,9 +1655,16 @@ function resumeChambres(tailles, nb) {
       if (ab) ab.addEventListener('click', function (e) {
         e.stopPropagation();
         var s = get(id);
-        s.applied = !s.applied;
-        if (s.applied && !s.seen) s.seen = Date.now();
-        save(); paint(c); counters();
+        s.applied = s.applied ? 0 : Date.now();
+        s.suiviAt = Date.now();
+        if (s.applied) {
+          s.stage = 'applied';
+          if (!s.seen) s.seen = Date.now();
+        } else {
+          s.stage = '';
+          s.visitAt = 0;
+        }
+        save(); paint(c); counters(); applyFilter();
       });
       var kb = c.querySelector('.skip-btn');
       if (kb) kb.addEventListener('click', function (e) {
@@ -1521,6 +1691,62 @@ function resumeChambres(tailles, nb) {
       c.classList.toggle('hide', !(show && passe(c)));
     });
     majCompteurs();
+    paintVisits();
+  }
+
+  // ---------------------------------------------------------------------
+  // Bandeau des visites a venir : la seule chose qui doit sauter aux yeux
+  // quand on ouvre la page. Trie par date, disparait 3 h apres la visite.
+  // ---------------------------------------------------------------------
+  function visitDay(ms) {
+    var d = new Date(ms);
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var jour = new Date(ms); jour.setHours(0, 0, 0, 0);
+    var diff = Math.round((jour.getTime() - t0.getTime()) / 86400000);
+    if (diff === 0) return "aujourd'hui";
+    if (diff === 1) return 'demain';
+    var noms = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    return noms[d.getDay()] + ' ' + two(d.getDate()) + '/' + two(d.getMonth() + 1);
+  }
+
+  function paintVisits() {
+    var box = document.getElementById('visits');
+    if (!box) return;
+    var now = Date.now();
+    var list = [];
+    Object.keys(state).forEach(function (id) {
+      var s = state[id] || {};
+      if (s.stage !== 'visit' || !s.visitAt) return;
+      if (s.visitAt < now - 3 * 3600 * 1000) return;
+      var c = document.querySelector('.card[data-id="' + id + '"]');
+      if (!c) return;
+      var a = c.querySelector('h3 a');
+      list.push({ id: id, at: s.visitAt, title: a ? a.textContent : id, price: c.dataset.price });
+    });
+    list.sort(function (x, y) { return x.at - y.at; });
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = list.map(function (v) {
+      var d = new Date(v.at);
+      return '<button type="button" class="visit-item" data-goto="' + h(v.id) + '">' +
+        '<span class="vi-when">' + visitDay(v.at) + ' ' + two(d.getHours()) + 'h' + two(d.getMinutes()) + '</span>' +
+        '<span class="vi-title">' + h(v.title) + '</span>' +
+        (v.price ? '<span class="vi-price">' + euros(v.price) + '</span>' : '') +
+        '</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-goto]'), function (b) {
+      b.addEventListener('click', function () {
+        var c = document.querySelector('.card[data-id="' + b.dataset.goto + '"]');
+        if (!c) return;
+        if (c.classList.contains('hide')) {
+          var all = document.querySelector('.filters button[data-filter="all"]');
+          if (all) all.click();
+        }
+        c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        c.classList.add('flash');
+        setTimeout(function () { c.classList.remove('flash'); }, 1600);
+      });
+    });
   }
 
   // pastille de chaque section : "3 / 12" quand un filtre cache des cartes
@@ -2022,13 +2248,20 @@ function resumeChambres(tailles, nb) {
     var keys = Object.keys(local).concat(Object.keys(distant));
     keys.forEach(function (id) {
       var a = local[id] || {}, b = distant[id] || {};
+      // le suivi le plus recent gagne : visite fixee sur le telephone puis
+      // rouverte sur le PC (ou l'inverse) ne doit pas revenir en arriere.
+      var sa = a.suiviAt || 0, sb = b.suiviAt || 0;
+      var su = sa >= sb ? a : b;
       out[id] = {
         seen: a.seen || b.seen || 0,
         lastSeen: Math.max(a.lastSeen || 0, b.lastSeen || 0),
         opens: Math.max(a.opens || 0, b.opens || 0),
-        applied: a.applied || b.applied || 0,
+        applied: (sa || sb) ? (su.applied || 0) : (a.applied || b.applied || 0),
         skip: a.skip || b.skip || 0,
         like: a.like || b.like || 0,
+        stage: su.stage || '',
+        visitAt: su.visitAt || 0,
+        suiviAt: Math.max(sa, sb),
       };
     });
     return out;
@@ -2267,5 +2500,5 @@ function resumeChambres(tailles, nb) {
 })();
 </script>
 <div style="text-align:center;color:#4d5666;font-size:11px;padding:22px 0 8px">
-       version publiee le 02/12/2026 11:19:25 · adresse fixe, lisible PC eteint
+       version publiee le 02/12/2026 12:19:13 · adresse fixe, lisible PC eteint
      </div></body></html>
