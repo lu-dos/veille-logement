@@ -253,6 +253,21 @@ boutons — `Ouvrir l'annonce Leboncoin`, `J'ai postulé` (qui devient `Annuler 
 `Retour au rapport`. Les boutons de la notification (`J'ai postulé` / `Pas postulé` / `Rapport`)
 tapent directement sur le même état.
 
+### Suivre une candidature — postulé, visite, réponse
+
+Dès que tu appuies sur `J'ai postulé` dans le rapport, un bloc de suivi apparaît sous la carte :
+
+| Étape | Ce que ça affiche |
+|---|---|
+| `Postulé` | la date du clic |
+| `Visite prévue` | un champ date + heure ; la carte porte alors `Visite 05/12 14:30` |
+| `Visite faite` | la date de la visite |
+| `Réponse positive` / `Réponse négative` | la suite de la visite |
+
+Les visites à venir sont rappelées **en haut de la page**, triées par date ; un clic dessus
+saute à l'annonce. Le même choix existe sur la fiche (`Enregistrer la visite`), et l'état
+le plus récent gagne quand le téléphone et le PC se synchronisent.
+
 ### Quand le tunnel tombe
 
 Les tunnels Cloudflare gratuits se font révoquer au bout d'un moment (le nom disparaît du DNS
