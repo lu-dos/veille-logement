@@ -328,9 +328,17 @@ async function run() {
   // Version du bareme : a incrementer des qu'un critere de notation change.
   // Sans elle, les annonces deja notees gardent leurs anciens doutes et leur
   // ancien seau, et le nouveau critere ne s'applique qu'aux nouvelles.
-  const SCORE_VERSION = 2;
-  const fresh = kept.filter((a) => !store[a.id]?.scored || store[a.id].scoreV !== SCORE_VERSION);
-  log(`${fresh.length} a (re)evaluer, ${kept.length - fresh.length} deja a jour`);
+  const SCORE_VERSION = 4;
+  const keptIds = new Set(kept.map((a) => a.id));
+  // Les annonces deja en memoire mais notees avec un ancien bareme repassent
+  // aussi : sinon un tour de collecte qui ne ramene qu'une source laisse les
+  // anciennes cartes avec les doutes du bareme precedent, a l'ecran.
+  const stale = Object.values(store).filter(
+    (a) => a && a.scored && a.scoreV !== SCORE_VERSION && a.lat != null && a.lon != null && !keptIds.has(a.id),
+  );
+  const toScore = [...kept, ...stale];
+  const fresh = toScore.filter((a) => !store[a.id]?.scored || store[a.id].scoreV !== SCORE_VERSION);
+  log(`${fresh.length} a (re)evaluer (${stale.length} de memoire), ${toScore.length - fresh.length} deja a jour`);
 
   const evaluated = await pool(fresh, 4, async (a) => {
     try {
@@ -346,7 +354,12 @@ async function run() {
   for (const e of evaluated) {
     if (!e) continue;
     const prev = store[e.id] || {};
-    store[e.id] = { ...e, notified: prev.notified ?? false, asked: prev.asked ?? false };
+    store[e.id] = {
+      ...e,
+      notified: prev.notified ?? false,
+      asked: prev.asked ?? false,
+      lastPresentAt: e.lastPresentAt ?? prev.lastPresentAt,
+    };
   }
 
   // Une source muette ne doit pas faire disparaitre ses annonces : on garde celles

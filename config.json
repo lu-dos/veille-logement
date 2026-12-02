@@ -7,7 +7,6 @@
   "requirements": {
     "min_bedrooms": 2,
     "min_rooms": 3,
-    "min_surface_m2": 58,
     "min_bedroom_m2": 12
   },
   "energy": {
@@ -52,10 +51,10 @@
   },
   "tolerances": {
     "price_over_pct": 10,
-    "surface_min_hard": 52,
+    "surface_min_hard": 35,
     "bedroom_min_hard": 10,
     "surface_per_bedroom_min": 24,
-    "_note": "Au-dela du plafond +10% ou sous 52 m2, l'annonce est ecartee pour de bon : deux chambres avec lit double et bureau ne tiennent pas en dessous. Une chambre annoncee sous 10 m2 ecarte aussi (lit double + bureau impossibles). Entre 52 et 58 m2, ou avec une chambre de 10-12 m2, elle part en hesitation."
+    "_note": "La surface n'est pas un filtre : 40 m2 avec deux chambres de 20 m2 nous va, elle donne juste une note basse (malus progressif entre 70 et 40 m2, reduit quand les tailles de chambres sont publiees). Seul un logement sous 35 m2 est ecarte (un 3 pieces 2 chambres n'existe pas). Une chambre publiee sous 10 m2 ecarte aussi ; entre 10 et 12 m2, hesitation."
   },
   "scam": {
     "min_eur_per_m2": 12,

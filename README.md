@@ -1,6 +1,6 @@
 # coloc-hunter
 
-Veille automatique des annonces de location **2 chambres / 3+ pièces, 52 m² min, ≤ 1200 € tout compris**
+Veille automatique des annonces de location **2 chambres spacieuses / 3+ pièces, ≤ 1200 € tout compris**
 dans le corridor utile entre **Pasteur (75015)** et **Orsay (91400)**, avec alerte sur téléphone.
 
 Tourne toutes les **3 minutes sur un VPS** (cron), et sur le PC quand il est allumé
@@ -50,7 +50,7 @@ téléphone.
 4. Extrait les champs structurés de chaque annonce (prix, surface, pièces, chambres, DPE/GES, lat/lon).
    Leboncoin et Bien'ici donnent les coordonnées ; les annonces PAP sont géocodées via la BAN ;
    Citya donne le GPS dans sa fiche.
-5. Filtre dur : budget, pièces, chambres, surface (< 52 m² écarté), DPE/GES (E, F ou G écartés).
+5. Filtre dur : budget, pièces, chambres, chambre publiée < 10 m², surface < 35 m² (plancher technique), DPE/GES (E, F ou G écartés).
 6. **Fusionne les doublons entre sites** (même code postal + même prix + même surface) et
    affiche les deux liens.
 7. Calcule les temps de trajet réels :
@@ -93,7 +93,6 @@ Ce qui envoie une annonce en **hésitation** plutôt qu'en retenu :
 - nombre de chambres **non précisé** dans l'annonce (fréquent) — à vérifier avant d'appeler
 - surface non précisée
 - prix **au-dessus du plafond** mais dans la tolérance (1200 → 1320 max)
-- surface sous les 58 m² confortables (mais au-dessus du plancher dur de 52 m²)
 - chambre annoncée entre 10 et 12 m², ou logement découpé en chambres trop petites
   (moins de 24 m² de logement par chambre)
 - prix au m² **juste au-dessus** du plancher anti-arnaque (12-13,5 €/m²)
@@ -101,8 +100,9 @@ Ce qui envoie une annonce en **hésitation** plutôt qu'en retenu :
 - note sous le seuil mais pas catastrophique
 
 Au-delà de ces bornes, ce n'est plus une hésitation : c'est un non (trajet > limite + 20 min,
-prix > plafond + 10 %, surface < 52 m², chambre publiée < 10 m²). Le rapport affiche le motif
-exact pour chaque hésitation, et la raison d'exclusion pour chaque annonce écartée.
+prix > plafond + 10 %, surface < 35 m², chambre publiée < 10 m²). La surface totale ne figure
+pas dans cette liste : elle baisse la note mais n'écarte jamais une annonce. Le rapport affiche
+le motif exact pour chaque hésitation, et la raison d'exclusion pour chaque annonce écartée.
 
 ## Filtrer, trier, écarter
 
@@ -172,10 +172,12 @@ déjà en mémoire et pour les annonces que le téléphone trouve lui-même dans
 
 **Critère.** Un lit double (140 × 190) plus un bureau gaming demandent de la place : une
 chambre publiée sous **10 m²** fait écarter l'annonce, entre **10 et 12 m²** elle part en
-hésitation. Le logement entier doit faire **52 m² minimum** — en dessous, deux vraies
-chambres ne tiennent pas — et **58 m²** pour être confortable. Sans taille de chambre
-publiée (le cas le plus fréquent), le seul signal est le ratio : moins de **24 m² de
-logement par chambre** signale des pièces probablement petites.
+hésitation. La surface totale, elle, **ne rejette jamais** : un petit séjour avec deux
+grandes chambres nous va. Elle pèse seulement sur la note — malus progressif de 0 à −18
+points entre 70 et 40 m², divisé par quatre quand les tailles publiées prouvent que la
+place est dans les chambres (toutes les chambres ≥ 14 m²). Sans taille de chambre publiée
+(le cas le plus fréquent), le seul signal est le ratio : moins de **24 m² de logement par
+chambre** part en hésitation « chambres probablement petites ».
 
 ## DPE et GES
 
