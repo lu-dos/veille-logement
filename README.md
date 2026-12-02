@@ -129,7 +129,7 @@ sur « tous » ne contraint rien :
 | Recherche | texte libre, accents ignorés, plusieurs mots possibles : ville, titre, code postal, zone |
 | Loyer max | 900 → 1 200 €, cache tout ce qui dépasse |
 | Pièces min / Chambres min | 2, 3, 4 pièces / 1, 2, 3 chambres |
-| Surface min | 52, 58, 65, 70 m² |
+| Surface min | 40, 50, 60, 70 m² |
 | Pasteur max / Orsay max | temps de trajet porte-à-porte plafonné |
 | Site | Leboncoin, PAP, Bien'ici, Citya |
 | Zone | une des zones de `config.json` présente dans la liste |
@@ -386,7 +386,6 @@ Unregister-ScheduledTask -TaskName coloc-hunter-keepalive # couper l'acces telep
 | `budget.max_total_eur` | plafond loyer **total** pour 2 (1200) |
 | `budget.target_total_eur` | cible confort (1100) |
 | `requirements.min_rooms` / `min_bedrooms` | critères durs : 3 pièces, 2 chambres |
-| `requirements.min_surface_m2` | surface confortable visée (58) : en dessous, hésitation |
 | `requirements.min_bedroom_m2` | chambre confortable (12 m²) : en dessous, hésitation |
 | `energy.min_class` | DPE **et** GES minimum (D). E, F ou G = écartée ; classe absente = acceptée |
 | `anchors.pasteur` / `anchors.orsay` | points d'arrivée + `max_min` toléré |
@@ -396,7 +395,7 @@ Unregister-ScheduledTask -TaskName coloc-hunter-keepalive # couper l'acces telep
 | `scoring.notify_maybe` | notifier aussi les hésitations (`true`) |
 | `scoring.max_maybe_alerts_per_run` | plafond de push hésitation par run (3) |
 | `tolerances.price_over_pct` | dépassement de budget encore acceptable (10 %) |
-| `tolerances.surface_min_hard` | surface en dessous de laquelle on écarte pour de bon (52 m²) |
+| `tolerances.surface_min_hard` | plancher technique : sous 35 m², un 3 pièces 2 chambres n'existe pas |
 | `tolerances.bedroom_min_hard` | chambre publiée en dessous de laquelle on écarte (10 m²) |
 | `tolerances.surface_per_bedroom_min` | m² de logement par chambre sous lesquels on doute (24) |
 | `tolerances.transit_over_min` | minutes de trajet au-delà desquelles on écarte (20) |
