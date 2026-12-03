@@ -404,6 +404,14 @@ async function run() {
   try {
     userState = JSON.parse(await readFile(path.join(STATE_DIR, 'user-state.json'), 'utf8'));
   } catch {}
+  // VPS / runner : pas d'etat local, mais le state.json publie (suivi en git)
+  // contient les memes drapeaux. Sans ce repli, un like fait sur le PC
+  // disparaissait de la page des que le PC s'eteignait.
+  if (!Object.keys(userState).length) {
+    try {
+      userState = JSON.parse(await readFile(path.join(ROOT, 'state.json'), 'utf8'));
+    } catch {}
+  }
   const followed = new Set(
     Object.entries(userState)
       .filter(([, v]) => v && (v.like || v.applied || v.stage || v.skip))
