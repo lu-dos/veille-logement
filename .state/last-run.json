@@ -1,10 +1,47 @@
 {
-  "ranAt": "2026-12-03T12:54:11.351Z",
+  "ranAt": "2026-12-03T13:45:11.785Z",
   "total": 361,
   "kept": 20,
-  "matches": 6,
-  "maybes": 16,
+  "matches": 8,
+  "maybes": 22,
   "rejected": [
+    {
+      "id": "bc-ag921712-564660371",
+      "subject": "Appart. T1 meublé",
+      "url": "https://www.bienici.com/annonce/location/boulogne-billancourt/appartement/1piece/ag921712-564660371",
+      "price": 1022,
+      "city": "Boulogne-Billancourt",
+      "zip": "92100",
+      "zone": "Paris 15e et proche",
+      "rooms": 1,
+      "bedrooms": null,
+      "surface": 27,
+      "dpe": "D",
+      "ges": "D",
+      "dpeValue": 199,
+      "gesValue": 39,
+      "publishedAt": "2026-12-03T12:49:57.572Z",
+      "image": "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_1.jpg_INSOON_EB_5512801818_20261203122928?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_1.jpg_INSOON_EB_5512801818_20261203122928",
+      "nbImages": 4,
+      "images": [
+        "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_1.jpg_INSOON_EB_5512801818_20261203122928?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_2.jpg_INSOON_EB_5512801818_20261203122928?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_3.jpg_INSOON_EB_5512801818_20261203122928?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/ag921712-564660371_photos.ubiflow.net_921712_564660371_photos_4.jpg_INSOON_EB_5512801818_20261203122928?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.83755030259239,
+      "lon": 2.234761112784245,
+      "kind": "logement-entier",
+      "description": "A 2 pas du centre commercial des passages, proche métros (ligne9 et ligne 10), au sein d'une belle résidence récente, sécurisée, ce studio au 2eme étage avec vue sur jardin, meublé, bien équipé, vous offre une pièce principale lumineuse avec un coin cuisine fonctionnelle, une salle de bains avec une baignoire et wc.Vous pouvez également louer en plus un emplacement de parking en sous sol. La production de chauffage et d'eau chaude sont collectifs. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisque : https://www.georisques.gouv.fr",
+      "agency": "agence",
+      "charges": 112.42,
+      "source": "bienici",
+      "rejectedBecause": [
+        "1 pièces < 3",
+        "27 m² < 35"
+      ]
+    },
     {
       "id": "bc-ag754264-564444014",
       "subject": "Boulogne Nord - Parchamp - joli studio meublé",
@@ -5115,48 +5152,6 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2"
-      ]
-    },
-    {
-      "id": "bc-century-21-202_119_8639",
-      "subject": "appartement 3 pièces Antony",
-      "url": "https://www.bienici.com/annonce/location/antony/appartement/3pieces/century-21-202_119_8639",
-      "price": 1200,
-      "city": "Antony",
-      "zip": "92160",
-      "zone": "RER B sud (meilleur compromis)",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 63.49,
-      "dpe": "F",
-      "ges": "F",
-      "dpeValue": 331,
-      "gesValue": 73,
-      "publishedAt": "2026-11-26T01:10:51.773Z",
-      "image": "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_FFF4B3D6-3512-4FC3-95E1-6E4BBEA3BCED.jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_FFF4B3D6-3512-4FC3-95E1-6E4BBEA3BCED.jpg",
-      "nbImages": 9,
-      "images": [
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_FFF4B3D6-3512-4FC3-95E1-6E4BBEA3BCED.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_1E8B5D2A-DC28-459F-8943-124FAFEBBD30.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_71038BC6-804F-4BD7-BD6B-74727CBA31D1.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_2F97A08B-8A91-4D7B-9909-CE34E32D7DEE.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_9405DD4B-C111-4430-9846-9629BD020465.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_A2B61129-AB87-410A-8821-798D0F4BCFB7.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_DE1E86D8-01D8-4BE5-8D99-A2F1519D6152.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_71A8C016-93AE-45C2-9FAB-E0F290161D45.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/century-21-202_119_8639_images.century21.fr_202_119_c21_202_119_8639_1_DF6C116C-85B5-4618-ABA3-7E80D3FF5A88.jpg?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.73638211994539,
-      "lon": 2.281070575254384,
-      "kind": "logement-entier",
-      "description": "PREMIER CONTACT PAR MAIL UNIQUEMENT - IL EST INUTILE DE DEPOSER LE DOSSIER EN LIGNE. Un appartement de type 3 pièces loué MEUBLÉ d'une surface de 63.49 m² situé au 3ème étage sans ascenseur, à droite au fond du couloir - Appt N° 40 - et comprenant : une entrée et dégagement, un séjour équipé de volets électriques, une cuisine indépendante équipée et aménagée d'un four, micro-ondes, réfrigérateur et lave-vaisselle, deux chambres avec rangements intégrés, une salle de d'eau avec une arrivée permettant de prévoir l'emplacement du lave-linge, WC séparés, un dressing. Le stationnement dans la résidence est libre. Disponible dès maintenant. PREMIER CONTACT PAR MAIL UNIQUEMENT - IL EST INUTILE DE DEPOSER LE DOSSIER EN LIGNE. Logement à consommation énergétique excessive : classe F. Montant estimé des dépenses annuelles d'énergie pour un usage standard entre 1900.0 € et 2620.0 € indexées aux années 2021, 2022, 2023 (abonnements compris).",
-      "agency": "agence",
-      "charges": 150,
-      "source": "bienici",
-      "rejectedBecause": [
-        "DPE F : sous le minimum D",
-        "GES F : sous le minimum D"
       ]
     },
     {
@@ -10530,46 +10525,6 @@
       ]
     },
     {
-      "id": "bc-hektor-IMMOCI92140-1071",
-      "subject": "APPARTEMENT 3P CLAMART  57.90 m2",
-      "url": "https://www.bienici.com/annonce/location/clamart/appartement/3pieces/hektor-IMMOCI92140-1071",
-      "price": 1260,
-      "city": "Clamart",
-      "zip": "92140",
-      "zone": "Sud parisien / proche 15e",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 57.9,
-      "dpe": "E",
-      "ges": "E",
-      "dpeValue": 263,
-      "gesValue": 57,
-      "publishedAt": "2026-11-10T17:21:25.939Z",
-      "image": "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_83c34c29e96058815081b9967f2c0692.jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_83c34c29e96058815081b9967f2c0692.jpg",
-      "nbImages": 7,
-      "images": [
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_83c34c29e96058815081b9967f2c0692.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_714885a831a8e228010b12d747a31587.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_4f0d6ce946f76bc1327d86735f9f27d4.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_47ea7eb21b7f65f02d36046aebbb3b5c.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_b5305fa7e98f2ba0568247d70b83c1e8.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_b356e7d63338b6b549033f6fd16ec456.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-IMMOCI92140-1071_icidf.staticlbi.com_original_images_biens_1_8807c3613aff537084b412ae04076cee_photo_0d7bc548625469e7322307e0ab57c367.jpg?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.796394057909936,
-      "lon": 2.269737982123345,
-      "kind": "logement-entier",
-      "description": "Appartement 3 pièces de 57,90 m2 CLAMART À proximité du quartier du Panorama et de ses commerces et de l'arrêt de tramway'Division Leclerc', découvrez ce bel appartement de trois pièces principales au rez-de-chaussée d'une copropriété bien entretenue. D'une superficie de 57,90 m2, il se compose de : Un séjour Une cuisine séparée aménagée et équipée Deux chambres Une salle de bains Des WC séparés Un box est également proposé en supplément au prix de 100 EUR/ Mois. Une cave vient compléter le bien. Appartement loué non meublé. Disponible immédiatement !",
-      "agency": "agence",
-      "charges": 200,
-      "source": "bienici",
-      "rejectedBecause": [
-        "DPE E : sous le minimum D",
-        "GES E : sous le minimum D"
-      ]
-    },
-    {
       "id": "bc-ifsp6a-5484882",
       "subject": "Appartement Chilly Mazarin 1 pièce(s) 31.76 m2",
       "url": "https://www.bienici.com/annonce/location/chilly-mazarin/appartement/1piece/ifsp6a-5484882",
@@ -10604,50 +10559,6 @@
       "rejectedBecause": [
         "1 pièces < 3",
         "31.76 m² < 35"
-      ]
-    },
-    {
-      "id": "bc-ifsp6a-5484888",
-      "subject": "Appartement Longjumeau 3 pièce(s) 52.26 m2",
-      "url": "https://www.bienici.com/annonce/location/longjumeau/appartement/3pieces/ifsp6a-5484888",
-      "price": 850,
-      "city": "Longjumeau",
-      "zip": "91160",
-      "zone": "Vallee de la Bievre / proche Orsay",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 52.26,
-      "dpe": "E",
-      "ges": "E",
-      "dpeValue": 329,
-      "gesValue": 68,
-      "publishedAt": "2026-11-10T16:45:32.785Z",
-      "image": "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888a.jpg_DATEMAJ_10_11_2026-15_53_58?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888a.jpg_DATEMAJ_10_11_2026-15_53_58",
-      "nbImages": 11,
-      "images": [
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888a.jpg_DATEMAJ_10_11_2026-15_53_58?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888b.jpg_DATEMAJ_10_11_2026-15_53_58?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888c.jpg_DATEMAJ_10_11_2026-15_53_58?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888d.jpg_DATEMAJ_10_11_2026-15_53_58?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888e.jpg_DATEMAJ_10_11_2026-15_53_59?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888f.jpg_DATEMAJ_10_11_2026-15_53_59?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888g.jpg_DATEMAJ_10_11_2026-15_53_59?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888h.jpg_DATEMAJ_10_11_2026-15_53_59?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888i.jpg_DATEMAJ_10_11_2026-15_54_00?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888j.jpg_DATEMAJ_10_11_2026-15_54_00?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/ifsp6a-5484888_media.immo-facile.com_office10_plaza_longjumeau_catalog_images_pr_p_5_4_8_4_8_8_8_5484888k.jpg_DATEMAJ_10_11_2026-15_54_00?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.69314293173779,
-      "lon": 2.2923568941547554,
-      "kind": "logement-entier",
-      "description": "L'agence STEPHANE PLAZA IMMOBILIER DE LONGJUMEAU vous propose cet appartement de type F3 situé en plein centre-ville, offrant : un séjour, une cuisine indépendante aménagée avec un espace buanderie, deux chambres dont une avec rangements, une salle de bains et un WC séparés. Proche de toutes commodités. Libre de suite, contacter SANDRINE ROLAND au 06 59 97 82 07",
-      "agency": "agence",
-      "charges": 50,
-      "source": "bienici",
-      "rejectedBecause": [
-        "DPE E : sous le minimum D",
-        "GES E : sous le minimum D"
       ]
     },
     {
@@ -12606,47 +12517,6 @@
       ]
     },
     {
-      "id": "bc-immo-facile-61689542",
-      "subject": "Appartement  2 pièce(s) 30.09 m²",
-      "url": "https://www.bienici.com/annonce/location/saint-cloud/appartement/2pieces/immo-facile-61689542",
-      "price": 1200,
-      "city": "Saint-Cloud",
-      "zip": "92210",
-      "zone": "Paris 15e et proche",
-      "rooms": 2,
-      "bedrooms": 1,
-      "surface": 30.09,
-      "dpe": "E",
-      "ges": "C",
-      "dpeValue": 347,
-      "gesValue": 13,
-      "publishedAt": "2026-11-03T15:14:27.571Z",
-      "image": "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542a.jpg_DATEMAJ_03_11_2026-11_37_42?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542a.jpg_DATEMAJ_03_11_2026-11_37_42",
-      "nbImages": 6,
-      "images": [
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542a.jpg_DATEMAJ_03_11_2026-11_37_42?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542b.jpg_DATEMAJ_03_11_2026-11_37_42?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542c.jpg_DATEMAJ_03_11_2026-11_37_42?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542d.jpg_DATEMAJ_03_11_2026-11_37_42?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542e.jpg_DATEMAJ_03_11_2026-13_10_25?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61689542_media.immo-facile.com_office_agence-principale-chatou_catalog_images_pr_p_6_1_6_8_9_5_4_2_61689542f.jpg_DATEMAJ_03_11_2026-11_37_42?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.84264844273843,
-      "lon": 2.2188846340733455,
-      "kind": "logement-entier",
-      "description": "Au coeur du VILLAGE et au calme, ce deux pièces rénové et meublé, dispose d'une entrée avec coin cuisine, d'un séjour et d'une chambre avec salle d'eau et toilettes indépendantes. 3 mn du T2, 5 mn de la Gare de Saint-Cloud. Tous les commerces à proximité immédiate.",
-      "agency": "agence",
-      "charges": 40,
-      "source": "bienici",
-      "rejectedBecause": [
-        "2 pièces < 3",
-        "1 ch. < 2",
-        "30.09 m² < 35",
-        "DPE E : sous le minimum D"
-      ]
-    },
-    {
       "id": "bc-netty-company54028bva-appt-2392",
       "subject": "ARCUEIL- 3 PIECES - 59M²",
       "url": "https://www.bienici.com/annonce/location/arcueil/appartement/3pieces/netty-company54028bva-appt-2392",
@@ -14024,67 +13894,6 @@
       ]
     },
     {
-      "id": "3306296843",
-      "subject": "Appartement 3 pièces 66 m²",
-      "url": "https://www.leboncoin.fr/ad/locations/3306296843",
-      "price": 1123,
-      "city": "Fresnes",
-      "zip": "94260",
-      "lat": 48.755978,
-      "lon": 2.3241224,
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 66,
-      "realEstateType": "2",
-      "owner": "pro",
-      "publishedAt": "2026-11-10 14:25:38",
-      "body": "",
-      "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/dd/a2/23/dda22357d38ff3407abe5c854764b6c9f45c8cb4.jpg?rule=ad-small",
-      "kind": "appartement",
-      "totalRent": 1123,
-      "source": "leboncoin",
-      "zone": "Vallee de la Bievre / proche Orsay",
-      "score": 68,
-      "verdict": "bon",
-      "bucket": "match",
-      "flags": [],
-      "travel": {
-        "pasteur": 41,
-        "pasteurModes": [
-          "BUS",
-          "REGIONAL_RAIL"
-        ],
-        "orsay": 53,
-        "orsayModes": [
-          "BUS",
-          "REGIONAL_RAIL"
-        ],
-        "carEtrechy": 37,
-        "carKm": 35.3
-      },
-      "scored": true,
-      "seenAt": "2026-12-01T15:05:31.103Z",
-      "notified": true,
-      "asked": false,
-      "imageLarge": "https://img.leboncoin.fr/api/v1/lbcpb1/images/dd/a2/23/dda22357d38ff3407abe5c854764b6c9f45c8cb4.jpg?rule=ad-image",
-      "nbImages": 6,
-      "images": [
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/dd/a2/23/dda22357d38ff3407abe5c854764b6c9f45c8cb4.jpg?rule=ad-small",
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/39/20/1c/39201c1a1416d7a5c352768a75473d6b3048b3fe.jpg?rule=ad-small",
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/d7/0f/a7/d70fa724882f7dacf5bca15c1107b791623efd2a.jpg?rule=ad-small",
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/fd/ef/47/fdef4710eaffbd26feab0e85ab367db549b9613b.jpg?rule=ad-small",
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/86/8a/1d/868a1d746a117ed5af0d3d03d110692202ed31e9.jpg?rule=ad-small",
-        "https://img.leboncoin.fr/api/v1/lbcpb1/images/fb/e0/60/fbe060242c9beac84a8a4c2a8f7c82e991df78de.jpg?rule=ad-small"
-      ],
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
-      "dpe": "E",
-      "ges": "D",
-      "scoreV": 4,
-      "rejectedBecause": [
-        "DPE E : sous le minimum D"
-      ]
-    },
-    {
       "id": "3318562146",
       "subject": "F3 apartement a louer",
       "url": "https://www.leboncoin.fr/ad/locations/3318562146",
@@ -14139,7 +13948,7 @@
       "seenAt": "2026-12-01T15:05:31.103Z",
       "notified": false,
       "asked": true,
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "F",
       "ges": "C",
       "scoreV": 4,
@@ -14201,7 +14010,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/c2/68/f1/c268f15a3dc6de638ca5680bf11fc5ddd1ce6a56.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/79/81/1e/79811e668b2c250b2ccc018fdccf7d934a62182d.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "E",
       "ges": "E",
       "scoreV": 4,
@@ -14264,7 +14073,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/43/e6/de/43e6dea337f602781a1c452372f51e21e4b55218.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/79/06/45/790645d564d514c9b41c17205c8a768a62f44dcd.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "E",
       "ges": "E",
       "scoreV": 4,
@@ -14331,7 +14140,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/ec/db/51/ecdb51c8ccd6ffaae197a0a932074c99cc2c78b3.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/c2/07/6d/c2076d9ee428e9d1e59ddff357b88b4d2666295d.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "F",
       "ges": "F",
       "scoreV": 4,
@@ -14394,7 +14203,7 @@
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/94/98/3f/94983f924e377b2452bc6a021f0eae7ff79ca256.jpg?rule=ad-small",
         "https://img.leboncoin.fr/api/v1/lbcpb1/images/07/d7/d8/07d7d8f0c578982eff48fcbc3931621cbe66c0ae.jpg?rule=ad-small"
       ],
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "E",
       "ges": "B",
       "scoreV": 4,
@@ -14452,7 +14261,7 @@
       "seenAt": "2026-12-01T15:05:31.102Z",
       "notified": false,
       "asked": false,
-      "lastPresentAt": "2026-12-03T12:37:03.844Z",
+      "lastPresentAt": "2026-12-03T12:58:10.432Z",
       "dpe": "E",
       "ges": "C",
       "scoreV": 4,
