@@ -1,4 +1,4 @@
-﻿name: pages
+name: pages
 
 # Publie le rapport statique sur GitHub Pages.
 # Seuls les fichiers publics sont deployes (pas le code ni l'etat de collecte).

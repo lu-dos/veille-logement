@@ -77,7 +77,6 @@ jobs:
           cp build.txt _site/ 2>/dev/null || true
           cp .nojekyll _site/ 2>/dev/null || true
           cp tunnel.txt _site/ 2>/dev/null || true
-          cp state.json _site/ 2>/dev/null || true
           ls -la _site
 
       - name: Copie de secours (surge.sh)

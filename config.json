@@ -39,8 +39,9 @@
   },
   "notify": {
     "provider": "ntfy",
-    "topic": "coloc-ztld6xi6oj",
-    "priority": 4
+    "topic": "",
+    "priority": 4,
+    "_note": "Le topic reel arrive par la variable d'environnement NTFY_TOPIC (secret GitHub)."
   },
   "scoring": {
     "notify_threshold": 55,

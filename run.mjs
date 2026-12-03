@@ -396,8 +396,45 @@ async function run() {
     log(`  ${lateRejected.length} annonce(s) ecartee(s) a la relecture`);
   }
 
-  const matches = results.filter((a) => a.bucket === 'match');
-  const maybes = results.filter((a) => a.bucket === 'maybe');
+  // Une annonce sur laquelle l'utilisateur a agi (j'aime, postule, visite, ecartee)
+  // doit rester dans la page meme quand la source ne la publie plus : sinon un like
+  // fait sur le PC devient invisible sur le telephone quelques heures plus tard.
+  // On ne ressuscite pas une annonce qui ne passe plus un filtre dur (DPE, surface).
+  let userState = {};
+  try {
+    userState = JSON.parse(await readFile(path.join(STATE_DIR, 'user-state.json'), 'utf8'));
+  } catch {}
+  const followed = new Set(
+    Object.entries(userState)
+      .filter(([, v]) => v && (v.like || v.applied || v.stage || v.skip))
+      .map(([id]) => id),
+  );
+  const rejectedIds = new Set(rejected.map((a) => a.id));
+  const shownIds = new Set(results.map((a) => a.id));
+  const archived = [];
+  for (const id of followed) {
+    if (shownIds.has(id)) continue;
+    const a = store[id];
+    if (!a || !a.scored) continue;
+    // Une annonce likee/postulee reste visible meme si un critere dur a ete durci
+    // depuis (DPE, surface) : c'est la decision de l'utilisateur qui prime, et la
+    // carte porte la raison pour laquelle elle sort des criteres.
+    const why = hardFilter(a, CFG);
+    archived.push({
+      ...a,
+      archived: true,
+      flags: [...(a.flags || []), ...(why.length ? [`Hors critères : ${why.join(', ')}`] : [])],
+    });
+    shownIds.add(id);
+  }
+  if (archived.length) {
+    for (let i = rejected.length - 1; i >= 0; i--) if (shownIds.has(rejected[i].id)) rejected.splice(i, 1);
+    log(`  ${archived.length} annonce(s) suivie(s) gardee(s) malgre la source muette`);
+  }
+
+  const visible = archived.length ? results.concat(archived) : results;
+  const matches = visible.filter((a) => a.bucket === 'match');
+  const maybes = visible.filter((a) => a.bucket === 'maybe');
 
   // Signature du contenu publie : elle ne bouge que si une annonce apparait,
   // disparait ou change. Sans elle, l'horodatage du rapport suffirait a republier
@@ -405,7 +442,7 @@ async function run() {
   const signature = createHash('sha1')
     .update(
       JSON.stringify(
-        results.map((a) => [
+        visible.map((a) => [
           a.id, a.price, a.surface, a.bucket, a.score, a.source,
           a.primarySource || '', a.otherSource || '', a.subject,
           (a.images || []).length, a.image || '', a.publishedAt,
@@ -420,9 +457,9 @@ async function run() {
   const changed = signaturePrecedente !== signature;
   log(changed ? '  contenu : nouveau par rapport a la derniere publication' : '  contenu : identique, rien a republier');
 
-  const toAlert = matches.filter((a) => !store[a.id].notified).slice(0, CFG.scoring.max_alerts_per_run);
+  const toAlert = matches.filter((a) => !a.archived && !store[a.id].notified).slice(0, CFG.scoring.max_alerts_per_run);
   const toAsk = CFG.scoring.notify_maybe
-    ? maybes.filter((a) => !store[a.id].asked).slice(0, CFG.scoring.max_maybe_alerts_per_run)
+    ? maybes.filter((a) => !a.archived && !store[a.id].asked).slice(0, CFG.scoring.max_maybe_alerts_per_run)
     : [];
 
   if (!NO_NOTIFY && !DRY) {
@@ -484,6 +521,7 @@ async function run() {
       matches,
       maybes,
       rejected,
+      archived,
       ranAt: new Date(),
       // donnees embarquees : le telephone interroge Bien'ici lui-meme
       live: buildLive({ cfg: CFG, ads: results }),

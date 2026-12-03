@@ -49,6 +49,18 @@ function readTunnel() {
   try { return readFileSync(path.join(ROOT, '.cache', 'tunnel-url.txt'), 'utf8').trim(); } catch { return ''; }
 }
 
+// Etat utilisateur du PC (likes, vus, postules, visites). Absent sur le runner
+// et le VPS : dans ce cas on ne touche pas au state.json deja publie.
+function readUserState() {
+  try {
+    const raw = readFileSync(path.join(ROOT, process.env.STATE_DIR || '.cache', 'user-state.json'), 'utf8').trim();
+    JSON.parse(raw); // refuse un fichier corrompu
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
 // Le PC doit rafraichir son marqueur de vie a chaque run, meme quand le rapport
 // n'a pas change : sinon le runner GitHub croit le PC eteint et prend le relais.
 function heartbeatFresh(dir) {
@@ -62,7 +74,7 @@ function heartbeatFresh(dir) {
 
 // Ecrit les fichiers publics dans un dossier. Le PC les pousse depuis son clone,
 // le runner GitHub directement dans sa copie du depot.
-function writePublicFiles(dir, { html, stamp, tunnel, heartbeat = false, host = 'pc', build = '' }) {
+function writePublicFiles(dir, { html, stamp, tunnel, state, heartbeat = false, host = 'pc', build = '' }) {
   writeFileSync(path.join(dir, 'index.html'), prepare(html, stamp, build));
   // temoin de version : 40 octets que le telephone interroge chaque minute au lieu
   // de recharger les 250 Ko de la page (et de consommer ses donnees mobiles).
@@ -71,6 +83,11 @@ function writePublicFiles(dir, { html, stamp, tunnel, heartbeat = false, host = 
   // adresse du tunnel du moment : la page publiee s'en sert pour synchroniser l'etat
   // quand le PC est joignable (sinon elle reste autonome).
   writeFileSync(path.join(dir, 'tunnel.txt'), (tunnel || '') + '\n');
+  // instantane de l'etat (likes, vus, postules, visites) : le telephone le lit
+  // sur la meme origine, donc meme PC eteint et sans tunnel. Le PC l'ecrit a
+  // chaque publication ; le runner/VPS n'a pas d'etat utilisateur et ne doit
+  // surtout pas ecraser celui du PC avec un fichier vide.
+  if (state != null) writeFileSync(path.join(dir, 'state.json'), state + '\n');
   // marqueur de vie du PC : le runner GitHub ne prend le relais que si le PC est muet.
   // Le runner ne doit surtout pas l'ecrire, sinon il se croirait lui-meme vivant.
   if (heartbeat) {
@@ -144,6 +161,7 @@ export function publishLocal({ log = () => {}, changed = true, signature = '' } 
     html,
     stamp,
     tunnel: readTunnel(),
+    state: readUserState(),
     heartbeat: beat,
     host: process.env.HEARTBEAT_HOST || 'pc',
     build,
@@ -165,6 +183,8 @@ function publishSurge({ log = () => {}, build = '' } = {}) {
   );
   const tunnel = readTunnel();
   if (tunnel) writeFileSync(path.join(SITE, 'tunnel.txt'), tunnel + '\n');
+  const state = readUserState();
+  if (state != null) writeFileSync(path.join(SITE, 'state.json'), state + '\n');
   writeFileSync(path.join(SITE, 'build.txt'), (build || '') + '\n');
 
   const r = spawnSync('npx', ['--yes', 'surge', SITE, 'veille-logement-ludo.surge.sh'], {
@@ -179,21 +199,59 @@ function publishSurge({ log = () => {}, build = '' } = {}) {
   return SURGE_URL;
 }
 
+// Met a jour UNIQUEMENT tunnel.txt sur Pages. Appele quand cloudflared redemarre
+// et change d'adresse : sans ca le telephone garde une adresse morte et ne voit
+// plus les likes du PC. On ne touche ni a index.html ni au build (pas de
+// rechargement inutile de la page).
+export async function publishTunnel({ log = () => {} } = {}) {
+  const tunnel = readTunnel();
+  if (!tunnel) return { pushed: false };
+  if (!existsSync(path.join(DIR, '.git'))) {
+    mkdirSync(path.dirname(DIR), { recursive: true });
+    execFileSync('git', ['clone', '--depth', '1', `https://github.com/${REPO}.git`, DIR], { stdio: 'pipe' });
+  }
+  for (let essai = 1; essai <= 3; essai++) {
+    try {
+      git(['fetch', 'origin', 'main:refs/remotes/origin/main', '--force']);
+      git(['reset', '--hard', 'origin/main']);
+      writeFileSync(path.join(DIR, 'tunnel.txt'), tunnel + '\n');
+      if (!git(['status', '--porcelain']).trim()) {
+        log('  tunnel.txt : deja a jour');
+        return { pushed: false, tunnel };
+      }
+      git(['add', 'tunnel.txt']);
+      git(['commit', '--amend', '-m', 'snapshot rapport', '--no-verify']);
+      git(['push', '--force', 'origin', 'HEAD:main']);
+      log(`  tunnel.txt publie -> ${tunnel}`);
+      return { pushed: true, tunnel };
+    } catch (e) {
+      if (essai === 3) throw e;
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
+}
+
 export async function publish({ log = () => {}, force = false, changed = true, signature = '' } = {}) {
   if (!existsSync(REPORT)) throw new Error('rapport.html absent');
 
   const html = readFileSync(REPORT, 'utf8');
   const tunnel = readTunnel();
+  const state = readUserState();
   const hash = createHash('sha1').update(html).digest('hex').slice(0, 16);
+  const stateHash = createHash('sha1').update(state || '').digest('hex').slice(0, 16);
 
   let last = {};
   try { last = JSON.parse(readFileSync(STATE, 'utf8')); } catch {}
   const ageMin = last.at ? (Date.now() - new Date(last.at).getTime()) / 60000 : Infinity;
-  if (!force && !changed && ageMin < 12) {
+  // un like, un vu ou une visite change le state.json : il doit partir meme si
+  // aucune annonce n'a bouge. C'est ce qui fait apparaitre sur le telephone les
+  // gestes faits sur le PC sans dependre du tunnel.
+  const stateChanged = state != null && last.stateHash !== stateHash;
+  if (!force && !changed && !stateChanged && ageMin < 12) {
     log(`  pages : contenu identique, publication sautee (dernier envoi il y a ${Math.round(ageMin)} min)`);
     return { url: PAGES_URL, pushed: false, skipped: true };
   }
-  if (!force && last.hash === hash && last.tunnel === tunnel && heartbeatFresh(DIR)) {
+  if (!force && !stateChanged && last.hash === hash && last.tunnel === tunnel && heartbeatFresh(DIR)) {
     log('  pages : deja a jour');
     return { url: PAGES_URL, pushed: false };
   }
@@ -224,11 +282,11 @@ export async function publish({ log = () => {}, force = false, changed = true, s
       // le clone est superficiel : il faut rapatrier explicitement la reference distante
       git(['fetch', 'origin', 'main:refs/remotes/origin/main', '--force']);
       git(['reset', '--hard', 'origin/main']);
-      writePublicFiles(DIR, { html, stamp, tunnel, heartbeat: true, host: 'pc', build });
+      writePublicFiles(DIR, { html, stamp, tunnel, state, heartbeat: true, host: 'pc', build });
       mirrorState(DIR);
       git(['add', '-A']);
       if (!git(['status', '--porcelain']).trim()) {
-        writeFileSync(STATE, JSON.stringify({ hash, tunnel, at: new Date().toISOString() }));
+        writeFileSync(STATE, JSON.stringify({ hash, tunnel, stateHash, at: new Date().toISOString() }));
         log('  pages : rien de neuf');
         return { url: PAGES_URL, pushed: false };
       }
@@ -238,7 +296,7 @@ export async function publish({ log = () => {}, force = false, changed = true, s
         ? ['commit', '--amend', '-m', 'snapshot rapport', '--no-verify']
         : ['commit', '-m', 'snapshot rapport', '--no-verify']);
       git(['push', '--force', 'origin', 'HEAD:main']);
-      writeFileSync(STATE, JSON.stringify({ hash, tunnel, at: new Date().toISOString() }));
+      writeFileSync(STATE, JSON.stringify({ hash, tunnel, stateHash, at: new Date().toISOString() }));
       log(`  pages : publie -> ${PAGES_URL}`);
       return { url: PAGES_URL, pushed: true };
     } catch (e) {
@@ -254,9 +312,11 @@ if (process.argv[1] && process.argv[1].endsWith('publish.mjs')) {
   // se deploie tout seul) mais doit aussi rafraichir l'adresse surge.sh.
   const job = process.argv.includes('--surge')
     ? Promise.resolve().then(() => console.log(publishSurge({ log: console.log })))
-    : publish({ log: console.log, force: process.argv.includes('--force') }).then((r) =>
-        console.log(r.pushed ? `OK ${r.url}` : `deja a jour ${r.url}`),
-      );
+    : process.argv.includes('--tunnel')
+      ? publishTunnel({ log: console.log }).then((r) => console.log(JSON.stringify(r)))
+      : publish({ log: console.log, force: process.argv.includes('--force') }).then((r) =>
+          console.log(r.pushed ? `OK ${r.url}` : `deja a jour ${r.url}`),
+        );
   job.catch((e) => {
     console.error('echec publication :', e.message);
     process.exit(1);
