@@ -1,4 +1,4 @@
-name: pages
+﻿name: pages
 
 # Publie le rapport statique sur GitHub Pages.
 # Seuls les fichiers publics sont deployes (pas le code ni l'etat de collecte).
@@ -39,6 +39,7 @@ jobs:
           cp build.txt _site/ 2>/dev/null || true
           cp .nojekyll _site/ 2>/dev/null || true
           cp tunnel.txt _site/ 2>/dev/null || true
+          cp state.json _site/ 2>/dev/null || true
           ls -la _site
 
       - name: Preparer Pages
