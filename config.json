@@ -80,7 +80,20 @@
       "enabled": true,
       "maxNew": 6,
       "_note": "Reseau d'agences. sitemap.location.xml donne les annonces du corridor, chaque fiche expose un JSON-LD complet (prix, pieces, surface, GPS, photos). Une fiche n'est telechargee qu'une fois (cache .state/citya-cache.json). Sitemap mis a jour par Citya : source de complement, pas de temps reel."
+    },
+    "jinka": {
+      "enabled": true,
+      "name": "coloc la famé",
+      "alertUrl": "https://www.jinka.fr/alerts/1aabe86a9b83383cdf7cb7f784446df3",
+      "waitMs": 4500,
+      "_note": "Agregateur : l'alerte deja filtree liste les annonces de Foncia, PAP, Citya, Laforet, Nestenn, Orpi, ERA... La page d'alerte est ouverte dans le Brave du PC (session), puis chaque fiche est lue par fetch dans la page. PC uniquement : Jinka exige la session de l'utilisateur."
     }
+  },
+  "scan": {
+    "base": "https://rakazo.mymcps.duckdns.org",
+    "path": "/scan/7f3c1a9e5b2d4c6f8a0e1b3d5c7f9a2e",
+    "pcMaxAgeMin": 12,
+    "_note": "Bouton 'Tout chercher' de la page publiee : le VPS collecte tout de suite et depose un job que le PC vient prendre (LeBonCoin + Jinka). Le jeton est dans l'URL : il ne donne acces qu'au declenchement et au statut, jamais aux donnees."
   },
   "options": {
     "keepAwake": true,

@@ -227,6 +227,20 @@ async function run() {
     log('  Leboncoin et PAP ignores (mode sans navigateur)');
   }
 
+  // Source 4 : annonces rapportees par le PC a la demande (LeBonCoin + Jinka).
+  // Le PC les depose sur le VPS, qui les garde quelques heures : les tours
+  // suivants les affichent encore sans relancer Brave.
+  const pcPack = await loadJson(path.join(STATE_DIR, 'pc-ads.json'), null);
+  if (pcPack?.ads?.length) {
+    const ageMin = Math.round((Date.now() - new Date(pcPack.at).getTime()) / 60000);
+    if (ageMin < (CFG.scan?.pcMaxAgeMin ?? 720)) {
+      ads = ads.concat(pcPack.ads);
+      log(`  ${pcPack.ads.length} annonces PC a la demande (${(pcPack.sources || []).join('+')}, il y a ${ageMin} min)`);
+    } else {
+      log(`  annonces PC ignorees (${Math.round(ageMin / 60)} h : trop vieilles)`);
+    }
+  }
+
   const byId = new Map();
   for (const raw of ads) {
     if (!raw?.id) continue;

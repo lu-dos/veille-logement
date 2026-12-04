@@ -57,6 +57,12 @@ git fetch -q origin main
 git reset --hard -q origin/main
 
 skip=$(node ci/skip.mjs 2>/dev/null | sed -n 's/^skip=//p')
+# --force : declenchement depuis le bouton « Tout chercher ». On ne s'efface pas
+# devant un autre collecteur : l'utilisateur a demande une recherche maintenant.
+if [ "${1:-}" = "--force" ]; then
+  skip=false
+  echo "$(date -Is) collecte VPS forcee (bouton)"
+fi
 if [ "$skip" = "true" ]; then
   echo "$(date -Is) un autre collecteur est actif, VPS en veille"
   exit 0
