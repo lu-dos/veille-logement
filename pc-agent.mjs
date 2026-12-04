@@ -28,6 +28,14 @@ async function log(...args) {
   const line = `${new Date().toISOString()} ${args.join(' ')}`;
   try {
     await mkdir(STATE, { recursive: true });
+    // le journal ne doit pas grossir sans fin (une ligne par minute au pire)
+    try {
+      const st = await stat(LOG);
+      if (st.size > 400 * 1024) {
+        const txt = await readFile(LOG, 'utf8');
+        await writeFile(LOG, txt.slice(-60 * 1024));
+      }
+    } catch {}
     await writeFile(LOG, line + '\n', { flag: 'a' });
   } catch {}
   if (process.env.PC_AGENT_VERBOSE) console.log(line);
