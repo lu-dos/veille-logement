@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="621b006083991524"><meta charset="utf-8">
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="veille-build" content="4e0367ccfcdec3a9"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coloc hunter - 7 retenus, 22 hésitations, 6 suivies</title>
+<title>Coloc hunter - 8 retenus, 31 hésitations, 6 suivies</title>
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#252a34;--txt:#e8eaef;--mut:#9aa3b2;--ok:#3ecf8e;--bad:#ff6b6b;--acc:#ffd166}
   *{box-sizing:border-box}
@@ -41,6 +41,22 @@
   .livebar button:active{background:rgba(77,171,247,.26)}
   .livebar .st{color:var(--mut);font-size:12px}
   .bucket.b-tel{background:rgba(77,171,247,.14);color:#a9d6ff;border-color:rgba(77,171,247,.45)}
+  /* bouton unique : VPS + PC + telephone en un clic */
+  .scanbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#1a1f28,#151920)}
+  .scanbar #scan-all{font:inherit;font-size:15px;font-weight:700;padding:11px 20px;border-radius:999px;border:1px solid rgba(62,207,142,.55);background:rgba(62,207,142,.14);color:#b7f5d6;cursor:pointer}
+  .scanbar #scan-all:active{background:rgba(62,207,142,.28)}
+  .scanbar #scan-all:disabled{opacity:.55;cursor:default}
+  .scanbar .steps{display:flex;flex-wrap:wrap;gap:8px}
+  .scanbar .step{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#11141a}
+  .scanbar .step i{width:7px;height:7px;border-radius:50%;background:#39424f}
+  .scanbar .step[data-s="run"]{color:#ffd166;border-color:rgba(255,209,102,.45)}
+  .scanbar .step[data-s="run"] i{background:#ffd166;animation:scanpulse 1s infinite}
+  .scanbar .step[data-s="ok"]{color:#9ff0c8;border-color:rgba(62,207,142,.45)}
+  .scanbar .step[data-s="ok"] i{background:#3ecf8e}
+  .scanbar .step[data-s="ko"]{color:#ffb3b3;border-color:rgba(255,107,107,.4)}
+  .scanbar .step[data-s="ko"] i{background:#ff6b6b}
+  @keyframes scanpulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .scanbar .st{color:var(--mut);font-size:12px;flex:1 1 220px}
   .when{color:#67707f;font-size:12px;margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .when .new{background:rgba(62,207,142,.16);color:#8ff0c2;border:1px solid rgba(62,207,142,.45);border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   /* etiquette de seau, visible des le premier regard dans la liste melangee */
@@ -58,6 +74,7 @@
   .srcbadge.s-pap{color:#b3caff;background:rgba(30,110,255,.16);border-color:rgba(30,110,255,.5)}
   .srcbadge.s-bienici{color:#8ff0d6;background:rgba(18,165,148,.16);border-color:rgba(18,165,148,.5)}
   .srcbadge.s-citya{color:#ffd08a;background:rgba(240,170,40,.16);border-color:rgba(240,170,40,.5)}
+  .srcbadge.s-jinka{color:#d9b8ff;background:rgba(140,80,255,.16);border-color:rgba(140,80,255,.5)}
   .when a{color:#8ab4ff;text-decoration:none}
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;border-left:4px solid var(--line);display:flex;gap:16px;align-items:flex-start;transition:opacity .15s}
   .card.match{border-left-color:var(--ok)}
@@ -162,10 +179,19 @@
 </style></head>
 <body><div class="wrap">
 <h1>Coloc hunter</h1>
-<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 04/12/2026 12:54:11 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
+<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 04/12/2026 13:04:17 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
+
+<div class="scanbar">
+  <button id="scan-all">Tout chercher</button>
+  <div class="steps" id="scan-steps">
+    <span class="step" data-k="vps"><i></i>VPS</span>
+    <span class="step" data-k="pc"><i></i>PC · LeBonCoin + Jinka</span>
+    <span class="step" data-k="tel"><i></i>Téléphone</span>
+  </div>
+  <span class="st" id="scan-state">un clic : VPS + PC + téléphone</span>
+</div>
 
 <div class="livebar">
-  <button id="live-refresh">Vérifier les nouvelles annonces</button>
   <span class="st" id="live-state">…</span>
 </div>
 
@@ -251,12 +277,13 @@
         <option value="pap">PAP</option>
         <option value="bienici">Bien'ici</option>
         <option value="citya">Citya</option>
+        <option value="jinka">Jinka</option>
       </select>
     </label>
     <label>Zone
       <select id="f-zone">
         <option value="">toutes</option>
-        <option value="RER B sud (meilleur compromis)">RER B sud (meilleur compromis)</option><option value="Vallee de la Bievre / proche Orsay">Vallee de la Bievre / proche Orsay</option>
+        <option value="RER B sud (meilleur compromis)">RER B sud (meilleur compromis)</option><option value="Vallee de la Bievre / proche Orsay">Vallee de la Bievre / proche Orsay</option><option value="Alerte Jinka">Alerte Jinka</option>
       </select>
     </label>
     <label class="chk"><input type="checkbox" id="f-new"> parues depuis 24 h</label>
@@ -277,7 +304,7 @@
 </div>
 
 <section class="sec">
-    <h2>Toutes les annonces <span class="count">35</span></h2>
+    <h2>Toutes les annonces <span class="count">45</span></h2>
     <p class="sub">Retenues et hésitations mélangées, de la plus récente à la plus ancienne. Liseré et pastille verts = retenue, ambre = hésitation ; liseré bleu = trouvée par ton téléphone ; pastille « Suivie » = annonce que tu as aimée ou postulée, gardée même si un critère a changé depuis. Les annonces du téléphone entrent dans cette même liste dès que tu appuies sur « Vérifier les nouvelles annonces ».</p>
     
   <article class="card match" data-id="3321916622" data-pub="1796208478000" data-score="83"
@@ -444,6 +471,47 @@
     </div>
   </article>
 
+  <article class="card match" data-id="3314898078" data-pub="1795779240000" data-score="63"
+    data-price="1195" data-rooms="4" data-beds="2"
+    data-surface="66" data-p="42" data-o="45"
+    data-zone="Vallee de la Bievre / proche Orsay" data-src="leboncoin jinka" data-q="appartement 4 pièces 66 m² fresnes 94260 vallee de la bievre / proche orsay">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="3314898078" data-url="https://www.leboncoin.fr/ad/locations/3314898078"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://admin.exceladresse.com/office7/ladresse_fresnes/catalog/images/pr_p/1/4/7/0/7/2/5/3/14707253b.jpg?version=1795190597" alt=""  draggable="false"><img src="https://admin.exceladresse.com/office7/ladresse_fresnes/catalog/images/pr_p/1/4/7/0/7/2/5/3/14707253c.jpg?version=1795190597" alt="" loading="lazy" draggable="false"><img src="https://admin.exceladresse.com/office7/ladresse_fresnes/catalog/images/pr_p/1/4/7/0/7/2/5/3/14707253d.jpg?version=1795190597" alt="" loading="lazy" draggable="false"><img src="https://admin.exceladresse.com/office7/ladresse_fresnes/catalog/images/pr_p/1/4/7/0/7/2/5/3/14707253e.jpg?version=1795190597" alt="" loading="lazy" draggable="false"><img src="https://admin.exceladresse.com/office7/ladresse_fresnes/catalog/images/pr_p/1/4/7/0/7/2/5/3/14707253f.jpg?version=1795190597" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">63<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-ret">Retenu</span> <a href="https://www.jinka.fr/ad/a8d3f249-111b-4796-a1eb-41d233db3686" target="_blank" rel="noopener">Appartement 4 pièces 66 m²</a></h3>
+          <div class="meta">
+            <b>1 195 €</b>/mois · 66 m² · 18.1 €/m² ·
+            4 pièces · 2 ch. · Fresnes (94260)
+          </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
+          <div class="when">
+            publiée il y a 7 j
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3314898078" target="_blank" rel="noopener">Leboncoin</a> <span class="also">+</span> <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/a8d3f249-111b-4796-a1eb-41d233db3686" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip ok"><b>Pasteur</b> 42 min</span>
+        <span class="chip ok"><b>Orsay</b> 45 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 36 min</span>
+        <span class="chip neutral"><b>zone</b> Vallee de la Bievre / proche Orsay</span>
+      </div>
+      
+      
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
   <article class="card match" data-id="3320895036" data-pub="1796052723000" data-score="56"
     data-price="1140" data-rooms="3" data-beds="2"
     data-surface="59" data-p="50" data-o="24"
@@ -567,6 +635,47 @@
     </div>
   </article>
 
+  <article class="card maybe" data-id="jinka-4c9ebf93-48be-42b9-bf6e-bd14e91d4ec0" data-pub="1795133340000" data-score="69"
+    data-price="1054" data-rooms="4" data-beds="3"
+    data-surface="68" data-p="52" data-o="22"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 4 pièces 68 m² palaiseau 91120 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-4c9ebf93-48be-42b9-bf6e-bd14e91d4ec0" data-url="https://www.jinka.fr/ad/4c9ebf93-48be-42b9-bf6e-bd14e91d4ec0"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://images.century21.fr/202/25/c21_202_25_81832_1_F4A67334-BBBA-4EFC-857D-8864C9909256.jpg" alt=""  draggable="false"><img src="https://images.century21.fr/202/25/c21_202_25_81832_1_52754C9B-01D6-415E-8C99-ADC4F5DD7686.jpg" alt="" loading="lazy" draggable="false"><img src="https://images.century21.fr/202/25/c21_202_25_81832_1_3423604E-89BB-42F1-9D62-7C851B2F4780.jpg" alt="" loading="lazy" draggable="false"><img src="https://images.century21.fr/202/25/c21_202_25_81832_1_AE1137AC-A087-42CC-BCF6-E1C4B787A7DF.jpg" alt="" loading="lazy" draggable="false"><img src="https://images.century21.fr/202/25/c21_202_25_81832_1_4831147D-5BAB-4CBA-B79F-ED86ADB7EF1A.jpg" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">69<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/4c9ebf93-48be-42b9-bf6e-bd14e91d4ec0" target="_blank" rel="noopener">Appartement 4 pièces 68 m²</a></h3>
+          <div class="meta">
+            <b>1 054 €</b>/mois · 68 m² · 15.5 €/m² ·
+            4 pièces · 3 ch. · Palaiseau (91120)
+          </div>
+          
+          <div class="when">
+            publiée il y a 15 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/4c9ebf93-48be-42b9-bf6e-bd14e91d4ec0" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 52 min</span>
+        <span class="chip ok"><b>Orsay</b> 22 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 37 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>68 m² pour 3 chambres : chambres probablement petites</li><li>Pasteur 52 min (limite 50)</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
   <article class="card maybe" data-id="citya-GES30860050-597" data-pub="1795536748358" data-score="64"
     data-price="958" data-rooms="3" data-beds=""
     data-surface="65.81" data-p="66" data-o="48"
@@ -597,6 +706,86 @@
       </div>
       
       <ul class="flags"><li>nombre de chambres non précisé dans l'annonce</li><li>Pasteur 66 min (limite 50)</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="jinka-a574032a-4e8c-4d99-99b8-cf3141d29b94" data-pub="1796066220000" data-score="64"
+    data-price="970" data-rooms="3" data-beds="2"
+    data-surface="60" data-p="60" data-o="23"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 3 pièces 60 m² gometz-la-ville 91400 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-a574032a-4e8c-4d99-99b8-cf3141d29b94" data-url="https://www.jinka.fr/ad/a574032a-4e8c-4d99-99b8-cf3141d29b94"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://agalphaimmo.staticlbi.com/original/images/biens/2/08cecc6c631365001064a0e16176653f/photo_f8df818454ac70e955a082f290f96cb3.jpg" alt=""  draggable="false"><img src="https://agalphaimmo.staticlbi.com/original/images/biens/2/08cecc6c631365001064a0e16176653f/photo_af8ef6af894d40617ee04649a380bf14.jpg" alt="" loading="lazy" draggable="false"><img src="https://agalphaimmo.staticlbi.com/original/images/biens/2/08cecc6c631365001064a0e16176653f/photo_9545e308e00a4f3b994e087aaa435b26.jpg" alt="" loading="lazy" draggable="false"><img src="https://agalphaimmo.staticlbi.com/original/images/biens/2/08cecc6c631365001064a0e16176653f/photo_0d6f3e15333b149e417f2b5f311cfc29.jpg" alt="" loading="lazy" draggable="false"><img src="https://agalphaimmo.staticlbi.com/original/images/biens/2/08cecc6c631365001064a0e16176653f/photo_03d4b046e51ac14067c5365128005810.jpg" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">64<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/a574032a-4e8c-4d99-99b8-cf3141d29b94" target="_blank" rel="noopener">Appartement 3 pièces 60 m²</a></h3>
+          <div class="meta">
+            <b>970 €</b>/mois · 60 m² · 16.2 €/m² ·
+            3 pièces · 2 ch. · Gometz-la-Ville (91400)
+          </div>
+          
+          <div class="when">
+            publiée il y a 4 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/a574032a-4e8c-4d99-99b8-cf3141d29b94" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 60 min</span>
+        <span class="chip ok"><b>Orsay</b> 23 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 31 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>Pasteur 60 min (limite 50)</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="jinka-ffcac077-3e33-43ab-8c05-b45de4c20f9e" data-pub="1796134080000" data-score="63"
+    data-price="1080" data-rooms="4" data-beds="3"
+    data-surface="58" data-p="60" data-o="23"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 4 pièces 58 m² gometz-la-ville 91400 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-ffcac077-3e33-43ab-8c05-b45de4c20f9e" data-url="https://www.jinka.fr/ad/ffcac077-3e33-43ab-8c05-b45de4c20f9e"><div class="track"><img src="https://res.cloudinary.com/loueragile/image/upload/v1588422076/web/no-picture.png" alt=""  draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">63<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/ffcac077-3e33-43ab-8c05-b45de4c20f9e" target="_blank" rel="noopener">Appartement 4 pièces 58 m²</a></h3>
+          <div class="meta">
+            <b>1 080 €</b>/mois · 58 m² · 18.6 €/m² ·
+            4 pièces · 3 ch. · Gometz-la-Ville (91400)
+          </div>
+          
+          <div class="when">
+            publiée il y a 3 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/ffcac077-3e33-43ab-8c05-b45de4c20f9e" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 60 min</span>
+        <span class="chip ok"><b>Orsay</b> 23 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 31 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>58 m² pour 3 chambres : chambres probablement petites</li><li>Pasteur 60 min (limite 50)</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -688,27 +877,27 @@
     </div>
   </article>
 
-  <article class="card maybe" data-id="3321463544" data-pub="1796136089000" data-score="58"
-    data-price="1195" data-rooms="3" data-beds=""
+  <article class="card maybe" data-id="3321463544" data-pub="1795433400000" data-score="58"
+    data-price="1195" data-rooms="3" data-beds="2"
     data-surface="54" data-p="40" data-o="37"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="apartment antony 92160 rer b sud (meilleur compromis)">
+    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin jinka" data-q="appartement 3 pièces 54 m² antony 92160 rer b sud (meilleur compromis)">
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="3321463544" data-url="https://www.leboncoin.fr/ad/locations/3321463544"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/8</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d0/84/da/d084daf8189f273db58bd081bd9cc9887caae93f.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/8c/3e/77/8c3e778d72c7efd8103cc2c0076379b55f71ad75.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/e9/08/b7/e908b7184a22b354da357ad3de5d76e4e7d4cb5c.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/2b/87/eb/2b87ebd77cf3546686d5be00e64340d0d6f0f97e.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/2a/cf/45/2acf45f57f1894d4ef7e576bf73b7e98649aba5a.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/19/e9/d4/19e9d4fbf6f6d0ba37c2500606cd1bc906aab358.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/8c/ef/34/8cef344fc75855e570898f9afefafde195e3699c.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/42/47/fd/4247fde0ce23b31b7d2b5fbc4c64dd808cc2bfd7.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/5</span><div class="track"><img src="https://storage.fonciamillenium.net/thumbnail/66fa78343a6f36259d2d29cc/1/1920/1024" alt=""  draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/66f1845a45c8cbf6eb9a20af/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/66f1845def37a99e49f31d97/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/66f1845f505d5a90fe568f50/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/66f18462505d5a90fe568fdb/1/1920/1024" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">58<small>/100</small></div>
         <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3321463544" target="_blank" rel="noopener">Apartment</a></h3>
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/18bce2d6-7ec6-4b16-be98-5334927828f1" target="_blank" rel="noopener">Appartement 3 pièces 54 m²</a></h3>
           <div class="meta">
             <b>1 195 €</b>/mois · 54 m² · 22.1 €/m² ·
-            3 pièces · ? ch. · Antony (92160)
+            3 pièces · 2 ch. · Antony (92160)
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe A"><span class="en-lbl">GES</span><span class="en-letter dpe-A">A</span></span></div>
           <div class="when">
-            publiée il y a 3 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321463544" target="_blank" rel="noopener">Leboncoin</a>
+            publiée il y a 11 j
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321463544" target="_blank" rel="noopener">Leboncoin</a> <span class="also">+</span> <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/18bce2d6-7ec6-4b16-be98-5334927828f1" target="_blank" rel="noopener">Jinka</a>
           </div>
         </div>
       </header>
@@ -811,27 +1000,27 @@
     </div>
   </article>
 
-  <article class="card maybe" data-id="bc-laforet-immo-facile-52975460" data-pub="1793366058542" data-score="54"
+  <article class="card maybe" data-id="bc-laforet-immo-facile-52975460" data-pub="1795518900000" data-score="54"
     data-price="1230" data-rooms="4" data-beds="3"
     data-surface="89" data-p="56" data-o="30"
-    data-zone="RER B sud (meilleur compromis)" data-src="bienici" data-q="appartement massy 4 pièce(s) 90 m2 massy 91300 rer b sud (meilleur compromis)">
+    data-zone="RER B sud (meilleur compromis)" data-src="bienici jinka" data-q="appartement 4 pièces 89 m² massy 91300 rer b sud (meilleur compromis)">
     <div class="ribbon">Postulé</div>
     <div class="gallery" data-gal data-id="bc-laforet-immo-facile-52975460" data-url="https://www.bienici.com/annonce/location/massy/appartement/4pieces/laforet-immo-facile-52975460"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/7</span><div class="track"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460a.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt=""  draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460b.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460c.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460d.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460e.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460f.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"><img src="https://file.bienici.com/photo/laforet-immo-facile-52975460_media.immo-facile.com_office6_laforet_palaiseau_catalog_images_pr_p_5_2_9_7_5_4_6_0_52975460g.jpg_DATEMAJ_30_10_2026-09_46_45?width=520&amp;height=390&amp;fit=cover" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/5</span><div class="track"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F5%2F2%2F9%2F7%2F5%2F4%2F6%2F0%2F52975460a.jpg%3FDATEMAJ%3D30%2F10%2F2026-09%3A46%3A45" alt=""  draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F5%2F2%2F9%2F7%2F5%2F4%2F6%2F0%2F52975460b.jpg%3FDATEMAJ%3D30%2F10%2F2026-09%3A46%3A45" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F5%2F2%2F9%2F7%2F5%2F4%2F6%2F0%2F52975460c.jpg%3FDATEMAJ%3D30%2F10%2F2026-09%3A46%3A45" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F5%2F2%2F9%2F7%2F5%2F4%2F6%2F0%2F52975460d.jpg%3FDATEMAJ%3D30%2F10%2F2026-09%3A46%3A45" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F5%2F2%2F9%2F7%2F5%2F4%2F6%2F0%2F52975460e.jpg%3FDATEMAJ%3D30%2F10%2F2026-09%3A46%3A45" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">54<small>/100</small></div>
         <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/laforet-immo-facile-52975460" target="_blank" rel="noopener">Appartement Massy 4 pièce(s) 90 m2</a></h3>
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/ea8a58a6-e9d4-41bb-aae5-70253f70117b" target="_blank" rel="noopener">Appartement 4 pièces 89 m²</a></h3>
           <div class="meta">
             <b>1 230 €</b>/mois · 89 m² · 13.8 €/m² ·
             4 pièces · 3 ch. · Massy (91300)
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D (198 kWh/m²/an)"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C (15 kg CO₂/m²/an)"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
           <div class="when">
-            publiée 30/10/2026
-            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/laforet-immo-facile-52975460" target="_blank" rel="noopener">Bien’ici</a>
+            publiée il y a 10 j
+            <a class="srcbadge s-bienici" href="https://www.bienici.com/annonce/location/massy/appartement/4pieces/laforet-immo-facile-52975460" target="_blank" rel="noopener">Bien’ici</a> <span class="also">+</span> <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/ea8a58a6-e9d4-41bb-aae5-70253f70117b" target="_blank" rel="noopener">Jinka</a>
           </div>
         </div>
       </header>
@@ -852,27 +1041,109 @@
     </div>
   </article>
 
-  <article class="card maybe" data-id="3321464872" data-pub="1796136166000" data-score="53"
-    data-price="1200" data-rooms="3" data-beds=""
-    data-surface="62" data-p="46" data-o="40"
-    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin" data-q="apartment antony 92160 rer b sud (meilleur compromis)">
+  <article class="card maybe" data-id="jinka-d26cfeec-75cf-45c9-8e56-e9087a90e035" data-pub="1796115960000" data-score="54"
+    data-price="1187" data-rooms="3" data-beds="2"
+    data-surface="70" data-p="55" data-o="26"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 3 pièces 70 m² bures-sur-yvette 91440 rer b sud (meilleur compromis)">
     <div class="ribbon">Postulé</div>
-    <div class="gallery" data-gal data-id="3321464872" data-url="https://www.leboncoin.fr/ad/locations/3321464872"><button class="nav prev" aria-label="photo precedente">‹</button>
+    <div class="gallery" data-gal data-id="jinka-d26cfeec-75cf-45c9-8e56-e9087a90e035" data-url="https://www.jinka.fr/ad/d26cfeec-75cf-45c9-8e56-e9087a90e035"><button class="nav prev" aria-label="photo precedente">‹</button>
          <button class="nav next" aria-label="photo suivante">›</button>
-         <span class="pos">1/6</span><div class="track"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/35/25/a8/3525a8f506aa907902b85e6d59d6e9b7d6a5e193.jpg?rule=ad-small" alt=""  draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/9a/4d/39/9a4d392cb794762d2d26080bd6a8896494fc198b.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/06/ba/d4/06bad4681aac9d34eac0b5995fc56b060ae13d45.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/32/01/76/320176d66d62005311170223938942b06fd19d3c.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/b4/ad/ae/b4adae963187c592f8c951c13431d87b1c4e44d0.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/d1/dc/7b/d1dc7b048d667ce320572986d57beaa3c48ede2c.jpg?rule=ad-small" alt="" loading="lazy" draggable="false"></div></div>
+         <span class="pos">1/5</span><div class="track"><img src="https://bures-immo.staticlbi.com/original/images/biens/1/a0d08f703d79fc86b8e831a0aec66b7a/photo_022593c8da0a89c0bee65be0cf924f2d.jpg" alt=""  draggable="false"><img src="https://bures-immo.staticlbi.com/original/images/biens/1/a0d08f703d79fc86b8e831a0aec66b7a/photo_daffe027fad7ec8484bebd0f4f497a1a.jpg" alt="" loading="lazy" draggable="false"><img src="https://bures-immo.staticlbi.com/original/images/biens/1/a0d08f703d79fc86b8e831a0aec66b7a/photo_e18d38a10969c563830e8a09cc31dacf.jpg" alt="" loading="lazy" draggable="false"><img src="https://bures-immo.staticlbi.com/original/images/biens/1/a0d08f703d79fc86b8e831a0aec66b7a/photo_efaeb9b78ed26b53634ea6b6cdc01620.jpg" alt="" loading="lazy" draggable="false"><img src="https://bures-immo.staticlbi.com/original/images/biens/1/a0d08f703d79fc86b8e831a0aec66b7a/photo_fc0cf77f9de0b201de2838a694a33e3d.jpg" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">54<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/d26cfeec-75cf-45c9-8e56-e9087a90e035" target="_blank" rel="noopener">Appartement 3 pièces 70 m²</a></h3>
+          <div class="meta">
+            <b>1 187 €</b>/mois · 70 m² · 17.0 €/m² ·
+            3 pièces · 2 ch. · Bures-sur-Yvette (91440)
+          </div>
+          
+          <div class="when">
+            publiée il y a 3 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/d26cfeec-75cf-45c9-8e56-e9087a90e035" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 55 min</span>
+        <span class="chip ok"><b>Orsay</b> 26 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>Pasteur 55 min (limite 50)</li><li>note 54/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="3322027600" data-pub="1796223420000" data-score="53"
+    data-price="997" data-rooms="4" data-beds="2"
+    data-surface="61" data-p="" data-o="43"
+    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin jinka" data-q="appartement 4 pièces 61 m² massy 91300 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="3322027600" data-url="https://www.leboncoin.fr/ad/locations/3322027600"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://storage.fonciamillenium.net/thumbnail/6ad1f1a484fa55840be10cdc/1/1920/1024" alt=""  draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/6ad1f1acf063727565e088d2/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/6ad1f1b7ed9fa58adaab3384/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/6ad1f1e8ed9fa58adaab33cf/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/6ad1f1f584fa55840be10d5d/1/1920/1024" alt="" loading="lazy" draggable="false"></div></div>
     <div class="body">
       <header>
         <div class="score">53<small>/100</small></div>
         <div class="head">
-          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.leboncoin.fr/ad/locations/3321464872" target="_blank" rel="noopener">Apartment</a></h3>
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/285c5c57-9578-4d4e-a445-cf37b9a0bfa2" target="_blank" rel="noopener">Appartement 4 pièces 61 m²</a></h3>
+          <div class="meta">
+            <b>997 €</b>/mois · 61 m² · 16.3 €/m² ·
+            4 pièces · 2 ch. · Massy (91300)
+          </div>
+          <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe D"><span class="en-lbl">DPE</span><span class="en-letter dpe-D">D</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe C"><span class="en-lbl">GES</span><span class="en-letter dpe-C">C</span></span></div>
+          <div class="when">
+            publiée il y a 2 j
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3322027600" target="_blank" rel="noopener">Leboncoin</a> <span class="also">+</span> <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/285c5c57-9578-4d4e-a445-cf37b9a0bfa2" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> ?</span>
+        <span class="chip ok"><b>Orsay</b> 43 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>trajet Pasteur non calculé</li><li>note 53/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="3321464872" data-pub="1795438320000" data-score="53"
+    data-price="1200" data-rooms="3" data-beds="2"
+    data-surface="62" data-p="46" data-o="40"
+    data-zone="RER B sud (meilleur compromis)" data-src="leboncoin jinka" data-q="appartement 3 pièces 62 m² antony 92160 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="3321464872" data-url="https://www.leboncoin.fr/ad/locations/3321464872"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://storage.fonciamillenium.net/thumbnail/64320000ee98f5864321b39b/1/1920/1024" alt=""  draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/643200000d0324f323282a50/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/643200004f7e606941d5db1c/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/64320000694e4aacc412fedd/1/1920/1024" alt="" loading="lazy" draggable="false"><img src="https://storage.fonciamillenium.net/thumbnail/643200009151a1aa08022335/1/1920/1024" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">53<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/228578a0-479a-4f2c-abf8-f92f4b2e8333" target="_blank" rel="noopener">Appartement 3 pièces 62 m²</a></h3>
           <div class="meta">
             <b>1 200 €</b>/mois · 62 m² · 19.4 €/m² ·
-            3 pièces · ? ch. · Antony (92160)
+            3 pièces · 2 ch. · Antony (92160)
           </div>
           <div class="energy"><span class="en" title="Diagnostic de performance énergétique : classe C"><span class="en-lbl">DPE</span><span class="en-letter dpe-C">C</span></span><span class="en" title="Indice d'émission de gaz à effet de serre : classe A"><span class="en-lbl">GES</span><span class="en-letter dpe-A">A</span></span></div>
           <div class="when">
-            publiée il y a 3 j
-            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321464872" target="_blank" rel="noopener">Leboncoin</a>
+            publiée il y a 11 j
+            <a class="srcbadge s-leboncoin" href="https://www.leboncoin.fr/ad/locations/3321464872" target="_blank" rel="noopener">Leboncoin</a> <span class="also">+</span> <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/228578a0-479a-4f2c-abf8-f92f4b2e8333" target="_blank" rel="noopener">Jinka</a>
           </div>
         </div>
       </header>
@@ -1098,6 +1369,88 @@
     </div>
   </article>
 
+  <article class="card maybe" data-id="jinka-01a38725-7c7e-44c6-9de8-447e6d0c7015" data-pub="1796285700000" data-score="48"
+    data-price="1237" data-rooms="3" data-beds="2"
+    data-surface="64" data-p="52" data-o="22"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 3 pièces 64 m² palaiseau 91120 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-01a38725-7c7e-44c6-9de8-447e6d0c7015" data-url="https://www.jinka.fr/ad/01a38725-7c7e-44c6-9de8-447e6d0c7015"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F2%2F0%2F9%2F7%2F7%2F3%2F2%2F9%2F20977329a.jpg%3FDATEMAJ%3D15%2F03%2F2025-08%3A12%3A55" alt=""  draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F2%2F0%2F9%2F7%2F7%2F3%2F2%2F9%2F20977329b.jpg%3FDATEMAJ%3D15%2F03%2F2025-08%3A12%3A55" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F2%2F0%2F9%2F7%2F7%2F3%2F2%2F9%2F20977329c.jpg%3FDATEMAJ%3D15%2F03%2F2025-08%3A12%3A56" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F2%2F0%2F9%2F7%2F7%2F3%2F2%2F9%2F20977329d.jpg%3FDATEMAJ%3D15%2F03%2F2025-08%3A12%3A56" alt="" loading="lazy" draggable="false"><img src="https://api.jinka.fr/apiv2/media/imgsrv?url=https%3A%2F%2Fmedia.immo-facile.com%2Foffice6%2Flaforet_palaiseau%2Fcatalog%2Fimages%2Fpr_p%2F2%2F0%2F9%2F7%2F7%2F3%2F2%2F9%2F20977329e.jpg%3FDATEMAJ%3D15%2F03%2F2025-08%3A12%3A56" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">48<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/01a38725-7c7e-44c6-9de8-447e6d0c7015" target="_blank" rel="noopener">Appartement 3 pièces 64 m²</a></h3>
+          <div class="meta">
+            <b>1 237 €</b>/mois · 64 m² · 19.3 €/m² ·
+            3 pièces · 2 ch. · Palaiseau (91120)
+          </div>
+          
+          <div class="when">
+            publiée il y a 1 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/01a38725-7c7e-44c6-9de8-447e6d0c7015" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 52 min</span>
+        <span class="chip ok"><b>Orsay</b> 22 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 37 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>1237 € : 37 € au-dessus du plafond</li><li>Pasteur 52 min (limite 50)</li><li>note 48/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="jinka-9a8b2878-51a3-4841-81d6-c57ff0f97ff2" data-pub="1796260740000" data-score="47"
+    data-price="922" data-rooms="3" data-beds="2"
+    data-surface="52" data-p="" data-o="43"
+    data-zone="RER B sud (meilleur compromis)" data-src="jinka" data-q="appartement 3 pièces 52 m² massy 91300 rer b sud (meilleur compromis)">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-9a8b2878-51a3-4841-81d6-c57ff0f97ff2" data-url="https://www.jinka.fr/ad/9a8b2878-51a3-4841-81d6-c57ff0f97ff2"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://lh3.googleusercontent.com/M_coG8WYkeweO3Eq_j631rmmsCL6So3LfB1VCZPiK6hD9TGzqMTvioFwzyJwt47F-GHOGFN5b1utrhDGKRLK0bzACXxTAAFRtpyPzFQ=rw-w700-h660-l80" alt=""  draggable="false"><img src="https://lh3.googleusercontent.com/H68oFHVVDvdryi1217i9Tpli_oGbpYsO7E1s0lo7lQhKkKpEqXdzxYEBFx0xdGWybrbP3oTV7Jy8QOfBYo63--2U8uhvp5PuhoBOA28=rw-w700-h660-l80" alt="" loading="lazy" draggable="false"><img src="https://lh3.googleusercontent.com/Aw1DycPpSd6eC-n36hW7cJsxQuNtD49hVqQtxAeJf-isYT_83YfN1KbOSjDCCdSsIYMTGDlzam-BP1hcc9VlGYbE_hOjgjCamNvqDw=rw-w700-h660-l80" alt="" loading="lazy" draggable="false"><img src="https://lh3.googleusercontent.com/p98EMROsJJE88PcgJyd4q1zThBvSvrCg7_SZMBerlDJ_sy6uZWgXPtqqlLxsrqmTnit-XKq3SuzAcRpTe8pSZwvovZX2UY7TYxBr=rw-w700-h660-l80" alt="" loading="lazy" draggable="false"><img src="https://lh3.googleusercontent.com/UCmzDvez8Iv6rF0gOLnMeUcj0hS7NrlzYqwIOtyfJCUgm1aL3jPnqqzMN2Mh01IsZ5PZLaNBjG07-IlxhYfy67lwqkxXWnIr6GXtZQ=rw-w700-h660-l80" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">47<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/9a8b2878-51a3-4841-81d6-c57ff0f97ff2" target="_blank" rel="noopener">Appartement 3 pièces 52 m²</a></h3>
+          <div class="meta">
+            <b>922 €</b>/mois · 52 m² · 17.7 €/m² ·
+            3 pièces · 2 ch. · Massy (91300)
+          </div>
+          
+          <div class="when">
+            publiée il y a 1 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/9a8b2878-51a3-4841-81d6-c57ff0f97ff2" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> ?</span>
+        <span class="chip ok"><b>Orsay</b> 43 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 34 min</span>
+        <span class="chip neutral"><b>zone</b> RER B sud (meilleur compromis)</span>
+      </div>
+      
+      <ul class="flags"><li>trajet Pasteur non calculé</li><li>note 47/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
   <article class="card maybe" data-id="3322353610" data-pub="1796247389000" data-score="45"
     data-price="1150" data-rooms="3" data-beds="2"
     data-surface="62.7" data-p="" data-o="33"
@@ -1171,6 +1524,88 @@
       </div>
       
       <ul class="flags"><li>Pasteur 53 min (limite 50)</li><li>note 44/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="jinka-f1f53921-c8c2-494c-b975-785879ecbdef" data-pub="1795842000000" data-score="43"
+    data-price="1200" data-rooms="3" data-beds="2"
+    data-surface="58" data-p="60" data-o="47"
+    data-zone="Alerte Jinka" data-src="jinka" data-q="appartement 3 pièces 58 m² voisins-le-bretonneux 78960 alerte jinka">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-f1f53921-c8c2-494c-b975-785879ecbdef" data-url="https://www.jinka.fr/ad/f1f53921-c8c2-494c-b975-785879ecbdef"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://imagesv2.fnaim.fr/images1/img/6b0a370b956b38a62d5251d3.jpg" alt=""  draggable="false"><img src="https://imagesv2.fnaim.fr/images1/img/6b0a370b956b38a62d5251d9.jpg" alt="" loading="lazy" draggable="false"><img src="https://imagesv2.fnaim.fr/images1/img/6b0a370b956b38a62d5251df.jpg" alt="" loading="lazy" draggable="false"><img src="https://imagesv2.fnaim.fr/images1/img/6b0a370b956b38a62d5251e3.jpg" alt="" loading="lazy" draggable="false"><img src="https://imagesv2.fnaim.fr/images1/img/6b0a370b956b38a62d5251e4.jpg" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">43<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/f1f53921-c8c2-494c-b975-785879ecbdef" target="_blank" rel="noopener">Appartement 3 pièces 58 m²</a></h3>
+          <div class="meta">
+            <b>1 200 €</b>/mois · 58 m² · 20.7 €/m² ·
+            3 pièces · 2 ch. · Voisins-le-Bretonneux (78960)
+          </div>
+          
+          <div class="when">
+            publiée il y a 6 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/f1f53921-c8c2-494c-b975-785879ecbdef" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 60 min</span>
+        <span class="chip ok"><b>Orsay</b> 47 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 43 min</span>
+        <span class="chip neutral"><b>zone</b> Alerte Jinka</span>
+      </div>
+      
+      <ul class="flags"><li>Pasteur 60 min (limite 50)</li><li>note 43/100 sous le seuil 55</li></ul>
+      <div class="actions">
+        <button class="act like-btn" data-act="like">♥ J'aime</button>
+        <button class="act seen-btn" data-act="seen">Marquer vu</button>
+        <button class="act applied-btn" data-act="applied">J'ai postulé</button>
+        <button class="act skip-btn" data-act="skip">Ça m'intéresse pas</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card maybe" data-id="jinka-656a35fd-e429-44bd-a1b0-11ec405245d3" data-pub="1795739760000" data-score="42"
+    data-price="1166" data-rooms="3" data-beds="2"
+    data-surface="59" data-p="68" data-o="54"
+    data-zone="Alerte Jinka" data-src="jinka" data-q="appartement 3 pièces 59 m² morangis 91420 alerte jinka">
+    <div class="ribbon">Postulé</div>
+    <div class="gallery" data-gal data-id="jinka-656a35fd-e429-44bd-a1b0-11ec405245d3" data-url="https://www.jinka.fr/ad/656a35fd-e429-44bd-a1b0-11ec405245d3"><button class="nav prev" aria-label="photo precedente">‹</button>
+         <button class="nav next" aria-label="photo suivante">›</button>
+         <span class="pos">1/5</span><div class="track"><img src="https://www.ca-immobilier.fr/assets/media-infos/1042823/large" alt=""  draggable="false"><img src="https://www.ca-immobilier.fr/assets/media-infos/1042824/large" alt="" loading="lazy" draggable="false"><img src="https://www.ca-immobilier.fr/assets/media-infos/1042825/large" alt="" loading="lazy" draggable="false"><img src="https://www.ca-immobilier.fr/assets/media-infos/1042826/large" alt="" loading="lazy" draggable="false"><img src="https://www.ca-immobilier.fr/assets/media-infos/1042827/large" alt="" loading="lazy" draggable="false"></div></div>
+    <div class="body">
+      <header>
+        <div class="score">42<small>/100</small></div>
+        <div class="head">
+          <h3><span class="bucket b-hes">Hésitation</span> <a href="https://www.jinka.fr/ad/656a35fd-e429-44bd-a1b0-11ec405245d3" target="_blank" rel="noopener">Appartement 3 pièces 59 m²</a></h3>
+          <div class="meta">
+            <b>1 166 €</b>/mois · 59 m² · 19.8 €/m² ·
+            3 pièces · 2 ch. · Morangis (91420)
+          </div>
+          
+          <div class="when">
+            publiée il y a 7 j
+            <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/656a35fd-e429-44bd-a1b0-11ec405245d3" target="_blank" rel="noopener">Jinka</a>
+          </div>
+        </div>
+      </header>
+      <div class="chips">
+        <span class="chip bad"><b>Pasteur</b> 68 min</span>
+        <span class="chip ok"><b>Orsay</b> 54 min</span>
+        <span class="chip neutral"><b>Étréchy (voiture)</b> 36 min</span>
+        <span class="chip neutral"><b>zone</b> Alerte Jinka</span>
+      </div>
+      
+      <ul class="flags"><li>Pasteur 68 min (limite 50)</li><li>note 42/100 sous le seuil 55</li></ul>
       <div class="actions">
         <button class="act like-btn" data-act="like">♥ J'aime</button>
         <button class="act seen-btn" data-act="seen">Marquer vu</button>
@@ -1712,12 +2147,13 @@
   </article>
   </section>
 
-<details><summary>348 annonce(s) écartée(s) — dont 4 colocation(s) / prix suspects, 13 DPE/GES sous D</summary>
+<details><summary>373 annonce(s) écartée(s) — dont 27 colocation(s) / prix suspects, 13 DPE/GES sous D</summary>
 <p class="sub">Colocations et prix sous 12 €/m² : ce ne sont pas des logements entiers, écartés volontairement. DPE ou GES en E, F ou G : écartés aussi (minimum D, les deux classes doivent passer).</p>
 <ul><li><b>Villejuif</b> · 1 020 € · VILLEJUIF - LOUIS ARAGON - RESIDENCE LES JARDINS DE VILLEJUIF - BEAU 2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Paris 15e</b> · 990 € · 2 pièces neuf - rue du Commerce — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27.94 m² &lt; 35</i></li><li><b>Villejuif</b> · 1 030 € · VILLEJUIF - LOUIS ARAGON - RESIDENCE LES JARDINS DE VILLEJUIF - BEAU 2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Gentilly</b> · 905 € · 2 PIÈCES 30 M2 2 PIÈCES MEUBLÉ SUR LE PLATEAU DE GENTILLY — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 30 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Gif-sur-Yvette</b> · 673 € · appartement 1 pièces Gif-sur-Yvette — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 19.42 m² &lt; 35</i></li><li><b>Gif-sur-Yvette</b> · 879 € · appartement 1 pièces Gif-sur-Yvette — <i>1 pièces &lt; 3, 0 ch. &lt; 2, DPE E : sous le minimum D</i></li><li><b>Saint-Cloud</b> · 927 € · appartement 2 pièces Saint-Cloud — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33.12 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Issy-les-Moulineaux</b> · 999 € · appartement 1 pièces Issy-les-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27.06 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 863 € · Issy-les-Moulineaux — <i>1 pièces &lt; 3, 20 m² &lt; 35</i></li><li><b>Igny</b> · 1 041 € · Appartement Igny 2 pièces — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Clamart</b> · 1 190 € · Appartement Clamart 3 pièce(s) 55.14 m2 — <i>DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Issy-les-Moulineaux</b> · 935 € · Appartement Studio — <i>1 pièces &lt; 3, 28 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 195 € · LOCATION NUE - BOULOGNE -  STUDIO - MARCEL SAMBAT — <i>1 pièces &lt; 3, 34.81 m² &lt; 35</i></li><li><b>Antony</b> · 1 300 € · Appartement  2 pièces 42m² — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 1 022 € · Appart. T1 meublé — <i>1 pièces &lt; 3, 27 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 100 € · Boulogne Nord - Parchamp - joli studio meublé — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Chaville</b> · 1 350 € · CHAVILLE - Appartement 4 pièces — <i>1350 € &gt; 1320 €, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Viroflay</b> · 1 080 € · A LOUER Appartement MEUBLE Viroflay 2 pièce(s) 29.22 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 29.22 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Massy</b> · 520 € · Massy — <i>13 m² &lt; 35</i></li><li><b>Bourg-la-Reine</b> · 660 € · appartement 1 pièces Bourg-la-Reine — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 14.69 m² &lt; 35</i></li><li><b>Paris</b> · 846 € · Appartement à louer 1 pièce 17m² - Paris 15e Arrondissement (75015) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 17 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Villejuif</b> · 760 € · Appartement Villejuif 1 pièces 18.16 m2 — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 18.16 m² &lt; 35, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Issy-les-Moulineaux</b> · 1 380 € · Appartement Issy Les Moulineaux 2 pièces 48.95 m2 — <i>1380 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Antony</b> · 820 € · ANTONY  QUARTIER LES RABATS  - APPARTEMENT DE TYPE 2 RENOVE — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 33.41 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Antony</b> · 840 € · Appartement 2 pièces à louer à Antony - Secteur Les Rabats — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Antony</b> · 1 100 € · ANTONY  QUARTIER LES RABATS - RUE DE LA MUTUALITE  - CHARMANT DUPLEX   — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Issy-les-Moulineaux</b> · 1 150 € · Appartement 2 pièces à louer à Issy-les-Moulineaux - Secteur La Ferme — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 34.28 m² &lt; 35</i></li><li><b>Paris 14e</b> · 927 € · Studio meublé - Montparnasse - 18 m² — <i>1 pièces &lt; 3, 18.66 m² &lt; 35, DPE F : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Orsay</b> · 799 € · Appartement 2 pièces + cave + parking sous-sol — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Malakoff</b> · 1 047 € · Appartement à louer Malakoff — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 34.08 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Palaiseau</b> · 882 € · Appartement 2 pièces + parking EXT — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 34.8 m² &lt; 35</i></li><li><b>Châtillon</b> · 1 353 € · CHATILLON — <i>1353 € &gt; 1320 €, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Paris</b> · 1 300 € · Appartement à louer 1 pièce 32.22m² - Paris 15e Arrondissement (75015) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 32.22 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Montrouge</b> · 1 200 € · T2 / 39m² / Châtillon-Montrouge (Ligne 13) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Montrouge</b> · 1 380 € · Appartement Montrouge 2 pièces 44.33m² — <i>1380 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Palaiseau</b> · 736 € · F1 avec terrasse PALAISEAU - 1 pièce(s) - 30 m2 — <i>1 pièces &lt; 3, 30 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Longjumeau</b> · 530 € · A louer à LONGJUMEAU un studio avec cave et place de parking privative — <i>1 pièces &lt; 3, 18.82 m² &lt; 35</i></li><li><b>Gentilly</b> · 1 370 € · Studio 31m2 Paris 14-Gentilly — <i>1370 € &gt; 1320 €, 1 pièces &lt; 3, 0 ch. &lt; 2, 31 m² &lt; 35, DPE F : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Orsay</b> · 900 € · DEUX PIECES MEUBLE ORSAY — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Palaiseau</b> · 746 € · Appartement 2 Pièces + parking en sous-sol — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 21.91 m² &lt; 35</i></li><li><b>Palaiseau</b> · 789 € · Appartement 2 pièces + cave + garage — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Boulogne-Billancourt</b> · 900 € · Studio meublé refait à neuf 17 m² - Boulogne / Métro Marcel Sembat — <i>1 pièces &lt; 3, 16 m² &lt; 35</i></li><li><b>Saint-Cloud</b> · 1 365 € · Appartement 2 pièce(s) 44 m2 — <i>1365 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Viroflay</b> · 1 010 € · LOCATION : appartement 2 pièces 44 m²  à VIROFLAY — <i>1 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Saint-Cloud</b> · 1 041 € · Saint Cloud - 2 pièces - Cave — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Bagneux</b> · 1 205 € · appartement 2 pièces Bagneux — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Paris 15e</b> · 639 € · Studio / 14m² / Félix Faure (Ligne 8) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 14 m² &lt; 35</i></li><li><b>Massy</b> · 1 080 € · appartement 3 pièces Massy — <i>1 ch. &lt; 2</i></li><li><b>Bagneux</b> · 761 € · Colocation meublée dans maison rénovée avec cour - Bagneux / secteur B — <i>DPE E : sous le minimum D, GES E : sous le minimum D, prix suspect (6.9 €/m² &lt; 12) : coloc déguisée ou arnaque</i></li><li><b>Clamart</b> · 1 040 € · Appartement Clamart 1 pièce(s) 45.67 m2 — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Antony</b> · 1 315 € · Grand 2 Pièces proche Centre Ville Antony - Gardien - 1 park — <i>2 pièces &lt; 3, 1 ch. &lt; 2, GES E : sous le minimum D</i></li><li><b>Montrouge</b> · 881 € · Montrouge (92120) Chatillon Montrouge, Studio de 27,18 m² — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27 m² &lt; 35, GES E : sous le minimum D</i></li><li><b>Antony</b> · 918 € · Appartement  1 pièces 29 m2 — <i>1 pièces &lt; 3, 29 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Paris 15e</b> · 1 122 € · PARIS XV - STUDIO MEUBLÉ - PARC GEORGES BRASSENS — <i>1 pièces &lt; 3, 28.57 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Paris 13e</b> · 1 166 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 055 € · T1 Meublé avec Mezzanine  - Paris 13e / Limite 5e — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Châtillon</b> · 690 € · STUDIO Châtillon Piscine 1 pièce(s) 27.11 m² — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Orsay</b> · 750 € · Appartement Orsay 1 pièce(s) 24 m2 — <i>1 pièces &lt; 3, 24 m² &lt; 35</i></li><li><b>Arcueil</b> · 960 € · Studio / 20m² / Arcueil-Cachan (RER B) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 20 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 100 € · Appartement Paris 1 pièce(s) 23.95 m2 — <i>1 pièces &lt; 3, 23.95 m² &lt; 35, DPE F : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Orsay</b> · 630 € · ORSAY Chambre en colocation 16,69 m² — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 16.69 m² &lt; 35, chambre 9 m² &lt; 10</i></li><li><b>Paris 14e</b> · 1 064 € · À LOUER - 2 PIÈCES DE 36 M2 - PARIS 14e — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D</i></li><li><b>Sèvres</b> · 1 190 € · Sèvres – Grand T2 de 51 m² rénové au calme sur cour avec ascenseur, pa — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Boulogne-Billancourt</b> · 1 325 € · Appartement 2 pièces 31 m² meublé rénové - Boulogne-Billancourt — <i>1325 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 30 m² &lt; 35</i></li><li><b>Sèvres</b> · 900 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, DPE F : sous le minimum D, GES F : sous le minimum D</i></li><li><b>Châtillon</b> · 1 350 € · Appartement À Louer MEUBLE — <i>1350 € &gt; 1320 €, DPE F : sous le minimum D</i></li><li><b>Paris 13e</b> · 910 € · PARIS XIII  Place d'Italie. Studio Meublé — <i>1 pièces &lt; 3, 17 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 048 € · Studio charmant à Issy-l-Moulineaux — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 014 € · 2 Pièces loué vide Rue Thiers à BOULOGNE — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 30.05 m² &lt; 35</i></li><li><b>Palaiseau</b> · 560 € · Studio MEUBLÉ — <i>1 pièces &lt; 3, 17.13 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Paris 15e</b> · 1 215 € · GRAND STUDIO 34,63 m² – VUE DÉGAGÉE – CAVE — <i>1 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Boulogne-Billancourt</b> · 939 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Paris 13e</b> · 1 049 € · Studio — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 18 m² &lt; 35</i></li><li><b>Saint-Cloud</b> · 995 € · appartement 2 pièces Saint-Cloud — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27.21 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Antony</b> · 712 € · A LOUER STUDIO MEUBLE ANTONY — <i>1 pièces &lt; 3, 1 ch. &lt; 2, 18.56 m² &lt; 35</i></li><li><b>Antony</b> · 926 € · A louer Antony Type 2 meublé — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 25.74 m² &lt; 35</i></li><li><b>Paris</b> · 850 € · Appartement à louer 1 pièce 15.6m² - Paris 15e Arrondissement (75015) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 15.6 m² &lt; 35, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Arcueil</b> · 1 250 € · ARCUEIL – BEAU T2 LUMINEUX AVEC BELLE HAUTEUR SOUS PLAFOND (44 m²) — <i>2 pièces &lt; 3, 1 ch. &lt; 2, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Boulogne-Billancourt</b> · 1 195 € · Location Appartement 2 pièces — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 27 m² &lt; 35</i></li><li><b>Issy-les-Moulineaux</b> · 1 200 € · 2 PIECES MEUBLEES — <i>2 pièces &lt; 3, 1 ch. &lt; 2, 31 m² &lt; 35</i></li><li><b>Châtillon</b> · 900 € · Châtillon – Studio meublé avec balcon — <i>1 pièces &lt; 3, 27.39 m² &lt; 35</i></li><li><b>Malakoff</b> · 669 € · Studio Malakoff — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28 m² &lt; 35</i></li><li><b>Chilly-Mazarin</b> · 700 € · Studio / 20m² / Chilly Mazarin (RER C) — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 20 m² &lt; 35, DPE E : sous le minimum D, GES E : sous le minimum D</i></li><li><b>Châtillon</b> · 1 250 € · T2 / 44m² / Châtillon-Montrouge (Ligne 13) — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Montrouge</b> · 1 100 € · T1 — <i>1 pièces &lt; 3, 21 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Paris 15e</b> · 1 360 € · PARIS 15 - CAMBRONNE — <i>1360 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 32.74 m² &lt; 35, DPE F : sous le minimum D</i></li><li><b>Boulogne-Billancourt</b> · 1 000 € · Studio Refait neuf Boulogne Billancourt 1 pièce(s) 27.77 m2 — <i>1 pièces &lt; 3, 27.77 m² &lt; 35</i></li><li><b>Châtillon</b> · 860 € · Appartement avec balcon - Chatillon — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 28.5 m² &lt; 35, DPE E : sous le minimum D</i></li><li><b>Meudon</b> · 1 350 € · Duplex meublé de 25 m² avec terrasse à louer – Rue de Paris, Meudon — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 23 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14.5 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 15.08 m² &lt; 35, chambre 8 m² &lt; 10, DPE E : sous le minimum D</i></li><li><b>Paris 15e</b> · 1 150 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 11.63 m² &lt; 35</i></li><li><b>Paris 15e</b> · 1 199 € · appartement 1 pièces Paris 15e — <i>1 pièces &lt; 3, 14 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 190 € · appartement 1 pièces Paris 14e — <i>1 pièces &lt; 3, 24.69 m² &lt; 35</i></li><li><b>Paris 14e</b> · 1 350 € · appartement 2 pièces Paris 14e — <i>1350 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2, 30.34 m² &lt; 35</i></li><li><b>Boulogne-Billancourt</b> · 1 322 € · Location Appartement 2 pièces — <i>1322 € &gt; 1320 €, 2 pièces &lt; 3, 1 ch. &lt; 2</i></li><li><b>Massy</b> · 875 € · Location Appartement 1 pièce — <i>1 pièces &lt; 3, 29.6 m² &lt; 35</i></li><li><b>Arcueil</b> · 737 € · appartement 1 pièces Arcueil — <i>1 pièces &lt; 3, 0 ch. &lt; 2, 27.2 m² &lt; 35</i></li><li><b>Bagneux</b> · 1 050 € · appartement 2 pièces Bagneux — <i>2 pièces &lt; 3, 1 ch. &lt; 2</i></li></ul>
 </details>
 </div>
-<script>window.__LIVE__ = {"api":"https://www.bienici.com/realEstateAds.json","pageSize":60,"pages":2,"target":1100,"maxPrice":1200,"priceCeil":1320,"minRooms":3,"minBedrooms":2,"minSurface":35,"minBedroom":12,"minBedroomHard":10,"surfacePerBedroom":24,"minEurPerM2":12,"minEnergy":"D","anchors":{"pasteur":{"ideal":30,"max":50},"orsay":{"ideal":45,"max":75},"car":{"ideal":45,"weight":8}},"zones":["-29251","-33504","-33505","-53801","-53650","-57750","-37041","-48862","-103967","-104479","-37026","-37027","-59321","-29036","-37020","-37025","-105122","-105146","-85527","-9522","-395036","-395443","-28036","-52770","-23773","-29244","-70355","-395488","-103395","-23772","-9520","-9530","-72020","-31340","-31341","-31339","-31338","-72148","-72019","-30294"],"zips":{"75013":[50,40,37,"Paris 15e et proche"],"75014":[50,40,37,"Sud parisien / proche 15e"],"75015":[50,40,37,"Paris 15e et proche"],"78220":[50,40,37,"Paris 15e et proche"],"78350":[50,40,37,"Vallee de la Bievre / proche Orsay"],"91120":[53,31,37,"RER B sud (meilleur compromis)"],"91160":[69,51,30,"Vallee de la Bievre / proche Orsay"],"91190":[50,40,39,"RER B sud (meilleur compromis)"],"91300":[46,27,34,"RER B sud (meilleur compromis)"],"91320":[59,57,36,"Vallee de la Bievre / proche Orsay"],"91370":[50,40,37,"Vallee de la Bievre / proche Orsay"],"91380":[50,40,37,"Vallee de la Bievre / proche Orsay"],"91400":[50,40,37,"Vallee de la Bievre / proche Orsay"],"91430":[50,40,37,"Vallee de la Bievre / proche Orsay"],"91440":[65,37,37,"RER B sud (meilleur compromis)"],"91570":[50,40,37,"Vallee de la Bievre / proche Orsay"],"92100":[50,40,37,"Paris 15e et proche"],"92120":[50,40,37,"Sud parisien / proche 15e"],"92130":[50,40,37,"Sud parisien / proche 15e"],"92140":[50,40,37,"Sud parisien / proche 15e"],"92160":[46,40,37,"RER B sud (meilleur compromis)"],"92170":[50,40,37,"Sud parisien / proche 15e"],"92190":[50,40,37,"Paris 15e et proche"],"92210":[50,40,37,"Paris 15e et proche"],"92220":[50,40,37,"Sud parisien / proche 15e"],"92240":[50,40,37,"Sud parisien / proche 15e"],"92310":[50,40,37,"Paris 15e et proche"],"92320":[50,40,37,"Sud parisien / proche 15e"],"92340":[50,40,37,"RER B sud (meilleur compromis)"],"92370":[50,40,37,"Paris 15e et proche"],"92380":[64,40,55,"Paris 15e et proche"],"92410":[50,40,37,"Paris 15e et proche"],"94110":[35,53,41,"RER B sud (meilleur compromis)"],"94230":[50,40,37,"RER B sud (meilleur compromis)"],"94250":[50,40,37,"RER B sud (meilleur compromis)"],"94260":[42,53,37,"Vallee de la Bievre / proche Orsay"],"94270":[50,40,37,"Sud parisien / proche 15e"],"94800":[50,40,37,"Sud parisien / proche 15e"]}};</script>
+<script>window.__LIVE__ = {"api":"https://www.bienici.com/realEstateAds.json","pageSize":60,"pages":2,"target":1100,"maxPrice":1200,"priceCeil":1320,"minRooms":3,"minBedrooms":2,"minSurface":35,"minBedroom":12,"minBedroomHard":10,"surfacePerBedroom":24,"minEurPerM2":12,"minEnergy":"D","anchors":{"pasteur":{"ideal":30,"max":50},"orsay":{"ideal":45,"max":75},"car":{"ideal":45,"weight":8}},"zones":["-29251","-33504","-33505","-53801","-53650","-57750","-37041","-48862","-103967","-104479","-37026","-37027","-59321","-29036","-37020","-37025","-105122","-105146","-85527","-9522","-395036","-395443","-28036","-52770","-23773","-29244","-70355","-395488","-103395","-23772","-9520","-9530","-72020","-31340","-31341","-31339","-31338","-72148","-72019","-30294"],"zips":{"75013":[53,40,36,"Paris 15e et proche"],"75014":[53,40,36,"Sud parisien / proche 15e"],"75015":[53,40,36,"Paris 15e et proche"],"78220":[53,40,36,"Paris 15e et proche"],"78350":[53,40,36,"Vallee de la Bievre / proche Orsay"],"91120":[52,24,37,"RER B sud (meilleur compromis)"],"91160":[71,49,29,"Vallee de la Bievre / proche Orsay"],"91190":[53,40,39,"RER B sud (meilleur compromis)"],"91300":[46,30,34,"RER B sud (meilleur compromis)"],"91320":[59,57,36,"Vallee de la Bievre / proche Orsay"],"91370":[53,40,36,"Vallee de la Bievre / proche Orsay"],"91380":[53,40,36,"Vallee de la Bievre / proche Orsay"],"91400":[60,23,31,"Vallee de la Bievre / proche Orsay"],"91430":[53,40,36,"Vallee de la Bievre / proche Orsay"],"91440":[65,37,37,"RER B sud (meilleur compromis)"],"91570":[53,40,36,"Vallee de la Bievre / proche Orsay"],"92100":[53,40,36,"Paris 15e et proche"],"92120":[53,40,36,"Sud parisien / proche 15e"],"92130":[53,40,36,"Sud parisien / proche 15e"],"92140":[53,40,36,"Sud parisien / proche 15e"],"92160":[46,40,37,"RER B sud (meilleur compromis)"],"92170":[53,40,36,"Sud parisien / proche 15e"],"92190":[53,40,36,"Paris 15e et proche"],"92210":[53,40,36,"Paris 15e et proche"],"92220":[53,40,36,"Sud parisien / proche 15e"],"92240":[53,40,36,"Sud parisien / proche 15e"],"92310":[53,40,36,"Paris 15e et proche"],"92320":[53,40,36,"Sud parisien / proche 15e"],"92340":[53,40,36,"RER B sud (meilleur compromis)"],"92370":[53,40,36,"Paris 15e et proche"],"92380":[64,40,55,"Paris 15e et proche"],"92410":[53,40,36,"Paris 15e et proche"],"94110":[35,53,41,"RER B sud (meilleur compromis)"],"94230":[53,40,36,"RER B sud (meilleur compromis)"],"94250":[53,40,36,"RER B sud (meilleur compromis)"],"94260":[42,45,36,"Vallee de la Bievre / proche Orsay"],"94270":[53,40,36,"Sud parisien / proche 15e"],"94800":[53,40,36,"Sud parisien / proche 15e"]}};</script>
+<script>window.__SCAN__ = {"ntfy":"https://ntfy.sh","topic":"coloc-scan-9f2b7c41d8e35a6b0c7d1e42"};</script>
 <script>function taillesChambres(texte) {
   const t = String(texte || '')
     .normalize('NFD')
@@ -2785,10 +3221,12 @@ function mergeState(local, distant) {
         ? trouve.length + ' nouvelle(s) ajoutée(s) à la liste · vérifié ' + ago(liveAt)
         : 'rien de nouveau · vérifié ' + ago(liveAt));
       liveBusy = false;
+      scanStep('tel', 'ok', trouve.length ? 'Téléphone · ' + trouve.length + ' nouvelle(s)' : 'Téléphone · à jour');
     }).catch(function () {
       clearTimeout(stop);
       liveBusy = false;
       liveStatus('hors ligne — ' + (liveAt ? 'dernier essai ' + ago(liveAt) : 'jamais vérifié'));
+      scanStep('tel', 'ko', 'Téléphone · hors ligne');
     });
   }
 
@@ -2988,6 +3426,146 @@ function mergeState(local, distant) {
   //    nouvelles annonces" est le seul declencheur cote telephone.
   loadLive();
   paintLive();
+
+  // Bouton unique : VPS + PC + telephone.
+  // La page est statique et le VPS n'a aucun port public : le clic publie le mot
+  // « scan » sur un topic ntfy aleatoire (scan-server.mjs l'ecoute), puis la page
+  // lit les etats que le VPS republie sur le meme topic. Aucune annonce ne passe
+  // par la : uniquement l'avancement.
+  var SCAN = window.__SCAN__ || null;
+  var scanBusy = false, scanTimer = 0, scanAt = 0, scanBuild = '', scanSince = 0;
+  var scanBtn = document.getElementById('scan-all');
+
+  function scanStep(k, s, txt) {
+    var el = document.querySelector('#scan-steps .step[data-k="' + k + '"]');
+    if (!el) return;
+    el.setAttribute('data-s', s || 'wait');
+    if (txt) el.innerHTML = '<i></i>' + h(txt);
+  }
+  function scanSay(t) {
+    var el = document.getElementById('scan-state');
+    if (el) el.textContent = t;
+  }
+  function scanDone(txt) {
+    scanBusy = false;
+    if (scanBtn) scanBtn.disabled = false;
+    if (scanTimer) { clearTimeout(scanTimer); scanTimer = 0; }
+    if (txt) scanSay(txt);
+  }
+
+  function scanReload() {
+    var base = location.href.split('#')[0].split('?')[0];
+    location.replace(base + '?t=' + Date.now() + (location.hash || ''));
+  }
+
+  function scanPoll() {
+    fetch(SCAN.ntfy + '/' + SCAN.topic + '/json?poll=1&since=' + scanSince, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (txt) {
+        var latest = null;
+        String(txt || '').split('
+').forEach(function (line) {
+          if (!line) return;
+          var m;
+          try { m = JSON.parse(line); } catch (e) { return; }
+          if (m.event !== 'message' || String(m.title || '').toLowerCase() !== 'status') return;
+          var s;
+          try { s = JSON.parse(m.message); } catch (e) { return; }
+          if (s && s.type === 'status') latest = s;
+        });
+        if (!latest) {
+          // rien de neuf : le VPS n'a pas encore repondu, on continue d'attendre
+          if (Date.now() - scanAt > 5 * 60000) {
+            scanDone('pas de reponse du VPS — recherche du telephone seulement');
+            return;
+          }
+          scanTimer = setTimeout(scanPoll, 2500);
+          return;
+        }
+        applyScan(latest);
+      })
+      .catch(function () {
+        if (Date.now() - scanAt < 5 * 60000) scanTimer = setTimeout(scanPoll, 4000);
+        else scanDone('ntfy injoignable — réessaie plus tard');
+      });
+  }
+
+  function applyScan(s) {
+    if (s.vps === 'run') scanStep('vps', 'run', 'VPS · collecte');
+    else if (s.vpsDone === 'echec') scanStep('vps', 'ko', 'VPS · échec');
+    else if (s.lastRun) scanStep('vps', 'ok', 'VPS · ' + (s.lastRun.kept || 0) + ' retenues');
+
+    var j = s.job;
+    var pcFini = true;
+    if (!j) {
+      scanStep('pc', s.pc && s.pc.alive ? 'ok' : 'ko', s.pc && s.pc.alive ? 'PC · en ligne' : 'PC · éteint');
+    } else if (j.pc === 'pending') {
+      scanStep('pc', 'run', 'PC · demandé'); pcFini = false;
+    } else if (j.pc === 'taken') {
+      scanStep('pc', 'run', 'PC · en cours'); pcFini = false;
+    } else if (j.pc === 'done') {
+      scanStep('pc', 'ok', 'PC · ' + (s.pc && s.pc.ads ? s.pc.ads : 0) + ' annonces');
+    } else {
+      scanStep('pc', 'ko', 'PC · échec');
+    }
+
+    if (s.vps !== 'run' && pcFini) {
+      if (s.build && scanBuild && s.build !== scanBuild) {
+        scanSay('terminé — mise à jour de la page…');
+        scanReload();
+        return;
+      }
+      scanDone('terminé — la page se met à jour dans une minute');
+      return;
+    }
+    if (Date.now() - scanAt > 5 * 60000) {
+      scanDone('le PC ne répond pas — résultats VPS seulement');
+      return;
+    }
+    scanTimer = setTimeout(scanPoll, 2500);
+  }
+
+  function startScan() {
+    if (scanBusy) return;
+    scanBusy = true;
+    scanAt = Date.now();
+    scanSince = Math.floor((scanAt - 5000) / 1000);
+    var mb = document.querySelector('meta[name="veille-build"]');
+    scanBuild = mb ? mb.getAttribute('content') : '';
+    if (scanBtn) scanBtn.disabled = true;
+    scanStep('vps', 'run', 'VPS · lancement');
+    scanStep('pc', 'wait', 'PC · LeBonCoin + Jinka');
+    scanStep('tel', 'run', 'Téléphone · recherche');
+    scanSay('lancement de la recherche complète…');
+
+    if (LIVE && LIVE.zones && LIVE.zones.length) refreshLive(true);
+    else scanStep('tel', 'ko', 'Téléphone · indisponible');
+
+    if (!SCAN || !SCAN.ntfy || !SCAN.topic) {
+      scanStep('vps', 'ko', 'VPS · non configuré');
+      scanStep('pc', 'ko', 'PC · non configuré');
+      scanDone('VPS non configuré — recherche du téléphone seulement');
+      return;
+    }
+    fetch(SCAN.ntfy + '/' + SCAN.topic, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'content-type': 'text/plain' },
+      body: 'scan',
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('ntfy ' + r.status);
+        scanSay('collecte lancée — résultats dans 1 à 3 min');
+        scanTimer = setTimeout(scanPoll, 1500);
+      })
+      .catch(function () {
+        scanStep('vps', 'ko', 'VPS · injoignable');
+        scanStep('pc', 'ko', 'PC · inconnu');
+        scanDone('VPS injoignable — recherche du téléphone seulement');
+      });
+  }
+  if (scanBtn) scanBtn.addEventListener('click', startScan);
+
   var liveBtn = document.getElementById('live-refresh');
   if (liveBtn) liveBtn.addEventListener('click', function () { refreshLive(true); syncRemote(); });
   if (LIVE && LIVE.zones && LIVE.zones.length) {
@@ -3033,7 +3611,7 @@ function mergeState(local, distant) {
   var BUILD = metaBuild ? metaBuild.getAttribute('content') : '';
   if (BUILD) {
     var checkBuild = function () {
-      if (document.hidden) return;
+      if (document.hidden || scanBusy) return;
       fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (txt) {
@@ -3069,5 +3647,5 @@ function mergeState(local, distant) {
 })();
 </script>
 <div style="text-align:center;color:#4d5666;font-size:11px;padding:22px 0 8px">
-       version publiee le 04/12/2026 12:54:11 · adresse fixe, lisible PC eteint
+       version publiee le 04/12/2026 13:04:17 · adresse fixe, lisible PC eteint
      </div></body></html>
