@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-04T14:33:11.662Z",
+  "ranAt": "2026-12-04T14:56:53.768Z",
   "total": 466,
   "kept": 72,
-  "matches": 10,
-  "maybes": 54,
+  "matches": 2,
+  "maybes": 50,
   "rejected": [
     {
       "id": "bc-netty-company57316ytq-appt-2222",
@@ -10020,45 +10020,6 @@
       ]
     },
     {
-      "id": "bc-hektor-brevilleimmo92-7923",
-      "subject": "Boulogne, av Gal Galliéni, bel appartement lumineux avec vue",
-      "url": "https://www.bienici.com/annonce/location/boulogne-billancourt/appartement/1piece/hektor-brevilleimmo92-7923",
-      "price": 810,
-      "city": "Boulogne-Billancourt",
-      "zip": "92100",
-      "zone": "Paris 15e et proche",
-      "rooms": 1,
-      "bedrooms": null,
-      "surface": 17,
-      "dpe": "E",
-      "ges": "E",
-      "dpeValue": 284,
-      "gesValue": 36,
-      "publishedAt": "2026-11-20T10:33:01.612Z",
-      "image": "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-b.jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-b.jpg",
-      "nbImages": 4,
-      "images": [
-        "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-b.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-c.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-a.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/hektor-brevilleimmo92-7923_brevilleimmobilier.staticlbi.com_original_images_biens_4_b0c7ae2316c7e8214fd659e4bc8a0dea_3771-04-19299512-d.jpg?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.833881686929736,
-      "lon": 2.242980817867316,
-      "kind": "logement-entier",
-      "description": "Boulogne, av Gal Galliéni, bel appartement lumineux avec vue dégagée au 6eme étage avec ascenseur. Entrée, pièce principale, cuisine séparée et aménagée avec fenêtre, salle d'eau avec wc. Chauffage collectif et eau chaude individuelle. Proche toutes commodités. Libre début décembre.",
-      "agency": "agence",
-      "charges": 60,
-      "source": "bienici",
-      "rejectedBecause": [
-        "1 pièces < 3",
-        "17 m² < 35",
-        "DPE E : sous le minimum D",
-        "GES E : sous le minimum D"
-      ]
-    },
-    {
       "id": "bc-gedeon-34241359",
       "subject": "Studio rénové et lumineux de 19 m² – Boulogne-Billancourt",
       "url": "https://www.bienici.com/annonce/location/boulogne-billancourt/appartement/1piece/gedeon-34241359",
@@ -11228,6 +11189,47 @@
       "rejectedBecause": [
         "2 pièces < 3",
         "1 ch. < 2"
+      ]
+    },
+    {
+      "id": "bc-hektor-brevilleimmo92-12107",
+      "subject": "MEUDON, Place Stalingrad, 2 pièces de 31m2  calme et lumineu",
+      "url": "https://www.bienici.com/annonce/location/meudon/appartement/2pieces/hektor-brevilleimmo92-12107",
+      "price": 905,
+      "city": "Meudon",
+      "zip": "92190",
+      "zone": "Paris 15e et proche",
+      "rooms": 2,
+      "bedrooms": 1,
+      "surface": 31,
+      "dpe": "E",
+      "ges": "D",
+      "dpeValue": 295,
+      "gesValue": 44,
+      "publishedAt": "2026-11-18T16:26:23.702Z",
+      "image": "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_9a24c0f6dcf47e1ff987991351e29b4d.png?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_9a24c0f6dcf47e1ff987991351e29b4d.png",
+      "nbImages": 6,
+      "images": [
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_9a24c0f6dcf47e1ff987991351e29b4d.png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_c3f41cfff23c2b93ee5aa2ee68e3393a.png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_60e012a8da97f3b2ed35026864d5e95e.png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_9d10afc89f6282cac7e227c722d2f136.png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_d2e00b1efde2da3ba08f48785bb9cc4c.png?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/hektor-brevilleimmo92-12107_brevilleimmobilier.staticlbi.com_original_images_biens_4_62020caa3d69aafaac2745e4926a141c_photo_66bf1290137eb8777be6dc0a600bdd06.png?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.81530482134817,
+      "lon": 2.2347895445431756,
+      "kind": "logement-entier",
+      "description": "MEUDON, Place Stalingrad, 2 pièces de 31m2 calme et lumineux en bon état, au 4eme étage avec ascenseur. Salon, cuisine, chambre, salle de bains, wc séparés. Commerces au pied de l'immeuble. Train pour Montparnasse à 5 min à pied. Tram T2 à 13 min à pied. Bus 169 et 389 au pied de l'immeuble. Libre immédiatement.",
+      "agency": "agence",
+      "charges": 110,
+      "source": "bienici",
+      "rejectedBecause": [
+        "2 pièces < 3",
+        "1 ch. < 2",
+        "31 m² < 35",
+        "DPE E : sous le minimum D"
       ]
     },
     {
@@ -15813,17 +15815,17 @@
       "agency": "agence",
       "charges": 70,
       "source": "bienici",
-      "score": 69,
-      "verdict": "bon",
+      "score": 56,
+      "verdict": "moyen",
       "bucket": "match",
       "flags": [],
       "travel": {
-        "pasteur": 30,
+        "pasteur": 35,
         "pasteurModes": [
           "REGIONAL_RAIL",
           "BUS"
         ],
-        "orsay": 51,
+        "orsay": 56,
         "orsayModes": [
           "TRAM",
           "BUS"
@@ -15832,7 +15834,7 @@
         "carKm": 50.7
       },
       "scored": true,
-      "seenAt": "2026-12-01T15:05:31.105Z",
+      "seenAt": "2026-12-04T14:50:34.649Z",
       "notified": true,
       "asked": false,
       "lastPresentAt": "2026-12-04T13:33:12.314Z",
@@ -15841,70 +15843,7 @@
       "ges": "F",
       "dpeValue": 385,
       "gesValue": 85,
-      "scoreV": 4,
-      "rejectedBecause": [
-        "DPE F : sous le minimum D",
-        "GES F : sous le minimum D"
-      ]
-    },
-    {
-      "id": "bc-immo-facile-61754861",
-      "subject": "Appartement Clamart 3 pièce(s) 55.14 m2",
-      "url": "https://www.bienici.com/annonce/location/clamart/appartement/3pieces/immo-facile-61754861",
-      "price": 1250,
-      "city": "Clamart",
-      "zip": "92140",
-      "zone": "Sud parisien / proche 15e",
-      "rooms": 3,
-      "bedrooms": 2,
-      "surface": 55.14,
-      "publishedAt": "2026-11-17T18:16:45.162Z",
-      "image": "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01",
-      "nbImages": 5,
-      "images": [
-        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861b.jpg_DATEMAJ_17_11_2026-18_14_03?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861c.jpg_DATEMAJ_17_11_2026-18_14_06?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861d.jpg_DATEMAJ_17_11_2026-18_22_51?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861e.jpg_DATEMAJ_17_11_2026-18_22_52?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.80456528772549,
-      "lon": 2.268111252236975,
-      "kind": "logement-entier",
-      "description": "Envoyer vos coordonnées, via se loger ! RDV EN LIGNE !!!!! Au 4eme étage sans ASC. Un 3P comprenant : entrée, séjour, cuisine séparée, deux chambres, une salle d'eau et un WC. Visite demain fin de journée Assurance loyer impayé ! envoyer un formulaire de contact pour recevoir votre réservation de visite.",
-      "agency": "agence",
-      "charges": 90,
-      "source": "bienici",
-      "score": 68,
-      "verdict": "bon",
-      "bucket": "maybe",
-      "flags": [
-        "1250 € : 50 € au-dessus du plafond"
-      ],
-      "travel": {
-        "pasteur": 30,
-        "pasteurModes": [
-          "BUS",
-          "REGIONAL_RAIL"
-        ],
-        "orsay": 49,
-        "orsayModes": [
-          "BUS"
-        ],
-        "carEtrechy": 48,
-        "carKm": 48.9
-      },
-      "scored": true,
-      "seenAt": "2026-12-01T15:05:31.155Z",
-      "notified": false,
-      "asked": true,
-      "lastPresentAt": "2026-12-03T18:12:03.066Z",
-      "dpe": "F",
-      "ges": "F",
-      "dpeValue": 419,
-      "gesValue": 92,
-      "scoreV": 4,
+      "scoreV": 5,
       "rejectedBecause": [
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
@@ -15942,17 +15881,18 @@
       "agency": "agence",
       "charges": null,
       "source": "bienici",
-      "score": 56,
+      "score": 54,
       "verdict": "moyen",
       "bucket": "maybe",
       "flags": [
-        "1300 € : 100 € au-dessus du plafond"
+        "1300 € : 100 € au-dessus du plafond",
+        "Pasteur 56 min (limite 50)",
+        "note 54/100 sous le seuil 55"
       ],
       "travel": {
-        "pasteur": 49,
+        "pasteur": 56,
         "pasteurModes": [
           "REGIONAL_RAIL",
-          "SUBWAY",
           "BUS"
         ],
         "orsay": 22,
@@ -15963,7 +15903,7 @@
         "carKm": 35.6
       },
       "scored": true,
-      "seenAt": "2026-12-01T15:05:31.175Z",
+      "seenAt": "2026-12-04T14:55:35.019Z",
       "notified": false,
       "asked": true,
       "lastPresentAt": "2026-12-04T13:00:11.053Z",
@@ -15971,7 +15911,7 @@
       "ges": "E",
       "dpeValue": 248,
       "gesValue": 54,
-      "scoreV": 4,
+      "scoreV": 5,
       "rejectedBecause": [
         "DPE E : sous le minimum D",
         "GES E : sous le minimum D"
@@ -16009,22 +15949,22 @@
       "agency": "agence",
       "charges": 65,
       "source": "bienici",
-      "score": 52,
+      "score": 51,
       "verdict": "moyen",
       "bucket": "maybe",
       "flags": [
         "1300 € : 100 € au-dessus du plafond",
-        "Pasteur 55 min (limite 50)",
-        "note 52/100 sous le seuil 55"
+        "Pasteur 68 min (limite 50)",
+        "note 51/100 sous le seuil 55"
       ],
       "travel": {
-        "pasteur": 55,
+        "pasteur": 68,
         "pasteurModes": [
           "BUS",
           "REGIONAL_RAIL",
           "SUBWAY"
         ],
-        "orsay": 44,
+        "orsay": 46,
         "orsayModes": [
           "BUS"
         ],
@@ -16032,7 +15972,7 @@
         "carKm": 32.4
       },
       "scored": true,
-      "seenAt": "2026-12-01T15:05:31.106Z",
+      "seenAt": "2026-12-04T14:50:58.722Z",
       "notified": false,
       "asked": true,
       "lastPresentAt": "2026-12-04T13:33:12.314Z",
@@ -16041,7 +15981,71 @@
       "ges": "F",
       "dpeValue": 401,
       "gesValue": 88,
-      "scoreV": 4,
+      "scoreV": 5,
+      "rejectedBecause": [
+        "DPE F : sous le minimum D",
+        "GES F : sous le minimum D"
+      ]
+    },
+    {
+      "id": "bc-immo-facile-61754861",
+      "subject": "Appartement Clamart 3 pièce(s) 55.14 m2",
+      "url": "https://www.bienici.com/annonce/location/clamart/appartement/3pieces/immo-facile-61754861",
+      "price": 1250,
+      "city": "Clamart",
+      "zip": "92140",
+      "zone": "Sud parisien / proche 15e",
+      "rooms": 3,
+      "bedrooms": 2,
+      "surface": 55.14,
+      "publishedAt": "2026-11-17T18:16:45.162Z",
+      "image": "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01?width=400&height=300&fit=cover",
+      "imageLarge": "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01",
+      "nbImages": 5,
+      "images": [
+        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861a.jpg_DATEMAJ_17_11_2026-18_14_01?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861b.jpg_DATEMAJ_17_11_2026-18_14_03?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861c.jpg_DATEMAJ_17_11_2026-18_14_06?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861d.jpg_DATEMAJ_17_11_2026-18_22_51?width=520&height=390&fit=cover",
+        "https://file.bienici.com/photo/immo-facile-61754861_media.immo-facile.com_office13_riveouestimmobilier_catalog_images_pr_p_6_1_7_5_4_8_6_1_61754861e.jpg_DATEMAJ_17_11_2026-18_22_52?width=520&height=390&fit=cover"
+      ],
+      "lat": 48.80456528772549,
+      "lon": 2.268111252236975,
+      "kind": "logement-entier",
+      "description": "Envoyer vos coordonnées, via se loger ! RDV EN LIGNE !!!!! Au 4eme étage sans ASC. Un 3P comprenant : entrée, séjour, cuisine séparée, deux chambres, une salle d'eau et un WC. Visite demain fin de journée Assurance loyer impayé ! envoyer un formulaire de contact pour recevoir votre réservation de visite.",
+      "agency": "agence",
+      "charges": 90,
+      "source": "bienici",
+      "score": 44,
+      "verdict": "faible",
+      "bucket": "maybe",
+      "flags": [
+        "1250 € : 50 € au-dessus du plafond",
+        "note 44/100 sous le seuil 55"
+      ],
+      "travel": {
+        "pasteur": 39,
+        "pasteurModes": [
+          "BUS",
+          "REGIONAL_RAIL"
+        ],
+        "orsay": 59,
+        "orsayModes": [
+          "BUS"
+        ],
+        "carEtrechy": 48,
+        "carKm": 48.9
+      },
+      "scored": true,
+      "seenAt": "2026-12-04T14:54:29.009Z",
+      "notified": false,
+      "asked": true,
+      "lastPresentAt": "2026-12-03T18:12:03.066Z",
+      "dpe": "F",
+      "ges": "F",
+      "dpeValue": 419,
+      "gesValue": 92,
+      "scoreV": 5,
       "rejectedBecause": [
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
