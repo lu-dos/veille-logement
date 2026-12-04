@@ -22,7 +22,7 @@ const STATE = path.join(ROOT, '.state');
 const SCAN = path.join(STATE, 'scan');
 const JOB = path.join(SCAN, 'job.json');
 const PC_ADS = path.join(STATE, 'pc-ads.json');
-const PORT = Number(process.env.SCAN_PORT || 8799);
+const PORT = Number(process.env.SCAN_PORT || 8798);
 
 const CFG = JSON.parse(readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 const NTFY = String(CFG.scan?.ntfy || 'https://ntfy.sh').replace(/\/+$/, '');

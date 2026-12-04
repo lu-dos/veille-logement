@@ -92,7 +92,7 @@
   "scan": {
     "ntfy": "https://ntfy.sh",
     "topic": "coloc-scan-9f2b7c41d8e35a6b0c7d1e42",
-    "pcBase": "http://10.200.114.203:8799",
+    "pcBase": "http://10.200.114.203:8798",
     "pcMaxAgeMin": 720,
     "_note": "Bouton 'Tout chercher'. La page publie le mot 'scan' sur ce topic ntfy (public, jeton aleatoire) : le VPS l'ecoute et lance sa collecte. Le PC vient chercher son job sur le NetBird (pcBase), collecte LeBonCoin + Jinka, et renvoie les annonces au VPS. Le VPS republie des etats sur le meme topic pour que la page suive l'avancement."
   },
