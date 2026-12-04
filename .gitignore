@@ -9,3 +9,5 @@ rapport.html
 .state/signature.txt
 .state/pap-group.txt
 .state/citya-cache.json
+.state/scan/
+.state/pc-ads.json
