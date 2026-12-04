@@ -158,5 +158,53 @@
  "Viroflay_78220": {
   "id": "-30294",
   "nom": "Viroflay"
+ },
+ "Sceaux_92330": {
+  "id": "-28069",
+  "nom": "Sceaux"
+ },
+ "Fontenay-aux-Roses_92260": {
+  "id": "-37021",
+  "nom": "Fontenay-aux-Roses"
+ },
+ "L'Hay-les-Roses_94240": {
+  "id": "-79593",
+  "nom": "L'Haÿ-les-Roses"
+ },
+ "Chatenay-Malabry_92290": {
+  "id": "-33914",
+  "nom": "Châtenay-Malabry"
+ },
+ "Le Plessis-Robinson_92350": {
+  "id": "-27694",
+  "nom": "Le Plessis-Robinson"
+ },
+ "Champlan_91160": {
+  "id": "-453818",
+  "nom": "Champlan"
+ },
+ "Les Loges-en-Josas_78350": {
+  "id": "-27631",
+  "nom": "Les Loges-en-Josas"
+ },
+ "Rungis_94150": {
+  "id": "-34684",
+  "nom": "Rungis"
+ },
+ "Orly_94310": {
+  "id": "-55582",
+  "nom": "Orly"
+ },
+ "Thiais_94320": {
+  "id": "-104767",
+  "nom": "Thiais"
+ },
+ "Villeneuve-le-Roi_94290": {
+  "id": "-102242",
+  "nom": "Villeneuve-le-Roi"
+ },
+ "Juvisy-sur-Orge_91260": {
+  "id": "-109434",
+  "nom": "Juvisy-sur-Orge"
  }
 }
