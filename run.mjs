@@ -342,7 +342,9 @@ async function run() {
   // Version du bareme : a incrementer des qu'un critere de notation change.
   // Sans elle, les annonces deja notees gardent leurs anciens doutes et leur
   // ancien seau, et le nouveau critere ne s'applique qu'aux nouvelles.
-  const SCORE_VERSION = 4;
+  // 5 : temps de trajet recalculés sans OUIGO/TGV et avec 5 min de marge par
+  // correspondance (le 4 laissait passer un billet Juvisy -> Massy à 18 min).
+  const SCORE_VERSION = 5;
   const keptIds = new Set(kept.map((a) => a.id));
   // Les annonces deja en memoire mais notees avec un ancien bareme repassent
   // aussi : sinon un tour de collecte qui ne ramene qu'une source laisse les
