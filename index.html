@@ -179,7 +179,7 @@
 </style></head>
 <body><div class="wrap">
 <h1>Coloc hunter</h1>
-<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 04/12/2026 13:04:17 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
+<div class="sub">Logements entiers uniquement (2 chambres min, 1 200 € max, DPE et GES D minimum) · maj 04/12/2026 13:09:37 · <b>la page se met à jour toute seule</b> (collecte toutes les 3 min)</div>
 
 <div class="scanbar">
   <button id="scan-all">Tout chercher</button>
@@ -1593,7 +1593,7 @@
           </div>
           
           <div class="when">
-            publiée il y a 7 j
+            publiée il y a 8 j
             <a class="srcbadge s-jinka" href="https://www.jinka.fr/ad/656a35fd-e429-44bd-a1b0-11ec405245d3" target="_blank" rel="noopener">Jinka</a>
           </div>
         </div>
@@ -3463,8 +3463,7 @@ function mergeState(local, distant) {
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (txt) {
         var latest = null;
-        String(txt || '').split('
-').forEach(function (line) {
+        String(txt || '').split('\n').forEach(function (line) {
           if (!line) return;
           var m;
           try { m = JSON.parse(line); } catch (e) { return; }
@@ -3647,5 +3646,5 @@ function mergeState(local, distant) {
 })();
 </script>
 <div style="text-align:center;color:#4d5666;font-size:11px;padding:22px 0 8px">
-       version publiee le 04/12/2026 13:04:17 · adresse fixe, lisible PC eteint
+       version publiee le 04/12/2026 13:09:37 · adresse fixe, lisible PC eteint
      </div></body></html>
