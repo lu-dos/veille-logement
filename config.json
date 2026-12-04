@@ -114,7 +114,10 @@
         "Bourg-la-Reine_92340",
         "Cachan_94230",
         "Arcueil_94110",
-        "Gentilly_94250"
+        "Gentilly_94250",
+        "Sceaux_92330",
+        "Fontenay-aux-Roses_92260",
+        "L'Hay-les-Roses_94240"
       ]
     },
     {
@@ -130,7 +133,9 @@
         "Le Kremlin-Bicetre_94270",
         "Villejuif_94800",
         "Issy-les-Moulineaux_92130",
-        "Paris_75014"
+        "Paris_75014",
+        "Chatenay-Malabry_92290",
+        "Le Plessis-Robinson_92350"
       ]
     },
     {
@@ -146,7 +151,9 @@
         "Verrieres-le-Buisson_91370",
         "Wissous_91320",
         "Fresnes_94260",
-        "Jouy-en-Josas_78350"
+        "Jouy-en-Josas_78350",
+        "Champlan_91160",
+        "Les Loges-en-Josas_78350"
       ]
     },
     {
@@ -163,6 +170,17 @@
         "Saint-Cloud_92210",
         "Garches_92380",
         "Viroflay_78220"
+      ]
+    },
+    {
+      "name": "Sud-est / Orly (RER C)",
+      "maxPages": 2,
+      "locations": [
+        "Rungis_94150",
+        "Orly_94310",
+        "Thiais_94320",
+        "Villeneuve-le-Roi_94290",
+        "Juvisy-sur-Orge_91260"
       ]
     }
   ]
