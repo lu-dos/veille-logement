@@ -16,14 +16,13 @@ import { collectJinka } from './lib/jinka.mjs';
 
 const ROOT = import.meta.dirname;
 const CFG = JSON.parse(await readFile(path.join(ROOT, 'config.json'), 'utf8'));
-const BASE = String(CFG.scan?.base || '').replace(/\/$/, '');
-const PATH = String(CFG.scan?.path || '');
-const URL = BASE + PATH;
+const BASE = String(CFG.scan?.pcBase || '').replace(/\/$/, '');
+const URL = BASE;
 const STATE = path.join(ROOT, '.cache');
 const LOG = path.join(STATE, 'pc-agent.log');
 const LOCK = path.join(STATE, 'pc-agent.lock');
 
-if (!BASE || !PATH) process.exit(0);
+if (!BASE) process.exit(0);
 
 async function log(...args) {
   const line = `${new Date().toISOString()} ${args.join(' ')}`;
@@ -82,7 +81,7 @@ async function main() {
 
     // LeBonCoin : la seule source que le VPS ne peut pas voir (DataDome sur son IP).
     try {
-      const tab = await openTab();
+      const tab = await openTab('about:blank', { background: true });
       try {
         const l = await collect(tab, CFG.zones, (...a) => log('[lbc]', ...a));
         ads.push(...l);

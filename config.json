@@ -90,10 +90,11 @@
     }
   },
   "scan": {
-    "base": "https://rakazo.mymcps.duckdns.org",
-    "path": "/scan/7f3c1a9e5b2d4c6f8a0e1b3d5c7f9a2e",
-    "pcMaxAgeMin": 12,
-    "_note": "Bouton 'Tout chercher' de la page publiee : le VPS collecte tout de suite et depose un job que le PC vient prendre (LeBonCoin + Jinka). Le jeton est dans l'URL : il ne donne acces qu'au declenchement et au statut, jamais aux donnees."
+    "ntfy": "https://ntfy.sh",
+    "topic": "coloc-scan-9f2b7c41d8e35a6b0c7d1e42",
+    "pcBase": "http://10.200.114.203:8799",
+    "pcMaxAgeMin": 720,
+    "_note": "Bouton 'Tout chercher'. La page publie le mot 'scan' sur ce topic ntfy (public, jeton aleatoire) : le VPS l'ecoute et lance sa collecte. Le PC vient chercher son job sur le NetBird (pcBase), collecte LeBonCoin + Jinka, et renvoie les annonces au VPS. Le VPS republie des etats sur le meme topic pour que la page suive l'avancement."
   },
   "options": {
     "keepAwake": true,

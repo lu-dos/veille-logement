@@ -1,19 +1,19 @@
-// Petit service du bouton « Tout chercher » (VPS, 127.0.0.1:8799).
+// Service du bouton « Tout chercher » (VPS).
 //
-// La page publiee est statique : elle ne peut pas lancer une collecte elle-meme.
-// Ce service est son seul point d'entree :
-//   POST /scan/<jeton>/start      -> lance la collecte VPS tout de suite
-//   GET  /scan/<jeton>/status     -> etat (collecte VPS, job PC, version publiee)
-//   GET  /scan/<jeton>/pc-next    -> le PC vient prendre le job en attente
-//   POST /scan/<jeton>/pc-result  -> le PC rend ses annonces (LeBonCoin + Jinka)
-//   POST /scan/<jeton>/pc-status  -> le PC signale un echec
-//   GET  /scan/<jeton>/pc-alive   -> le PC dit qu'il est la (aucune ecriture)
+// La page publiee est statique et le VPS n'expose aucun port public : le clic
+// passe donc par ntfy.sh (deja utilise pour les notifications), et le PC vient
+// chercher son job sur le reseau NetBird.
 //
-// Le jeton est dans l'URL : il ne donne acces qu'au declenchement et au statut,
-// jamais aux annonces. Un declenchement est ignore s'il y en a deja un en cours.
+//   telephone / PC  --POST ntfy.sh/<topic> "scan"-->  ce service (SSE)
+//   ce service      --> ci/vps-run.sh --force (collecte VPS immediate)
+//   PC (NetBird)    --GET  /pc-next-->  LeBonCoin + Jinka  --POST /pc-result-->
+//   ce service      --POST ntfy.sh/<topic> {"type":"status"}-->  la page se met a jour
+//
+// Aucune donnee ne transite par ntfy : uniquement des etats (VPS en cours,
+// PC en attente, nombre d'annonces). Les annonces restent sur le VPS.
 import http from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 
@@ -23,114 +23,164 @@ const SCAN = path.join(STATE, 'scan');
 const JOB = path.join(SCAN, 'job.json');
 const PC_ADS = path.join(STATE, 'pc-ads.json');
 const PORT = Number(process.env.SCAN_PORT || 8799);
-const COOLDOWN_MS = 40 * 1000;
-const JOB_TTL_MS = 15 * 60 * 1000;
 
 const CFG = JSON.parse(readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
-const TOKEN = process.env.SCAN_TOKEN || String(CFG.scan?.path || '').split('/').filter(Boolean).pop();
-if (!TOKEN) {
-  console.error('jeton absent (config.scan.path)');
+const NTFY = String(CFG.scan?.ntfy || 'https://ntfy.sh').replace(/\/+$/, '');
+const TOPIC = String(CFG.scan?.topic || '');
+if (!TOPIC) {
+  console.error('config.scan.topic absent');
   process.exit(1);
 }
-const PREFIX = '/scan/' + TOKEN;
+const PUB = `${NTFY}/${TOPIC}`;
+const COOLDOWN_MS = 25 * 1000;
+const JOB_TTL_MS = 15 * 60 * 1000;
 
 let pcAliveAt = 0;
 let lastStart = 0;
 let vpsChild = null;
-
-const json = (res, code, obj) => {
-  const body = JSON.stringify(obj);
-  res.writeHead(code, {
-    'content-type': 'application/json; charset=utf-8',
-    'access-control-allow-origin': '*',
-    'cache-control': 'no-store',
-    'content-length': Buffer.byteLength(body),
-  });
-  res.end(body);
-};
+let vpsRunningSince = 0;
 
 const readJson = async (file, fallback = null) => {
   try { return JSON.parse(await readFile(file, 'utf8')); } catch { return fallback; }
 };
 
+// Etat publie vers la page (jamais les annonces).
+async function status(extra = {}) {
+  const job = await readJson(JOB, null);
+  const last = await readJson(path.join(STATE, 'last-run.json'), null);
+  const pc = await readJson(PC_ADS, null);
+  let build = '';
+  try { build = readFileSync(path.join(ROOT, 'build.txt'), 'utf8').trim(); } catch {}
+  const running = !!(vpsChild && vpsChild.exitCode === null);
+  return {
+    type: 'status',
+    at: new Date().toISOString(),
+    vps: running ? 'run' : 'idle',
+    lastRun: last ? { ranAt: last.ranAt, total: last.total, kept: last.kept, matches: last.matches, maybes: last.maybes } : null,
+    pc: {
+      alive: pcAliveAt > 0 && Date.now() - pcAliveAt < 3 * 60 * 1000,
+      ads: pc?.ads?.length || 0,
+      at: pc?.at || null,
+      sources: pc?.sources || [],
+    },
+    job: job && Date.now() - new Date(job.at).getTime() < JOB_TTL_MS ? { id: job.id, at: job.at, pc: job.pc } : null,
+    build,
+    ...extra,
+  };
+}
+
+async function publish(obj) {
+  try {
+    await fetch(PUB, {
+      method: 'POST',
+      headers: { title: 'status', tags: 'mag' },
+      body: JSON.stringify(obj),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (e) {
+    console.error(new Date().toISOString(), 'ntfy injoignable:', e.message);
+  }
+}
+
 function runVps() {
   if (vpsChild && vpsChild.exitCode === null) return false;
+  vpsRunningSince = Date.now();
   vpsChild = spawn(path.join(ROOT, 'ci', 'vps-run.sh'), ['--force'], {
     cwd: ROOT,
     detached: true,
     stdio: 'ignore',
     env: { ...process.env, PATH: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' },
   });
+  vpsChild.on('exit', (code) => {
+    console.log(new Date().toISOString(), 'collecte VPS terminee', code);
+    status({ vpsDone: code === 0 ? 'ok' : 'echec' }).then(publish);
+  });
   vpsChild.unref();
   return true;
 }
 
-function buildId() {
-  try { return readFileSync(path.join(ROOT, 'build.txt'), 'utf8').trim(); } catch { return ''; }
+async function handleScan(source) {
+  const now = Date.now();
+  const job = await readJson(JOB, null);
+  if (now - lastStart < COOLDOWN_MS) {
+    console.log(new Date().toISOString(), 'scan ignore (anti-rebond)', source);
+    return;
+  }
+  lastStart = now;
+  const fresh = { id: now.toString(36), at: new Date(now).toISOString(), pc: 'pending' };
+  await mkdir(SCAN, { recursive: true });
+  await writeFile(JOB, JSON.stringify(fresh));
+  const started = runVps();
+  console.log(new Date().toISOString(), 'scan', source, fresh.id, started ? 'run lance' : 'run deja en cours');
+  await publish(await status({ started }));
 }
 
-async function status() {
-  const job = await readJson(JOB, null);
-  const last = await readJson(path.join(STATE, 'last-run.json'), null);
-  const pc = await readJson(PC_ADS, null);
-  return {
-    now: new Date().toISOString(),
-    job: job && Date.now() - new Date(job.at).getTime() < JOB_TTL_MS ? job : null,
-    vpsRunning: !!(vpsChild && vpsChild.exitCode === null),
-    lastRun: last ? { ranAt: last.ranAt, total: last.total, kept: last.kept, matches: last.matches, maybes: last.maybes } : null,
-    pc: {
-      alive: pcAliveAt > 0 && Date.now() - pcAliveAt < 3 * 60 * 1000,
-      aliveAt: pcAliveAt ? new Date(pcAliveAt).toISOString() : null,
-      ads: pc?.ads?.length || 0,
-      at: pc?.at || null,
-      sources: pc?.sources || [],
-    },
-    build: buildId(),
-  };
+// Abonnement SSE a ntfy : c'est le seul canal public, et il ne transporte que
+// le mot "scan". Toute panne reseau est retentee toutes les 3 s.
+async function ntfyLoop() {
+  for (;;) {
+    try {
+      const r = await fetch(`${PUB}/sse`, { headers: { accept: 'text/event-stream' } });
+      if (!r.ok || !r.body) throw new Error(`sse ${r.status}`);
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i).replace(/\r$/, '');
+          buf = buf.slice(i + 1);
+          if (!line.startsWith('data:')) continue;
+          let m;
+          try { m = JSON.parse(line.slice(5).trim()); } catch { continue; }
+          if (m.event !== 'message' || !m.message) continue;
+          if (String(m.title || '').toLowerCase() === 'status') continue;
+          if (String(m.message).trim().toLowerCase() !== 'scan') continue;
+          handleScan('ntfy');
+        }
+      }
+    } catch (e) {
+      console.error(new Date().toISOString(), 'sse:', e.message);
+    }
+    await new Promise((r) => setTimeout(r, 3000));
+  }
 }
+
+// --- API NetBird, pour le PC uniquement -------------------------------------
+const json = (res, code, obj) => {
+  const body = JSON.stringify(obj);
+  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+  res.end(body);
+};
+
+const netbird = (req) => {
+  const ip = String(req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  return ip.startsWith('10.200.') || ip === '127.0.0.1' || ip === '::1';
+};
 
 const server = http.createServer(async (req, res) => {
+  if (!netbird(req)) return json(res, 403, { error: 'reseau NetBird uniquement' });
   const url = new URL(req.url, 'http://x');
-  if (!url.pathname.startsWith(PREFIX + '/')) return json(res, 404, { error: 'not found' });
-  const action = url.pathname.slice(PREFIX.length + 1);
-
+  const action = url.pathname.replace(/^\/+|\/+$/g, '');
   try {
     if (action === 'pc-alive') {
       pcAliveAt = Date.now();
       return json(res, 200, { ok: true });
     }
     if (action === 'status') return json(res, 200, await status());
-
-    if (action === 'start' && req.method === 'POST') {
-      const now = Date.now();
-      const job = await readJson(JOB, null);
-      if (job && job.pc === 'pending' && now - new Date(job.at).getTime() < JOB_TTL_MS) {
-        return json(res, 200, { id: job.id, at: job.at, reused: true });
-      }
-      if (now - lastStart < COOLDOWN_MS) {
-        return json(res, 200, { id: job?.id || null, at: job?.at || null, throttled: true });
-      }
-      lastStart = now;
-      const fresh = { id: now.toString(36), at: new Date(now).toISOString(), pc: 'pending' };
-      await mkdir(SCAN, { recursive: true });
-      await writeFile(JOB, JSON.stringify(fresh));
-      const started = runVps();
-      console.log(new Date().toISOString(), 'start', fresh.id, started ? 'run lance' : 'run deja en cours');
-      return json(res, 200, { ...fresh, started });
-    }
-
     if (action === 'pc-next') {
       const job = await readJson(JOB, null);
-      if (!job || job.pc !== 'pending' || Date.now() - new Date(job.at).getTime() > JOB_TTL_MS) {
-        return json(res, 204, {});
-      }
+      if (!job || job.pc !== 'pending' || Date.now() - new Date(job.at).getTime() > JOB_TTL_MS) return json(res, 204, {});
       job.pc = 'taken';
       job.takenAt = new Date().toISOString();
       await writeFile(JOB, JSON.stringify(job));
       console.log(new Date().toISOString(), 'pc-next', job.id);
+      await publish(await status());
       return json(res, 200, job);
     }
-
     if (action === 'pc-result' && req.method === 'POST') {
       let body = '';
       for await (const chunk of req) {
@@ -145,9 +195,9 @@ const server = http.createServer(async (req, res) => {
       if (job) { job.pc = 'done'; job.doneAt = new Date().toISOString(); await writeFile(JOB, JSON.stringify(job)); }
       runVps();
       console.log(new Date().toISOString(), 'pc-result', ads.length, 'annonces', (pack.sources || []).join('+'));
+      await publish(await status());
       return json(res, 200, { ok: true, ads: ads.length });
     }
-
     if (action === 'pc-status' && req.method === 'POST') {
       let body = '';
       for await (const chunk of req) body += chunk;
@@ -155,14 +205,14 @@ const server = http.createServer(async (req, res) => {
       const job = await readJson(JOB, null);
       if (job) {
         job.pc = info.ok ? 'done' : 'error';
-        job.error = info.error ? String(info.error).slice(0, 500) : null;
+        job.error = info.error ? String(info.error).slice(0, 300) : null;
         job.doneAt = new Date().toISOString();
         await writeFile(JOB, JSON.stringify(job));
       }
       console.log(new Date().toISOString(), 'pc-status', info.ok ? 'ok' : 'erreur', info.error || '');
+      await publish(await status());
       return json(res, 200, { ok: true });
     }
-
     return json(res, 404, { error: 'action inconnue' });
   } catch (e) {
     console.error(new Date().toISOString(), 'erreur', e.message);
@@ -170,4 +220,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`scan-server ${PORT} pret (${PREFIX})`));
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`scan-server ${PORT} pret · ntfy ${PUB}`);
+  ntfyLoop();
+});
