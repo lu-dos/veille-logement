@@ -385,13 +385,20 @@ async function run() {
   // ecartees, pas que la source est muette.
   const presentIds = new Set(all.map((a) => a.id));
   const horizon = Date.now() - 36 * 3600 * 1000;
+  // Le VPS ne peut joindre ni LeBonCoin (DataDome) ni Jinka (session Brave) :
+  // ces deux sources ne sont rafraichies que par le PC, quand il collecte. Avec
+  // la meme fenetre de 36 h, leurs annonces disparaissaient de la page des que
+  // le PC restait eteint deux jours, alors qu'elles etaient toujours en ligne.
+  const PC_GRACE_H = 96;
+  const pcHorizon = Date.now() - PC_GRACE_H * 3600 * 1000;
+  const pcOnly = (a) => a.source === 'leboncoin' || a.source === 'jinka' || a.source === 'les deux';
   const survivors = Object.values(store).filter(
     (a) =>
       a &&
       a.scored &&
       !presentIds.has(a.id) &&
       a.lastPresentAt &&
-      new Date(a.lastPresentAt).getTime() > horizon,
+      new Date(a.lastPresentAt).getTime() > (pcOnly(a) ? pcHorizon : horizon),
   );
   if (survivors.length) log(`  ${survivors.length} annonce(s) gardee(s) d'un tour precedent (source muette)`);
 
