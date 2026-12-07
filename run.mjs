@@ -344,7 +344,8 @@ async function run() {
   // ancien seau, et le nouveau critere ne s'applique qu'aux nouvelles.
   // 5 : temps de trajet recalculés sans OUIGO/TGV et avec 5 min de marge par
   // correspondance (le 4 laissait passer un billet Juvisy -> Massy à 18 min).
-  const SCORE_VERSION = 5;
+  // 6 : bonus meublé (+4), pour renoter les annonces déjà en mémoire.
+  const SCORE_VERSION = 6;
   const keptIds = new Set(kept.map((a) => a.id));
   // Les annonces deja en memoire mais notees avec un ancien bareme repassent
   // aussi : sinon un tour de collecte qui ne ramene qu'une source laisse les

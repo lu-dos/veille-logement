@@ -48,7 +48,8 @@
     "maybe_gap": 20,
     "max_alerts_per_run": 8,
     "max_maybe_alerts_per_run": 3,
-    "notify_maybe": true
+    "notify_maybe": true,
+    "furnished_bonus": 4
   },
   "tolerances": {
     "price_over_pct": 10,
