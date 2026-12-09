@@ -523,7 +523,9 @@ async function run() {
   // expose separement, avec leurs doutes, sans les melanger aux cartes.
   const softRejected = results
     .filter((a) => a.bucket !== 'match' && a.bucket !== 'maybe')
-    .sort((x, y) => y.score - x.score);
+    // Les plus recentes d'abord : c'est l'annonce vue aujourd'hui que l'on
+    // cherche dans cette liste, pas la mieux notee.
+    .sort((x, y) => String(y.publishedAt || '').localeCompare(String(x.publishedAt || '')) || y.score - x.score);
 
   // Signature du contenu publie : elle ne bouge que si une annonce apparait,
   // disparait ou change. Sans elle, l'horodatage du rapport suffirait a republier

@@ -18,7 +18,9 @@ const all = Object.values(store).filter((a) => a && a.scored);
 const affichables = all.filter((a) => hardFilter(a, CFG).length === 0);
 const matches = affichables.filter((a) => a.bucket === 'match').sort((x, y) => y.score - x.score);
 const maybes = affichables.filter((a) => a.bucket === 'maybe').sort((x, y) => y.score - x.score);
-const softRejected = affichables.filter((a) => a.bucket !== 'match' && a.bucket !== 'maybe').sort((x, y) => y.score - x.score);
+const softRejected = affichables
+  .filter((a) => a.bucket !== 'match' && a.bucket !== 'maybe')
+  .sort((x, y) => String(y.publishedAt || '').localeCompare(String(x.publishedAt || '')) || y.score - x.score);
 const rejected = last.rejected || [];
 
 await writeFile(
