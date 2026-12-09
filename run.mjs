@@ -517,6 +517,13 @@ async function run() {
   const visible = archived.length ? results.concat(archived) : results;
   const matches = visible.filter((a) => a.bucket === 'match');
   const maybes = visible.filter((a) => a.bucket === 'maybe');
+  // Une annonce qui passe les filtres durs mais reste sous la note n'apparaissait
+  // nulle part : ni carte, ni liste des ecartees (reservee aux filtres durs).
+  // Une annonce vue sur Jinka pouvait donc etre introuvable dans la page. On les
+  // expose separement, avec leurs doutes, sans les melanger aux cartes.
+  const softRejected = results
+    .filter((a) => a.bucket !== 'match' && a.bucket !== 'maybe')
+    .sort((x, y) => y.score - x.score);
 
   // Signature du contenu publie : elle ne bouge que si une annonce apparait,
   // disparait ou change. Sans elle, l'horodatage du rapport suffirait a republier
@@ -603,6 +610,7 @@ async function run() {
       matches,
       maybes,
       rejected,
+      softRejected,
       archived,
       ranAt: new Date(),
       // donnees embarquees : le telephone interroge Bien'ici lui-meme
