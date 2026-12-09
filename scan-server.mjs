@@ -213,6 +213,37 @@ const server = http.createServer(async (req, res) => {
       await publish(await status());
       return json(res, 200, { ok: true });
     }
+    // Annonces a verifier depuis le PC : toutes celles que la page affiche, aimees,
+    // vues, postulees ou ecartees comprises, pour les sources que seul Brave voit.
+    if (action === 'alive-list') {
+      const store = await readJson(path.join(STATE, 'store.json'), {});
+      const gone = await readJson(path.join(STATE, 'gone.json'), {});
+      const BROWSER_ONLY = new Set(['leboncoin', 'jinka', 'les deux', 'pap']);
+      const out = Object.values(store)
+        .filter((a) => a && a.scored && BROWSER_ONLY.has(a.source) && !gone[a.id])
+        .map((a) => ({ id: a.id, urls: [a.url, a.otherUrl].filter(Boolean) }));
+      return json(res, 200, out);
+    }
+    if (action === 'alive-result' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 1024 * 1024) { req.destroy(); return json(res, 413, { error: 'trop gros' }); }
+      }
+      const ids = (JSON.parse(body || '{}').gone || []).map(String);
+      const store = await readJson(path.join(STATE, 'store.json'), {});
+      const gone = await readJson(path.join(STATE, 'gone.json'), {});
+      // on n'accepte que des annonces connues : le PC ne peut pas inventer d'identifiants
+      const fresh = ids.filter((id) => store[id] && !gone[id]);
+      const at = new Date().toISOString();
+      for (const id of fresh) gone[id] = { at, via: 'pc' };
+      if (fresh.length) {
+        await writeFile(path.join(STATE, 'gone.json'), JSON.stringify(gone));
+        runVps();
+      }
+      console.log(new Date().toISOString(), 'alive-result', fresh.length, 'annonce(s) disparue(s)');
+      return json(res, 200, { ok: true, gone: fresh.length });
+    }
     return json(res, 404, { error: 'action inconnue' });
   } catch (e) {
     console.error(new Date().toISOString(), 'erreur', e.message);

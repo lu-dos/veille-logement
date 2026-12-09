@@ -11,3 +11,5 @@ rapport.html
 .state/citya-cache.json
 .state/scan/
 .state/pc-ads.json
+.state/gone.json
+.state/alive-ledger.json

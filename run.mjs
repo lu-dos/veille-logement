@@ -12,7 +12,8 @@ import { openTab, cdpAlive } from './lib/cdp.mjs';
 import { openPlaywrightTab } from './lib/pw.mjs';
 import { collect } from './lib/leboncoin.mjs';
 import { collectPap } from './lib/pap.mjs';
-import { collectCitya } from './lib/agences.mjs';
+import { collectCitya, sitemapUrls } from './lib/agences.mjs';
+import { loadGone, markGone, loadLedger, saveLedger, record, probeBienici } from './lib/alive.mjs';
 import { collectBienici } from './lib/bienici.mjs';
 import { loadCache, saveCache, geocode } from './lib/geo.mjs';
 import { hardFilter, scoreAd } from './lib/score.mjs';
@@ -239,6 +240,55 @@ async function run() {
     } else {
       log(`  annonces PC ignorees (${Math.round(ageMin / 60)} h : trop vieilles)`);
     }
+  }
+
+  // Annonces disparues : retirees de coloc-hunter, quel que soit leur etat
+  // (aimee, vue, postulee, ecartee ou sans interet). Le PC signale Leboncoin,
+  // Jinka et PAP (alive-agent.mjs) ; ici on sonde Bien'ici (API par id) et Citya
+  // (sitemap). Deux constats consecutifs avant de supprimer (voir lib/alive.mjs).
+  const gone = await loadGone(STATE_DIR);
+  {
+    const collectedIds = new Set(ads.map((a) => a?.id));
+    const ledger = await loadLedger(STATE_DIR);
+    const newlyGone = [];
+    // Bien'ici : au plus 25 sondes par tour, les moins recemment verifiees d'abord.
+    const bi = Object.values(store)
+      .filter((a) => a && a.source === 'bienici' && !gone[a.id] && !collectedIds.has(a.id))
+      .sort((x, y) => (ledger[x.id]?.checkedAt || 0) - (ledger[y.id]?.checkedAt || 0))
+      .slice(0, 25);
+    await pool(bi, 5, async (a) => {
+      const v = await probeBienici(a.id);
+      if (record(ledger, a.id, v)) newlyGone.push(a.id);
+    });
+    // Citya : une annonce absente d'un sitemap complet n'est plus en ligne.
+    const cityaAds = Object.values(store).filter((a) => a && a.source === 'citya' && !gone[a.id] && !collectedIds.has(a.id));
+    if (cityaAds.length) {
+      try {
+        const live = new Set(sitemapUrls());
+        if (live.size > 500) {
+          for (const a of cityaAds) if (record(ledger, a.id, live.has(a.url) ? 'alive' : 'gone')) newlyGone.push(a.id);
+        }
+      } catch (e) {
+        log(`  sitemap Citya indisponible, pas de verification ce tour : ${e.message}`);
+      }
+    }
+    // annonces revues dans la collecte : vivantes, on efface leurs constats
+    for (const id of collectedIds) if (ledger[id]) ledger[id].strikes = 0;
+    await saveLedger(STATE_DIR, ledger);
+    if (newlyGone.length) {
+      await markGone(STATE_DIR, newlyGone, 'vps');
+      for (const id of newlyGone) gone[id] = { at: new Date().toISOString(), via: 'vps' };
+    }
+  }
+  // Une annonce disparue ne revient pas : on la retire de la collecte, de la
+  // memoire et du suivi (le rapport ne l'affiche plus nulle part).
+  const goneIds = Object.keys(gone);
+  if (goneIds.length) {
+    const avant = ads.length;
+    ads = ads.filter((a) => a?.id && !gone[a.id]);
+    let purge = 0;
+    for (const id of goneIds) if (store[id]) { delete store[id]; purge++; }
+    if (avant !== ads.length || purge) log(`  ${purge} annonce(s) disparue(s) retiree(s) de la memoire, ${avant - ads.length} ecartee(s) de la collecte`);
   }
 
   const byId = new Map();
