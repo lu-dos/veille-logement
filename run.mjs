@@ -232,10 +232,16 @@ async function run() {
   // Le PC les depose sur le VPS, qui les garde quelques heures : les tours
   // suivants les affichent encore sans relancer Brave.
   const pcPack = await loadJson(path.join(STATE_DIR, 'pc-ads.json'), null);
+  // Annonces vues par les collecteurs du VPS a ce tour : elles sont fraiches par
+  // definition. Le paquet PC, lui, peut avoir jusqu'a pcMaxAgeMin : au-dela
+  // d'une heure, il ne prouve plus qu'une annonce est encore en ligne.
+  const vpsSightings = new Set(ads.map((a) => a?.id).filter(Boolean));
+  let pcPackFresh = false;
   if (pcPack?.ads?.length) {
     const ageMin = Math.round((Date.now() - new Date(pcPack.at).getTime()) / 60000);
     if (ageMin < (CFG.scan?.pcMaxAgeMin ?? 720)) {
       ads = ads.concat(pcPack.ads);
+      pcPackFresh = ageMin <= 60;
       log(`  ${pcPack.ads.length} annonces PC a la demande (${(pcPack.sources || []).join('+')}, il y a ${ageMin} min)`);
     } else {
       log(`  annonces PC ignorees (${Math.round(ageMin / 60)} h : trop vieilles)`);
@@ -279,6 +285,19 @@ async function run() {
       await markGone(STATE_DIR, newlyGone, 'vps');
       for (const id of newlyGone) gone[id] = { at: new Date().toISOString(), via: 'vps' };
     }
+  }
+  // Une annonce revue par sa source n'est pas disparue : l'alive-agent peut se
+  // tromper (page illisible un jour de hoquet) et une agence peut retirer puis
+  // relister la meme annonce. La collecte fraiche est une observation directe :
+  // elle leve la pierre tombale, sinon l'annonce resterait invisible pour
+  // toujours, meme apres « Tout chercher ».
+  const freshSightings = new Set(vpsSightings);
+  if (pcPackFresh) for (const a of pcPack.ads) if (a?.id) freshSightings.add(a.id);
+  const ressuscitees = [];
+  for (const id of freshSightings) if (gone[id]) { delete gone[id]; ressuscitees.push(id); }
+  if (ressuscitees.length) {
+    await writeFile(path.join(STATE_DIR, 'gone.json'), JSON.stringify(gone));
+    log(`  ${ressuscitees.length} annonce(s) de retour (revue(s) en collecte), pierre tombale levee`);
   }
   // Une annonce disparue ne revient pas : on la retire de la collecte, de la
   // memoire et du suivi (le rapport ne l'affiche plus nulle part).
