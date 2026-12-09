@@ -6,7 +6,7 @@
 // Brave du PC (LeBonCoin et Jinka) et renvoie les annonces au VPS, qui publie.
 //
 // Aucune fenetre CMD : voir pc-agent.vbs (wscript, fenetre cachee).
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -78,8 +78,12 @@ async function main() {
     if (!(await cdpAlive())) {
       await log('Brave sans CDP, lancement');
       try {
-        execFileSync('brave-cli', ['open', 'about:blank'], { stdio: 'ignore', shell: true, timeout: 90000 });
-      } catch {}
+        // chemin absolu : la tache planifiee n'a pas ~/.local/bin dans son PATH
+        const cli = path.join(process.env.USERPROFILE || 'C:/Users/Ludo', '.local', 'bin', 'brave-cli.cmd');
+        execFileSync(cli, ['open', 'about:blank'], { stdio: 'ignore', shell: true, timeout: 90000 });
+      } catch (e) {
+        await log('brave-cli:', e.message.slice(0, 200));
+      }
       await new Promise((r) => setTimeout(r, 4000));
       if (!(await cdpAlive())) throw new Error('Brave CDP injoignable sur 9222');
     }
