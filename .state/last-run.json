@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T09:30:09.604Z",
-  "total": 494,
-  "kept": 109,
+  "ranAt": "2026-12-09T09:33:14.280Z",
+  "total": 495,
+  "kept": 110,
   "matches": 1,
   "maybes": 55,
   "rejected": [
@@ -2961,46 +2961,6 @@
       "description": "CONTACT MAIL UNIQUEMENT - RUE DE LA CROIX NIVERT, au 1er étage d'un bel immeuble sans ascenseur. Beau 2 Pièces loué vide de 37,96 m2, EN PARFAIT ETAT, comprenant une entrée, un séjour, une cuisine séparée (aménagée), une chambre, une salle d'eau et un WC séparé. Chauffage et eau chaude individuels. A proximité de la station 'Boucicaut' (ligne 8). Disponible fin décembre. Loyer : 1 257 EUR charges comprises. En remplissant le formulaire de contact via l'annonce, vous recevrez un mail via CASAP pour prendre rendez-vous en ligne. DPE : 165 (C) et GES : 5 (A), estimation des coûts annuels d'énergie du logement entre 456 EUR et 616 EUR par an. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques http://www.georisques.gouv.fr'",
       "agency": "agence",
       "charges": 77,
-      "source": "bienici",
-      "rejectedBecause": [
-        "2 pièces < 3",
-        "1 ch. < 2"
-      ]
-    },
-    {
-      "id": "bc-apimo-87676445",
-      "subject": "2P - Commerce / Cambronne",
-      "url": "https://www.bienici.com/annonce/location/paris-15e/appartement/2pieces/apimo-87676445",
-      "price": 1300,
-      "city": "Paris 15e",
-      "zip": "75015",
-      "zone": "Paris 15e et proche",
-      "rooms": 2,
-      "bedrooms": 1,
-      "surface": 42.87,
-      "dpe": "C",
-      "ges": "A",
-      "dpeValue": 134,
-      "gesValue": 5,
-      "publishedAt": "2026-12-04T14:11:13.238Z",
-      "image": "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_4d0feae80358d16d45c5841c3a11fd02_a8c8ab41b8_640-original.jpg?width=400&height=300&fit=cover",
-      "imageLarge": "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_4d0feae80358d16d45c5841c3a11fd02_a8c8ab41b8_640-original.jpg",
-      "nbImages": 6,
-      "images": [
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_4d0feae80358d16d45c5841c3a11fd02_a8c8ab41b8_640-original.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_fb254b7b274e33e09c67eaf072449683_dc6dce4e2e_640-original.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_5d40fba551c54c9c267df5e2656eab77_e7f7e7b2c0_640-original.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_e9b065dcb4671da16e42956a429d3920_9c38f8257b_640-original.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_0cb30cc1e33c1c276348e7db89b46340_4a92cd237c_640-original.jpg?width=520&height=390&fit=cover",
-        "https://file.bienici.com/photo/apimo-87676445_media.apimo.pro_cache_307079054e025f7e825ba83bb769f38e_cadad1864c_640-original.jpg?width=520&height=390&fit=cover"
-      ],
-      "lat": 48.84533456796603,
-      "lon": 2.2977383243975558,
-      "kind": "logement-entier",
-      "meuble": false,
-      "description": "Deux pièces avec balcon/terrasse, refait neuf, composé d'une entrée, d'un séjour avec cuisine ouverte, d'une chambre, d'une salle de bains, de wc séparés et d'une cave. Proche commerces et transports. Disponibilité immédiate.",
-      "agency": "agence",
-      "charges": 120,
       "source": "bienici",
       "rejectedBecause": [
         "2 pièces < 3",
@@ -13471,6 +13431,45 @@
         "18 m² < 35",
         "DPE F : sous le minimum D",
         "GES F : sous le minimum D"
+      ]
+    },
+    {
+      "id": "pap-442700448",
+      "url": "https://www.pap.fr/annonces/appartement-chaville-92370-r442700448",
+      "price": 695,
+      "zip": "92370",
+      "city": "Chaville",
+      "rooms": 3,
+      "beds": "1",
+      "surf": "50",
+      "images": [
+        "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
+        "https://cdn.pap.fr/photos/pap/4b/17/4b17aaa597f8e64db52b38d54d3d230f/4-p2.webp",
+        "https://cdn.pap.fr/photos/pap/bc/7a/bc7a588c2840cc010342b4dc059378f2/b-p2.webp",
+        "https://cdn.pap.fr/photos/pap/a4/98/a4984c5e10875ed3ea11c4edaa519ed7/a-p2.webp",
+        "https://cdn.pap.fr/photos/pap/c5/1c/c51cea0439fbd4bf027edff31ea83892/c-p2.webp",
+        "https://cdn.pap.fr/photos/pap/be/c6/bec6144404368a0a9061af0d61540f77/b-p2.webp",
+        "https://cdn.pap.fr/photos/pap/89/9c/899c79efe5794c7d4ce1a271dce2f39d/8-p2.webp"
+      ],
+      "text": "695 € Chaville (92370) 3 pièces 1 chambre 50 m² Chambre disponible immédiatement dans une colocation cosy et calme de seulement 2 personnes. Appartement T3 de 50 m², récemment rénové avec prestations de qualité, situé au 2ème étage avec ascenseur...",
+      "subject": "Chambre disponible immédiatement dans une colocation cosy et calme de",
+      "surface": 50,
+      "bedrooms": 1,
+      "lat": 48.80479,
+      "lon": 2.181078,
+      "realEstateType": "appartement",
+      "owner": "particulier",
+      "publishedAt": null,
+      "body": "695 € Chaville (92370) 3 pièces 1 chambre 50 m² Chambre disponible immédiatement dans une colocation cosy et calme de seulement 2 personnes. Appartement T3 de 50 m², récemment rénové avec prestations de qualité, situé au 2ème étage avec ascenseur...",
+      "image": "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
+      "imageLarge": "https://cdn.pap.fr/photos/pap/78/d0/78d0944193ee471e2b166eab77e9cc9e/7-p2.webp",
+      "nbImages": 7,
+      "kind": "appartement",
+      "totalRent": 695,
+      "source": "pap",
+      "zone": "Paris 15e et proche",
+      "rejectedBecause": [
+        "1 ch. < 2"
       ]
     },
     {
