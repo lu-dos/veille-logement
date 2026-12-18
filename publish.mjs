@@ -177,15 +177,22 @@ export function publishLocal({ log = () => {}, changed = true, signature = '' } 
 function publishSurge({ log = () => {}, build = '' } = {}) {
   const SITE = path.join(ROOT, '.cache', 'surge-site');
   mkdirSync(SITE, { recursive: true });
+  // --surge (VPS, cron) n'a pas d'empreinte en memoire : on reprend celle du
+  // dernier run (build.txt a la racine), sinon la page de secours resterait
+  // figee sur un vieux build et le telephone ne se rechargerait jamais.
+  let version = build;
+  if (!version) {
+    try { version = readFileSync(path.join(ROOT, 'build.txt'), 'utf8').trim(); } catch {}
+  }
   writeFileSync(
     path.join(SITE, 'index.html'),
-    prepare(readFileSync(REPORT, 'utf8'), new Date().toLocaleString('fr-FR'), build),
+    prepare(readFileSync(REPORT, 'utf8'), new Date().toLocaleString('fr-FR'), version),
   );
   const tunnel = readTunnel();
   if (tunnel) writeFileSync(path.join(SITE, 'tunnel.txt'), tunnel + '\n');
   const state = readUserState();
   if (state != null) writeFileSync(path.join(SITE, 'state.json'), state + '\n');
-  writeFileSync(path.join(SITE, 'build.txt'), (build || '') + '\n');
+  writeFileSync(path.join(SITE, 'build.txt'), (version || '') + '\n');
 
   const r = spawnSync('npx', ['--yes', 'surge', SITE, 'veille-logement-ludo.surge.sh'], {
     cwd: ROOT,

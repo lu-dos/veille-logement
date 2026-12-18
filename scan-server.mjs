@@ -35,8 +35,19 @@ const PUB = `${NTFY}/${TOPIC}`;
 const COOLDOWN_MS = 25 * 1000;
 const JOB_TTL_MS = 15 * 60 * 1000;
 
+// Origines autorisees a appeler l'API publique du bouton. Les deux adresses de
+// la page (GitHub Pages et Surge) sont volontairement limitees : le declencheur
+// reste public, mais pas ouvert a n'importe quel site.
+const PUBLIC_ORIGINS = new Set([
+  'https://veille-logement-ludo.surge.sh',
+  'https://lu-dos.github.io',
+  'http://127.0.0.1:8787',
+  'http://localhost:8787',
+]);
+
 let pcAliveAt = 0;
 let lastStart = 0;
+const scanStarts = [];
 let vpsChild = null;
 let vpsRunningSince = 0;
 
@@ -104,8 +115,19 @@ async function handleScan(source) {
   const job = await readJson(JOB, null);
   if (now - lastStart < COOLDOWN_MS) {
     console.log(new Date().toISOString(), 'scan ignore (anti-rebond)', source);
-    return;
+    return { accepted: false, reason: 'scan deja lance', retry: Math.ceil((COOLDOWN_MS - (now - lastStart)) / 1000) };
   }
+  // Plafond horaire : le declencheur public ne doit pas pouvoir faire tourner la
+  // collecte en continu (LeBonCoin/Jinka voient le PC). 8 par heure suffisent
+  // largement a l'usage reel.
+  const recent = scanStarts.filter((t) => now - t < 3600000);
+  if (recent.length >= 8) {
+    console.log(new Date().toISOString(), 'scan refuse (plafond horaire)', source);
+    return { accepted: false, reason: 'trop de recherches cette heure', retry: 300 };
+  }
+  recent.push(now);
+  scanStarts.length = 0;
+  scanStarts.push(...recent);
   lastStart = now;
   const fresh = { id: now.toString(36), at: new Date(now).toISOString(), pc: 'pending' };
   await mkdir(SCAN, { recursive: true });
@@ -113,10 +135,11 @@ async function handleScan(source) {
   const started = runVps();
   console.log(new Date().toISOString(), 'scan', source, fresh.id, started ? 'run lance' : 'run deja en cours');
   await publish(await status({ started }));
+  return { accepted: true, started, job: fresh };
 }
 
-// Abonnement SSE a ntfy : c'est le seul canal public, et il ne transporte que
-// le mot "scan". Toute panne reseau est retentee toutes les 3 s.
+// Abonnement SSE a ntfy : ancien canal public (et secours), il ne transporte
+// que le mot "scan". Toute panne reseau est retentee toutes les 3 s.
 async function ntfyLoop() {
   for (;;) {
     try {
@@ -161,11 +184,46 @@ const netbird = (req) => {
   return ip.startsWith('10.200.') || ip === '127.0.0.1' || ip === '::1';
 };
 
+// L'API publique est exposee par nginx sur le VPS. Elle ne renvoie que l'etat
+// (jamais les annonces) et n'accepte que les deux origines de la page.
+function publicCors(req, res) {
+  const origin = String(req.headers.origin || '');
+  res.setHeader('vary', 'Origin');
+  res.setHeader('cache-control', 'no-store');
+  res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+  res.setHeader('access-control-allow-headers', 'content-type');
+  if (PUBLIC_ORIGINS.has(origin)) res.setHeader('access-control-allow-origin', origin);
+}
+
+function publicOriginOk(req) {
+  const origin = String(req.headers.origin || '');
+  return !origin || PUBLIC_ORIGINS.has(origin);
+}
+
 const server = http.createServer(async (req, res) => {
-  if (!netbird(req)) return json(res, 403, { error: 'reseau NetBird uniquement' });
   const url = new URL(req.url, 'http://x');
   const action = url.pathname.replace(/^\/+|\/+$/g, '');
   try {
+    // API publique : seulement l'etat et le declencheur, jamais les annonces.
+    if (action === 'public/status' || action === 'public/scan') {
+      publicCors(req, res);
+      if (!publicOriginOk(req)) return json(res, 403, { error: 'origine non autorisee' });
+      if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+      if (action === 'public/status' && req.method === 'GET') return json(res, 200, await status());
+      if (action === 'public/scan' && req.method === 'POST') {
+        let body = '';
+        for await (const chunk of req) {
+          body += chunk;
+          if (body.length > 1000) return json(res, 413, { error: 'trop gros' });
+        }
+        if (String(body).trim().toLowerCase() !== 'scan') return json(res, 400, { error: 'demande invalide' });
+        const out = await handleScan('api');
+        if (!out.accepted) return json(res, 429, { error: out.reason || 'scan deja lance', retry: out.retry, status: await status() });
+        return json(res, 202, { ok: true, job: out.job, status: await status({ started: out.started }) });
+      }
+      return json(res, 405, { error: 'methode non autorisee' });
+    }
+    if (!netbird(req)) return json(res, 403, { error: 'reseau NetBird uniquement' });
     if (action === 'pc-alive') {
       pcAliveAt = Date.now();
       return json(res, 200, { ok: true });
